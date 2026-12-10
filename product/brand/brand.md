@@ -1,6 +1,6 @@
 # Wheelhouse brand assets
 
-*Last updated: 2026-10-14*
+*Last updated: 2026-11-27*
 
 > Selected **Soft folds** identity: a rounded paper boat replacing the initial W.
 
@@ -14,7 +14,7 @@
 - lower triangle: gray in every variant
 - fold gaps and letter counters: transparent negative space
 - app icon: opaque green tile; transparency outside its rounded corners
-- PNG files retain native raster resolution; larger or vector exports are not included
+- the PNG exports below are the raster master; the shipped logo and icons are the SVG masters in [Vector masters](#vector-masters)
 - layout clear space: at least one-quarter boat content height; 37 pixels at native export size
 - export padding is separate from layout clear space
 - reviewed minimums and failed targets are recorded in the size review below
@@ -92,42 +92,67 @@ These files are the saved brand assets. Application integration is separate.
 
 ---
 
+## Vector masters
+
+The shipped logo and icons are SVG only (developer, 2026-11-27: "we use only svg for icons, logos and other
+illustrations that must be svg"). The [build script](../../engineering/scripts/brand/build-wheelhouse-svg.py) redraws
+the Soft folds raster as constructed geometry of editable paths, measured once on the default wordmark's
+`1173 × 163` frame, which every master keeps:
+
+- boat: four filleted polygons mirrored about `x = 155`, cut by two fold gaps `12` units wide at `25°` and `32.5°`
+- lettering: straight stems `31` units wide and superelliptic bowls on one baseline (`152`), x-height (`55`) and
+  ascender (`11`); the `s` is half a contour turned `180°`; outlined, no font
+- an overlay against [the default wordmark](soft-folds/wheelhouse-wordmark.png) is a sanity check only: IoU `0.965`
+  for the boat and `0.957` for the lettering; the redraw reads as the same mark and does not match pixel by pixel
+- ink `#0A0B09` on light surfaces, `#FFFFFF` on dark ones; the lower fold `#8A8A89` in both
+
+| Master | Frame | SHA-256 (first 16) |
+|---|---|---|
+| `wheelhouse-symbol.svg`: the boat | `0 0 308 163` | `3c8e40b96d3a7ef5` |
+| `wheelhouse-lockup.svg`: boat and lettering | `0 0 1173 163` | `180d2194b62953a9` |
+| `favicon.svg`: the boat in a square, ink by `prefers-color-scheme` | `6 -66.5 296 296` | `8f7fde59e88cb724` |
+
+The masters' fills read `--wh-logo-ink` and `--wh-logo-fold`, falling back to the light palette.
+
+---
+
 ## Application
 
-The [app export script](../../engineering/scripts/export-app-icons.py) derives the web app's files from the exports
-above, after checking each against the manifest; an isolated replay matches byte for byte.
+The [brand scripts](../../engineering/scripts/brand/brand.md) export every file below from the masters and verify a
+replay: SVGs byte for byte, rasters by decoded pixels.
 
-| Placement | Source | App file |
-|---|---|---|
-| Top bar (26px), sign-in (40px), first-load splash | Default wordmark, black and white | `src/presentation/shell/assets/wordmark-{dark,light}-ink.png` (96px high, 64-colour palette) |
-| Browser tab, light and dark schemes | Standalone boat, black and white | `public/favicon.png`, `public/favicon-dark.png` (64px square) |
-| Home-screen icon | App tile, green extended to a full-bleed square | `public/apple-touch-icon.png` (180px) |
+| Placement | App file |
+|---|---|
+| Top bar, rail, phone bar, sign-in (40px), first-load splash | `BrandLogo.vue`: the masters' paths inline; `compact` shows the boat alone |
+| Static splash in `index.html`, before any script | `public/lockup-{light,dark}.svg`, the lockup with each theme's fills written in |
+| Browser tab | `public/favicon.svg`; `favicon.png` and `favicon-dark.png` (64px), exported from it, as fallbacks |
+| Home-screen icon (iOS reads no SVG) | `public/apple-touch-icon.png` (180px): the boat, white ink, on the `#2B5442` tile |
 
-- the header and sign-in show the wordmark without endorsement; the image carries the accessible name
-- the 16px tab slot sits below the reviewed `20px` symbol minimum; a micro symbol would need design review
+- the boat keeps one frame (`24px` high, `45.3px` wide) and one place when the sidebar collapses or expands: centred
+  over the `64px` rail; expanding only reveals the lettering beside it
+- the lettering SVG carries the accessible name; the compact boat carries it alone
+- [review sheet](review/wheelhouse-review.png): the lockup at `22px` and the boat at `12`–`24px`, on both surfaces
 
 ---
 
 ## Icon set
 
-The [icon export script](../../engineering/scripts/export-icon-set.py) copies four approved exports byte for byte,
-after checking each against the manifest, into [`icons/`](icons) under the
-[product icons](../../../../../conventions/design/identity/product-icons.md) names. The console and any other
-Wheelhouse consumer resolve a product's icon from these paths.
+The export writes four self-contained SVGs into [`icons/`](icons) under the
+[product icons](../../../../../conventions/design/identity/product-icons.md) names: each master's paths with the
+theme's fills written in, no style block, script or external reference. The console and any other Wheelhouse
+consumer resolve a product's icon from these paths.
 
-| Icon file | Approved export |
-|---|---|
-| `icons/short-colored-light.png` | Standalone boat, black |
-| `icons/short-colored-dark.png` | Standalone boat, white |
-| `icons/full-colored-light.png` | Default wordmark, black |
-| `icons/full-colored-dark.png` | Default wordmark, white |
+| Icon file | Master | Size |
+|---|---|---|
+| `icons/short-colored-light.svg` | boat, dark ink | 576 B (was a 27,107 B PNG) |
+| `icons/short-colored-dark.svg` | boat, white ink | 576 B (was 11,543 B) |
+| `icons/full-colored-light.svg` | lockup, dark ink | 2,380 B (was 103,025 B) |
+| `icons/full-colored-dark.svg` | lockup, white ink | 2,380 B (was 30,235 B) |
 
-- `colored` is the approved artwork: ink plus the gray lower facet, which every approved variant keeps
+- `colored` is the approved artwork: ink plus the gray lower fold, which every variant keeps
 - `monochrome` variants are not shipped: a one-ink export recolors the gray fold, which needs a brand decision
-- a `monochrome` request falls back to the `colored` file of the same theme
-- mint, attributed wordmarks and the app tile have no slot in the icon matrix and stay brand exports
+- mint, attributed wordmarks and the app tile have no slot in the icon matrix and stay raster brand exports
 - Wheelhouse has one service, so it carries no `services/` folder; its service shows these icons
-- the web app's tab and touch icons remain the separate `public/` files in [Application](#application)
 
 ---
 
@@ -136,4 +161,4 @@ Wheelhouse consumer resolve a product's icon from these paths.
 - [Identity adoption handoff](handoff/handoff.md): adopted convention, exact parent provenance and remaining work
 - [Exploration archive](exploration/exploration.md): previous directions and complete comparison boards
 - [Export script](../../engineering/scripts/export-brand-logos.py): reproduces all ten PNGs, both review sheets and the manifest
-- [Icon export script](../../engineering/scripts/export-icon-set.py): reproduces the four `icons/` files from the manifest-checked exports
+- [Brand scripts](../../engineering/scripts/brand/brand.md): rebuild the SVG masters, export the icons and rasters from them, verify

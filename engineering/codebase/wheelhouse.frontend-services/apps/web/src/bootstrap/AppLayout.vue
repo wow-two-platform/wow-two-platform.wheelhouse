@@ -28,8 +28,8 @@ import { usePortfolio } from '@/application/portfolio/usePortfolio';
 import { useSidebarCollapsed } from '@/application/preferences';
 import { useApiConnection } from '@/application/system';
 import {
-  BrandMark,
-  BrandWordmark,
+  BrandLogo,
+  BrandSymbolAspect,
   ConsoleNav,
   PhoneNav,
   ProfileMenu,
@@ -68,6 +68,10 @@ const isDesktop = computed(() => breakpoint.value === 'lg' || breakpoint.value =
 /** The sidebar shows as the icon rail: always on tablets, by choice on desktops. */
 const isRail = computed(() => !isDesktop.value || collapsed.value);
 const sidebarWidth = computed(() => (isRail.value ? SidebarWidth.Rail : SidebarWidth.Full));
+/** The logo's height, and its inset that centres the symbol over the rail: the symbol holds still when the sidebar
+ * collapses or expands, and expanding only reveals the lettering beside it (shell.md § Bar). @internal */
+const LogoHeight = 24;
+const logoInset = `calc((${SidebarWidth.Rail} - ${LogoHeight * BrandSymbolAspect}px) / 2)`;
 
 const crumbs = computed(() =>
   scopeOf({
@@ -136,12 +140,10 @@ watch(isDesktop, (desktop) => {
         <!-- From tablets up, the brand sits above the sidebar, as wide as it. -->
         <div
           class="hidden shrink-0 items-center gap-3.5 overflow-hidden border-r border-(--wh-glass-edge) transition-[width] duration-200 ease-out motion-reduce:transition-none md:flex"
-          :class="isRail ? 'justify-center' : 'px-4'"
-          :style="{ width: sidebarWidth }"
+          :style="{ width: sidebarWidth, paddingLeft: logoInset }"
         >
-          <RouterLink to="/" class="flex items-center gap-2.5" aria-label="Wheelhouse home">
-            <BrandMark v-if="isRail" :size="28" />
-            <BrandWordmark v-else :height="22" />
+          <RouterLink to="/" class="flex items-center" aria-label="Wheelhouse home">
+            <BrandLogo :compact="isRail" :height="LogoHeight" />
           </RouterLink>
           <span
             v-if="!isRail"
@@ -153,7 +155,7 @@ watch(isDesktop, (desktop) => {
         <div
           class="flex min-h-14 min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 md:flex-nowrap md:py-0 lg:px-6"
         >
-          <RouterLink to="/" class="shrink-0 md:hidden" aria-label="Wheelhouse home"><BrandMark :size="26" /></RouterLink>
+          <RouterLink to="/" class="shrink-0 md:hidden" aria-label="Wheelhouse home"><BrandLogo compact :height="LogoHeight" /></RouterLink>
           <Button
             variant="ghost"
             tone="neutral"

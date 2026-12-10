@@ -10,7 +10,7 @@ import { Github } from "lucide-vue-next";
 import { Button } from "@wow-two-beta/fe/presentation/actions";
 import { Card } from "@wow-two-beta/fe/presentation/display";
 import { Alert } from "@wow-two-beta/fe/presentation/feedback";
-import { BrandWordmark } from "@/presentation/shell";
+import { BrandLogo } from "@/presentation/shell";
 
 /** Renders the private owner sign-in gate. */
 defineOptions({ name: "SignInScreen" });
@@ -25,7 +25,7 @@ const emit = defineEmits<{ "sign-in": [] }>();
     <Card
       class="flex w-full max-w-sm flex-col items-center rounded-[2rem] border border-border p-9 text-center"
     >
-      <h1><BrandWordmark :height="40" /></h1>
+      <h1><BrandLogo :height="40" /></h1>
       <p class="mt-2 text-sm text-muted-foreground">
         Private operations console
       </p>

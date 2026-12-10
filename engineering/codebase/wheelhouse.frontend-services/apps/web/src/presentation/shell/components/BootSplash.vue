@@ -9,7 +9,7 @@ export interface BootSplashProps {
 </script>
 <script setup lang="ts">
 import { SplashScreen } from '@wow-two-beta/fe/presentation/feedback';
-import BrandWordmark from './BrandWordmark.vue';
+import BrandLogo from './BrandLogo.vue';
 
 /**
  * Covers the console's first load with the wordmark over its ambient surface. It matches the static splash in
@@ -21,6 +21,6 @@ defineSlots<{}>();
 </script>
 <template>
   <SplashScreen :is-open="props.isOpen" :value="props.value" is-overlay label="Loading Wheelhouse" class="surface-ambient">
-    <template #logo><BrandWordmark :height="40" /></template>
+    <template #logo><BrandLogo :height="40" /></template>
   </SplashScreen>
 </template>
