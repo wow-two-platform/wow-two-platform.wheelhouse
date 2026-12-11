@@ -25,4 +25,4 @@ Internal infrastructure, **not a sold product**. A `wow-two-platform` service th
 - **vs manual ops (SSH + registrar tabs + scattered `.env`):** one dashboard, one audited path; deploy/rollback/domain/secret in a few clicks instead of a checklist.
 - **vs Vercel/Heroku/Coolify (buy):** bespoke on the wow-two stack (Docker + Traefik + SSH.NET + GHCR) for full control and learning. The registry + domain-buying + unified dashboard + cost/kill-gate layer is the value-add; deployment is the commodity underneath. Coolify is the fast-lane fallback substrate if the bespoke deploy thread stalls.
 
-> Full design spec: `wow-two-ws/ideas/wheelhouse-spec.md`.
+> Full design spec: `wod-ws/ideas/wheelhouse-spec.md`.

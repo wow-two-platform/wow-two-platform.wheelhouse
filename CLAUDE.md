@@ -1,4 +1,4 @@
-# wow-two-platform.wheelhouse
+# wod-platform.wheelhouse
 
 ## What is this
 
@@ -26,11 +26,11 @@ engineering/              ← the execution (build · ship · run)
                                           infra.py (Tailscale, server enrollment, product placement)
 ```
 
-Follows `wow-two-ws/conventions/development/repo/structure/repo-structure.md`.
+Follows `wod-ws/conventions/development/repo/structure/repo-structure.md`.
 
 Backend layers: `Domain` (entities/enums) → `Application` (SDK mediator CQRS + repository abstractions)
 → `Infrastructure` (adapters) + `Persistence` (EF Core + Postgres) → `Api` (slim host). Mirrors the
-`wow-two-platform.secrets-vault` sibling exactly.
+`wod-platform.secrets-vault` sibling exactly.
 
 ## Core domains (the 5 things Wheelhouse manages)
 
@@ -86,7 +86,7 @@ Package versions are central in `Directory.Packages.props`; `global.json` pins t
   `MigrationLint` and idempotency proof (`MigrationRulesTests`). Docker.
 
 Reserve unit for I/O-free logic; everything user-facing is covered e2e. Full rule:
-`wow-two-ws/conventions/development/backend/testing/testing.md`.
+`wod-ws/conventions/development/backend/testing/testing.md`.
 
 ## Conventions
 
@@ -131,7 +131,7 @@ that has no build, and never builds on a target host.
 Environments are `dev` and `prod` (`test` retired 2026-10-17): products work on `main` only and fix forward; every
 `main` release deploys to dev, then is promoted to prod. Dev takes any build, and prod only a release that succeeded
 on dev (a typed target ID skips that). Every product builds through the shared `publish` workflow in
-`wow-two-platform.pipelines`: `main` releases `vX.Y.Z`, other branches build candidates.
+`wod-platform.pipelines`: `main` releases `vX.Y.Z`, other branches build candidates.
 Artifact, registry and fleet rules live in `engineering/architecture/architecture.md`.
 Wheelhouse's own `engineering/deployment/deploy.yml` and `.github/workflows/` build and test it like any product; once
 activated, prod deploys each release to its dev and promotes itself, CI only builds, and `vps/self-deploy.py` covers a

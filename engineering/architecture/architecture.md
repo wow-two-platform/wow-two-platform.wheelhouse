@@ -267,7 +267,7 @@ promotion replace them), as is a target a running fleet has yet to promote (409)
   target with its `urls`, for the console's "Move files to Files…" dialog; a push or verify first asks
   `GET {filesUrl}health` (200 within 5 s, else 409). The history carries `filesMigration` (import, results per source)
   and reads a cancelled or failed migration as not applied. The mover's
-  protocol is Files' (`wow-two-sdk-beta.files` t9 § 6); the API keeps it in `HttpFilesImportClient`.
+  protocol is Files' (`wod-sdk-beta.files` t9 § 6); the API keeps it in `HttpFilesImportClient`.
 
 ## Settings at deploy
 
@@ -557,7 +557,7 @@ Wheelhouse reads one YAML catalog from each hub in `Catalog:Sources` — a list 
 list reads those three) — validated options, read with the owner's GitHub App token through the be sdk
 `IGitHubRepositoryReader`. Each read checks every ref's head again, so a pushed catalog shows at once; a commit's file
 stays cached. The format (`catalog: 1`, `hub`, `workspaces`, `entries`) and which hub owns which entries are owned by
-wow-two-ws ([catalog convention](../../../../../conventions/development/repo/catalog/catalog.md)); Wheelhouse reads the
+wod-ws ([catalog convention](../../../../../conventions/development/repo/catalog/catalog.md)); Wheelhouse reads the
 hub's name and an entry's slug, name, workspace, kind, deploy, purpose and repositories, and ignores `orgs`, `hubs`,
 `status`, `local` and any key it does not know. The parser (YamlDotNet's representation model) names the line and the
 field of the first problem.

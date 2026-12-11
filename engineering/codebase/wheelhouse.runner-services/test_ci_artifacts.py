@@ -15,7 +15,7 @@ import ci_artifacts as ci
 from runner import CommandFailed, Rejected
 
 HERE = Path(__file__).resolve().parent
-PIPELINES = Path(os.environ.get("WHEELHOUSE_PIPELINES") or HERE.parents[3] / "wow-two-platform.pipelines")
+PIPELINES = Path(os.environ.get("WHEELHOUSE_PIPELINES") or HERE.parents[3] / "wod-platform.pipelines")
 GENERATOR = PIPELINES / "generator" / "release.py"
 
 

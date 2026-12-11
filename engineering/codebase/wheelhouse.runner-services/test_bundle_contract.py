@@ -1,6 +1,6 @@
 """The bundle contract with the shared release generator: every bundle it writes, the runner accepts.
 
-The generator lives in wow-two-platform.pipelines. CI checks it out at the tag the publish workflow pins and names it in
+The generator lives in wod-platform.pipelines. CI checks it out at the tag the publish workflow pins and names it in
 WHEELHOUSE_PIPELINES; locally the sibling checkout in the workbench serves. Without either, the tests skip.
 """
 import base64
@@ -17,7 +17,7 @@ import runner
 from test_settings_render import RenderDocker
 
 HERE = Path(__file__).resolve().parent
-PIPELINES = Path(os.environ.get("WHEELHOUSE_PIPELINES") or HERE.parents[3] / "wow-two-platform.pipelines")
+PIPELINES = Path(os.environ.get("WHEELHOUSE_PIPELINES") or HERE.parents[3] / "wod-platform.pipelines")
 GENERATOR = PIPELINES / "generator" / "release.py"
 release = None
 if GENERATOR.is_file():
@@ -51,7 +51,7 @@ def git(repo, *arguments):
     return subprocess.run(["git", "-C", str(repo), *arguments], check=True, capture_output=True, text=True).stdout.strip()
 
 
-@unittest.skipIf(release is None, "wow-two-platform.pipelines is not checked out beside Wheelhouse")
+@unittest.skipIf(release is None, "wod-platform.pipelines is not checked out beside Wheelhouse")
 class BundleContractTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

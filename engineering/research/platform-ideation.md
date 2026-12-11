@@ -23,7 +23,7 @@ written from it when the version opens.
 | 11 | Each service declares its required settings; creating a product loads them into the config store and its secrets into the vault, empty | 2026-10-17 |
 | 12 | A settings editor offers declared choices (enum values, numeric sets) and flags missing values per service and product | 2026-10-17 |
 | 13 | Products and services carry a binary status, active or inactive; inactive ones stay hidden until a toggle shows them | 2026-10-17 |
-| 14 | One `catalog.yml` in wow-two-ws lists every wow2 app (platform, backbone, apps); `repo-registry.md` is generated from it | 2026-10-17 |
+| 14 | One `catalog.yml` in wod-ws lists every wow2 app (platform, backbone, apps); `repo-registry.md` is generated from it | 2026-10-17 |
 | 15 | One repo per product for now; products spanning several repos (components) wait in the backlog. Superseded by decision 70 | 2026-10-17 |
 | 16 | Secrets Vault keeps its name; the console's two editors are labelled Settings and Secrets | 2026-10-17 |
 | 17 | Ocharo gets its own `ocharo` workspace in the catalog | 2026-10-17 |

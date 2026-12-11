@@ -15,7 +15,7 @@ only when the developer opens that version. Feature waves and decision Points li
 | Behind it | v0.2 (Adoption): every build iteration done; its 2 verification checks await the developer |
 | Code version | CI injects `X.Y.Z`; `v0.3.0` is the latest release; local builds report `0.0.0-dev` |
 | Suites | Backend 218 (88 unit, 11 integration, 117 E2E, 2 migrations), frontend 75, runner 157: all green |
-| Repository | `wow-two-platform.wheelhouse` (renamed from `drydock`), public; `ci` and `publish-docker-image` pass on every push |
+| Repository | `wod-platform.wheelhouse` (renamed from `drydock`), public; `ci` and `publish-docker-image` pass on every push |
 | Backend SDK | Pinned `10.0.40-beta`; `10.0.59-beta` is published; its repository holds 103 unpushed commits |
 | UI SDK | Pinned `@wow-two-beta/ui-vue@0.0.9` for `SplashScreen`; its `CanvasArea`, skeleton slots and region-scrolling shell still sit beside local copies |
 | Dependency audit | Backend: 5 packages with high and 4 with moderate advisories, all transitive; frontend runtime: none |

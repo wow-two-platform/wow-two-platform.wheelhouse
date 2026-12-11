@@ -45,9 +45,9 @@
 
 | Input | Source | SHA-256 record |
 |---|---|---|
-| Navy primary | `wow-two-ws/docs/brand/wow2/panels/wow2-primary-navy.png` | [Provenance](../source/wow2/provenance.json) |
-| White primary | `wow-two-ws/docs/brand/wow2/panels/wow2-primary-white.png` | [Provenance](../source/wow2/provenance.json) |
-| Approved master | `wow-two-ws/docs/brand/wow2/source/panels-approved.png` | [Provenance](../source/wow2/provenance.json) |
+| Navy primary | `wod-ws/docs/brand/wow2/panels/wow2-primary-navy.png` | [Provenance](../source/wow2/provenance.json) |
+| White primary | `wod-ws/docs/brand/wow2/panels/wow2-primary-white.png` | [Provenance](../source/wow2/provenance.json) |
+| Approved master | `wod-ws/docs/brand/wow2/source/panels-approved.png` | [Provenance](../source/wow2/provenance.json) |
 
 - the two primary PNGs are copied byte-for-byte into `product/brand/source/wow2/`
 - the compositor verifies each vendored file against its recorded SHA-256 before exporting

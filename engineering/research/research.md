@@ -4,7 +4,7 @@
 
 Technical research dumps — spikes, comparisons, deep-dives that inform the build. One doc per topic.
 
-> The full design spec (architecture, deploy flow, domain flow, data model, feature backlog) lives in the workspace at `wow-two-ws/ideas/wheelhouse-spec.md`.
+> The full design spec (architecture, deploy flow, domain flow, data model, feature backlog) lives in the workspace at `wod-ws/ideas/wheelhouse-spec.md`.
 
 - [UI design research](design-research/design-research.md) — six references, layout studies, and a proposed operational workspace.
 - [Claude UI directions](design-directions/design-directions.md) — six parked boards plus the Harbor Frost merge, as standalone pages.

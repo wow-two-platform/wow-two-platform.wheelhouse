@@ -124,7 +124,7 @@ are removed. Page routes load lazily. The application uses the existing APIs thr
 
 ## Evidence and scope
 
-- Repository: `wow-two-platform.wheelhouse`; the current `CLAUDE.md` confirms the Drydock rename.
+- Repository: `wod-platform.wheelhouse`; the current `CLAUDE.md` confirms the Drydock rename.
 - Research baseline: `6d1031d620d8b540448f1daed986d6d25180f9b5` plus then-uncommitted changes; this is historical evidence, not the implementation baseline.
 - Sources inspected: product context, routes, page composition, sidebar, deployment/fleet/vault contracts, runner inventory.
 - Screenshot 1: Wheelhouse Products registry, one Forever Pin record, lifecycle `Draft`, expanded metadata.

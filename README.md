@@ -3,7 +3,7 @@
   <img src="product/brand/soft-folds/wheelhouse-wordmark.png" alt="Wheelhouse" height="48">
 </picture>
 
-# wow-two-platform.wheelhouse
+# wod-platform.wheelhouse
 
 **Wheelhouse** — the product ops & deploy control plane for the micro-SaaS portfolio. The essential slice deploys published
 product artifacts to VPSs defined in code. Domain, cost, backup and fleet governance follow that pilot.
@@ -29,7 +29,7 @@ engineering/                      ← the execution (build · ship · run)
     └── wheelhouse.runner-services/          ← Python runner: fleet, release catalog, SSH transport, target executor
 ```
 
-Follows `wow-two-ws/conventions/development/repo/structure/repo-structure.md`.
+Follows `wod-ws/conventions/development/repo/structure/repo-structure.md`.
 
 ## Run it (dev)
 
@@ -66,6 +66,6 @@ Container startup requires an explicit database password and owner login; see
 - **Frontend:** Vue 3, Vue Router, Vite 6, Tailwind v4, the fe sdk `@wow-two-beta/fe`.
 - **Runtime (target):** Docker + Traefik per Hetzner VPS; images from GHCR.
 
-The original design spec lives in the workspace at `wow-two-ws/ideas/wheelhouse-spec.md`.
+The original design spec lives in the workspace at `wod-ws/ideas/wheelhouse-spec.md`.
 Unbuilt work: [backlog](engineering/planning/backlog.md). Design: [architecture](engineering/architecture/architecture.md).
 Products, servers, environments and vaults are edited in the console; credentials stay files on the control host.

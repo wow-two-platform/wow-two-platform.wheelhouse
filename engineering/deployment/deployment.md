@@ -9,7 +9,7 @@ The target-side Python runner owns locks, durable intent, health gates and recov
 Artifact publication and retention: [architecture](../architecture/architecture.md#artifacts-and-registry).
 A product declares its services, builds and sites in `engineering/deployment/deploy.yml`
 ([convention](../../../../../conventions/deployment/descriptor/deploy-descriptor.md));
-the release generator in `wow-two-platform.pipelines` (`generator/release.py`) turns it into the bundle Wheelhouse
+the release generator in `wod-platform.pipelines` (`generator/release.py`) turns it into the bundle Wheelhouse
 deploys.
 
 ## Environments
@@ -128,7 +128,7 @@ Once activated, Wheelhouse deploys itself and CI only builds ([§ Wheelhouse dep
 A local build proves the path without GitHub:
 
 ```sh
-python3 ../wow-two-platform.pipelines/generator/release.py build --repo . --checkout \
+python3 ../wod-platform.pipelines/generator/release.py build --repo . --checkout \
   --platform linux/arm64 --registry 127.0.0.1:15000/wheelhouse --output /tmp/wheelhouse-bundle
 ```
 
@@ -254,7 +254,7 @@ The owner, in order; every step up to the burn-in reverts with the switch:
 2. Give prod the GitHub App (vps.md § GitHub access): its key in prod's volume, the App ID in `console-prod.json`.
 3. Install the kit's new files on the host and read both consoles (vps.md § Break-glass self-deploy, Install).
 4. In prod: Deployments › Automation, Wheelhouse's auto-deploy to dev off. Settings › Catalog lists Wheelhouse as
-   Catalog changed (its `wow-two-ws/catalog.yml` entry says `deploy: wheelhouse`); import it for deploy mode
+   Catalog changed (its `wod-ws/catalog.yml` entry says `deploy: wheelhouse`); import it for deploy mode
    `wheelhouse`, its release source and its catalog workspace. Servers: `control`; authorize prod's runner for it. Then
    both targets from Add environment; Check passes.
 5. From prod, deploy the release dev runs to `wheelhouse-dev`; its dev check passes; the dev console restarts once.
@@ -752,7 +752,7 @@ and deletes readings older than 30 days.
 
 ## The wow2 CLI
 
-`wow2` (wow-two-ws `scripts/wow2/wow2.py`) sets a target's secrets and settings from a terminal, write-only: the owner
+`wow2` (wod-ws `scripts/wow2/wow2.py`) sets a target's secrets and settings from a terminal, write-only: the owner
 types the value at a hidden prompt, or pipes it, and it goes in one HTTPS request to the console's settings save. It
 never prints, logs or stores a value, and Wheelhouse never returns one. Each save audits as `key:{name}` with the key and
 vault version, like a console save. A saved value reaches the product at its next deploy or settings Apply.
@@ -946,7 +946,7 @@ python3 rehearse.py down --volumes
 
 - Sites answer at `http://<site>-foreverpin.<environment>.localhost:18080` (`app` and `go`).
 - Chromium and Firefox resolve `*.localhost` to loopback; verify Safari before relying on it.
-- Bundles come from the pipelines generator (`../wow-two-platform.pipelines/generator/release.py`, a sibling checkout) with the local `foreverpin-{management,redirect}:local` images; a candidate keeps the
+- Bundles come from the pipelines generator (`../wod-platform.pipelines/generator/release.py`, a sibling checkout) with the local `foreverpin-{management,redirect}:local` images; a candidate keeps the
   services unchanged since the newest imported release.
 - The bundle reads ForeverPin's own `engineering/deployment/deploy.yml` at the checkout's commit.
 - The generator needs PyYAML; `rehearse.py` uses the system Python when the current one lacks it.
@@ -1061,7 +1061,7 @@ returns.
 
 A release whose `deploy.yml` declares `migrate` (pipelines `v0.12.0`) carries `migrate` (`service`, `command`,
 `timeoutSeconds`), `migrations`, `migrationSets` (each item image's `migrate sets --json`) and `extensions`; a bundle
-without them deploys as before. Spec: `wow-two-ws/ideas/migrations-analysis-2026-10/migrations-spec.md` § 3.4.
+without them deploys as before. Spec: `wod-ws/ideas/migrations-analysis-2026-10/migrations-spec.md` § 3.4.
 
 - Each item runs once per forward deploy, after the pull and before the first wave, whatever changed: a one-off
   `docker run --rm` named `<project>-migrate-<service>-<job 8>`, label `wheelhouse.migrate=<project>`, the service's

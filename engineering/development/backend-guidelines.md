@@ -2,7 +2,7 @@
 
 *Last updated: 2026-10-26*
 
-> Defer to the shared conventions in `wow-two-ws/conventions/development/backend/` — do not restate them. This file
+> Defer to the shared conventions in `wod-ws/conventions/development/backend/` — do not restate them. This file
 > holds only Wheelhouse deltas.
 
 ## Repo-specific deltas

@@ -2,7 +2,7 @@
 
 *Last updated: 2026-10-17*
 
-How we build Wheelhouse. Guidelines defer to the shared conventions in `wow-two-ws/conventions/`; only repo-specific
+How we build Wheelhouse. Guidelines defer to the shared conventions in `wod-ws/conventions/`; only repo-specific
 deltas live here.
 
 | Doc | Covers |

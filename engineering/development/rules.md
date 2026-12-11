@@ -2,7 +2,7 @@
 
 *Last updated: 2026-09-29*
 
-Operational rules specific to Wheelhouse. Shared code style lives in `wow-two-ws/conventions/`.
+Operational rules specific to Wheelhouse. Shared code style lives in `wod-ws/conventions/`.
 
 - **Secrets:** Wheelhouse holds SSH identities, catalog tokens and vault credentials — the highest-value set in the portfolio.
   Mount them as protected files; never commit, bake into an image, log, or return a secret value.
