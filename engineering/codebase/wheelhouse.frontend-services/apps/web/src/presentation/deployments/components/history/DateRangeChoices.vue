@@ -12,8 +12,8 @@ export interface DateRangeChoicesProps {
 import { computed, onMounted, ref } from "vue";
 import { Check } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Field, TextInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Field, TextInput } from "@wod-sdk-beta/fe/presentation/forms";
 
 import { DeploymentFilters, RangePresets, type RangePreset } from "@/domain/deployments";
 

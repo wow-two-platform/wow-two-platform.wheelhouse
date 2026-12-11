@@ -14,8 +14,8 @@ export interface OneTimeKeyBlockProps {
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { CopyButton } from "@wow-two-beta/fe/presentation/actions";
-import { CodeText } from "@wow-two-beta/fe/presentation/display";
+import { CopyButton } from "@wod-sdk-beta/fe/presentation/actions";
+import { CodeText } from "@wod-sdk-beta/fe/presentation/display";
 import { EnrollmentRules } from "@/domain/infrastructure";
 
 /**

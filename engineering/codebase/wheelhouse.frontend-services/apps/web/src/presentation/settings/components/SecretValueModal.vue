@@ -14,9 +14,9 @@ export interface SecretValueModalProps {
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { Dices } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
-import { CheckboxField, Field, TextInput, ToggleGroup, ToggleInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
+import { CheckboxField, Field, TextInput, ToggleGroup, ToggleInput } from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -25,7 +25,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 import { useSettingSaver } from "@/application/settings";
 import { SettingTypes, type SecretFormat } from "@/domain/settings";
 import SettingInput from "./SettingInput.vue";

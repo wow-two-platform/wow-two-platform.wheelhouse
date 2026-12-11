@@ -3,9 +3,9 @@ import { ReleaseSets } from "@/domain/deployments";
 import { computed, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import { ExternalLink, KeyRound, Pencil, Plus, Server as ServerIcon } from 'lucide-vue-next';
-import { Button, RefreshButton } from '@wow-two-beta/fe/presentation/actions';
+import { Button, RefreshButton } from '@wod-sdk-beta/fe/presentation/actions';
 import {
-  Badge,
+  InertPill,
   RelativeTime,
   Table,
   TableHead,
@@ -16,16 +16,16 @@ import {
   Sparkline,
   Text,
   type SparklineThreshold,
-} from '@wow-two-beta/fe/presentation/display';
-import { DataRegion, useSkeletonItems } from '@wow-two-beta/fe/presentation/feedback';
+} from '@wod-sdk-beta/fe/presentation/display';
+import { DataRegion, useSkeletonItems } from '@wod-sdk-beta/fe/presentation/feedback';
 import {
   SelectPicker,
   SelectPickerTrigger,
   SelectPickerValue,
   SelectPickerContent,
   SelectPickerItem,
-} from '@wow-two-beta/fe/presentation/forms';
-import { PageHeaderActions } from '@wow-two-beta/fe/presentation/layout';
+} from '@wod-sdk-beta/fe/presentation/forms';
+import { PageHeaderActions } from '@wod-sdk-beta/fe/presentation/layout';
 import {
   hostedProductsOf,
   requestLiveVitals,
@@ -243,7 +243,7 @@ const trendWindow = computed(() => {
                 ><ExternalLink :size="14" aria-hidden="true" />{{ consoleOf(server)!.label }}</a
               >
             </Button>
-            <Badge v-else>{{ server ? VpsProviderLabels[server.provider] : 'Provider' }}</Badge>
+            <InertPill v-else>{{ server ? VpsProviderLabels[server.provider] : 'Provider' }}</InertPill>
             <Button
               size="sm"
               shape="square"

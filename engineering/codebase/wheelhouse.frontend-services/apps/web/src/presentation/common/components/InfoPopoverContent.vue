@@ -22,7 +22,7 @@ export interface InfoPopoverContentProps {
 import { computed } from "vue";
 import { X } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 
 /**
  * The body of an info panel: its title and a close button over every section at once. The heading slot lets a bottom

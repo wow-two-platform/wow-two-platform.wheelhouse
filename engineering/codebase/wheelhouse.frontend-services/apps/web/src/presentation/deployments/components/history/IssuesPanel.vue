@@ -20,13 +20,13 @@ export interface IssuesPanelProps {
 
 <script setup lang="ts">
 import { ReleaseSets } from "@/domain/deployments";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { computed } from "vue";
 import { RouterLink, useRouter } from "vue-router";
 import { ArrowUpRight, DatabaseZap, Hammer, KeyRound, RotateCcw, TriangleAlert, Wrench } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, RelativeTime } from "@wow-two-beta/fe/presentation/display";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
 
 import { ConsolePaths } from "@/application/navigation";
 import { Attention } from "@/domain/common";
@@ -103,9 +103,9 @@ function describe(issue: DeploymentIssue): string {
               >{{ productOf(issue) }}</RouterLink
             >
             <span v-else class="font-medium">{{ productOf(issue) }}</span>
-            <Badge :variant="issue.deployment.environment === 'prod' ? 'info' : 'neutral'">{{
+            <InertPill :variant="issue.deployment.environment === 'prod' ? 'info' : 'neutral'">{{
               issue.deployment.environment ?? issue.deployment.targetId
-            }}</Badge>
+            }}</InertPill>
             <span class="font-mono text-xs">{{ ReleaseSets.text(issue.deployment.release) || issue.deployment.bundleId || "—" }}</span>
             <FrozenBadge :product="issue.deployment.product" :environment="issue.deployment.environment" />
           </p>
@@ -178,7 +178,7 @@ function describe(issue: DeploymentIssue): string {
             <RouterLink :to="ConsolePaths.product(build.product)" class="font-medium hover:text-primary focus-visible:outline-primary">{{
               props.productNames.get(build.product) ?? build.product
             }}</RouterLink>
-            <Badge variant="neutral">main</Badge>
+            <InertPill variant="neutral">main</InertPill>
             <span v-if="build.commit" class="font-mono text-xs">{{ build.commit.slice(0, 7) }}</span>
           </p>
           <p class="mt-1 text-sm">
@@ -210,7 +210,7 @@ function describe(issue: DeploymentIssue): string {
         <div class="min-w-0">
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span class="font-medium">GitHub access</span>
-            <Badge variant="neutral">{{ problem.owner ?? "GitHub App" }}</Badge>
+            <InertPill variant="neutral">{{ problem.owner ?? "GitHub App" }}</InertPill>
           </p>
           <p class="mt-1 text-sm text-warning">{{ problem.cause }}</p>
           <p class="mt-0.5 text-xs text-muted-foreground"><RelativeTime :value="problem.at" /></p>

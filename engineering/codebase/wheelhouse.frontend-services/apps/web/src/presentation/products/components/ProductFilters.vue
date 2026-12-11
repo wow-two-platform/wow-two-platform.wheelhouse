@@ -11,8 +11,8 @@ export interface ProductFiltersProps {
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { ChevronDown, Layers, SlidersHorizontal } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { CountBadge } from "@wow-two-beta/fe/presentation/display";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { CountBadge } from "@wod-sdk-beta/fe/presentation/display";
 import {
   SearchInput,
   SelectPicker,
@@ -20,8 +20,8 @@ import {
   SelectPickerItem,
   SelectPickerTrigger,
   SelectPickerValue,
-} from "@wow-two-beta/fe/presentation/forms";
-import { BottomSheet, BottomSheetTitle, Popover, PopoverContent, PopoverTrigger } from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/forms";
+import { BottomSheet, BottomSheetTitle, Popover, PopoverContent, PopoverTrigger } from "@wod-sdk-beta/fe/presentation/overlays";
 import { DeploymentFilters } from "@/domain/deployments";
 import {
   ProductFilterQuery,
@@ -33,7 +33,7 @@ import {
 } from "@/domain/portfolio";
 import DateRangeChoices from "@/presentation/deployments/components/history/DateRangeChoices.vue";
 import DateRangeFilter from "@/presentation/deployments/components/history/DateRangeFilter.vue";
-import { TailwindBreakpoints, useBreakpointBelow } from "@wow-two-beta/fe/foundation/device";
+import { TailwindBreakpoints, useBreakpointBelow } from "@wod-sdk-beta/fe/foundation/device";
 import ShowInactiveSwitch from "@/presentation/shell/components/ShowInactiveSwitch.vue";
 import ChoiceChips from "./ChoiceChips.vue";
 import WorkspaceFilterList from "./WorkspaceFilterList.vue";

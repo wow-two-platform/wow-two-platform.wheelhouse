@@ -13,7 +13,7 @@ export interface FilesMigrationResultsProps {
 <script setup lang="ts">
 import { computed, useId } from "vue";
 
-import { CopyButton } from "@wow-two-beta/fe/presentation/actions";
+import { CopyButton } from "@wod-sdk-beta/fe/presentation/actions";
 
 import { Measures } from "@/domain/common";
 import { FilesMigrations } from "@/domain/deployments/controls";

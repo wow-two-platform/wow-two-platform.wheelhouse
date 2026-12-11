@@ -14,9 +14,9 @@ interface SecretEditor {
 <script setup lang="ts">
 import { computed, shallowRef, watch } from "vue";
 import { KeyRound, Plus } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import {
-  Badge,
+  InertPill,
   RelativeTime,
   Table,
   TableBody,
@@ -24,14 +24,14 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@wow-two-beta/fe/presentation/display";
+} from "@wod-sdk-beta/fe/presentation/display";
 import {
   Alert,
   DataRegion,
   SkeletonStateSlot,
   StatusIndicator,
   useSkeletonItems,
-} from "@wow-two-beta/fe/presentation/feedback";
+} from "@wod-sdk-beta/fe/presentation/feedback";
 import { useSecretChanges, useVaultSecrets } from "@/application/secrets";
 import { SecretState } from "@/domain/secrets";
 import SetSecretModal from "./SetSecretModal.vue";
@@ -142,8 +142,8 @@ function closeEditor(open: boolean): void {
                     >2 days ago</template
                   ></SkeletonStateSlot
                 >
-                <Badge v-if="secret && overdue.has(secret.key)" variant="warning"
-                  >rotation due</Badge
+                <InertPill v-if="secret && overdue.has(secret.key)" variant="warning"
+                  >rotation due</InertPill
                 >
               </span>
             </TableCell>

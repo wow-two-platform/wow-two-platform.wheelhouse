@@ -17,8 +17,8 @@ export interface ServiceActionsProps {
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { Eye, EyeOff, Ellipsis, Pause, Play, RotateCw, SquareTerminal } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, MenuItem } from "@wow-two-beta/fe/presentation/nav";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, MenuItem } from "@wod-sdk-beta/fe/presentation/nav";
 import { useProducts } from "@/application/products";
 import { ControlOperation, ServiceControls, type ControlRequest } from "@/domain/deployments/controls";
 import { SelfProduct } from "@/domain/deployments";

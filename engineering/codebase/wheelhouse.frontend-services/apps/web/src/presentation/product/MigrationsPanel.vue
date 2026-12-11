@@ -17,9 +17,9 @@ export interface MigrationsPanelProps {
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { Copy, DatabaseZap, Eraser, ShieldCheck } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 
 import { useDeploymentTargets, useMigrationsCheck } from "@/application/deployments";
 import { ReleaseSets } from "@/domain/deployments";
@@ -181,9 +181,9 @@ async function checkNow(): Promise<void> {
         <span class="text-xs text-muted-foreground tabular-nums">level {{ set.level ?? "—" }}</span>
         <span v-if="set.newestLabel" class="flex min-w-0 items-center gap-1.5">
           <span class="truncate font-mono text-xs" :title="set.newestLabel">{{ set.newestLabel }}</span>
-          <Badge v-if="set.newestKind" size="sm" :variant="set.newestKind === 'contract' ? 'warning' : 'outline'">{{
+          <InertPill v-if="set.newestKind" size="sm" :variant="set.newestKind === 'contract' ? 'warning' : 'outline'">{{
             set.newestKind
-          }}</Badge>
+          }}</InertPill>
         </span>
         <StatusPill :state="MigrationRules.stateOf(set.state)" :label="MigrationRules.wordOf(set.state)" />
         <span class="text-xs text-muted-foreground sm:ms-auto"

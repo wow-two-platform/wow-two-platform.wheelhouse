@@ -11,10 +11,10 @@ export interface SecretHistoryModalProps {
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { RotateCcw } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { Alert, DataRegion } from "@wow-two-beta/fe/presentation/feedback";
-import { Field, TextInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert, DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
+import { Field, TextInput } from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -23,7 +23,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 import { useRestoreSecret, useSecretExpiry, useSecretHistory } from "@/application/settings";
 import { failureReason } from "@/integration/common";
 
@@ -92,7 +92,7 @@ async function saveExpiry(): Promise<void> {
           :has-data="Boolean(history.data.value)"
           loading-label="Reading the history"
         >
-          <Badge v-if="history.data.value?.removed" variant="warning" class="self-start">removed: renders nowhere</Badge>
+          <InertPill v-if="history.data.value?.removed" variant="warning" class="self-start">removed: renders nowhere</InertPill>
           <ol class="flex flex-col divide-y divide-border">
             <li
               v-for="version in history.data.value?.versions ?? []"
@@ -102,7 +102,7 @@ async function saveExpiry(): Promise<void> {
               <div class="min-w-0">
                 <p class="flex flex-wrap items-center gap-2 text-sm">
                   <span class="font-medium">v{{ version.version }}</span>
-                  <Badge v-if="version.current" variant="success">current</Badge>
+                  <InertPill v-if="version.current" variant="success">current</InertPill>
                   <span class="font-mono text-xs text-muted-foreground" title="Fingerprint">{{ version.fingerprint }}</span>
                 </p>
                 <p class="text-xs text-muted-foreground">

@@ -7,7 +7,7 @@ export interface PanelProps {
 }
 </script>
 <script setup lang="ts">
-import { Card, Heading, Text } from '@wow-two-beta/fe/presentation/display';
+import { Card, Heading, Text } from '@wod-sdk-beta/fe/presentation/display';
 
 /**
  * Groups related operational data and its local actions. The title row holds the heading and, after it, the panel's

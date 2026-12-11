@@ -7,9 +7,9 @@ export interface SignInScreenProps {
 
 <script setup lang="ts">
 import { Github } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Card } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Card } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 import { BrandLogo } from "@/presentation/shell";
 
 /** Renders the private owner sign-in gate. */

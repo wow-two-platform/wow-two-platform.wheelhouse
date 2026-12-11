@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ReleaseSets } from "@/domain/deployments";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { computed, nextTick, ref, watch } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
 import {
@@ -17,23 +17,23 @@ import {
   Server,
   ShieldCheck,
 } from "lucide-vue-next";
-import { Button, RefreshButton } from "@wow-two-beta/fe/presentation/actions";
+import { Button, RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
 import {
-  Badge,
+  InertPill,
   DescriptionGroup,
   EmptyState,
   RelativeTime,
   Text,
-} from "@wow-two-beta/fe/presentation/display";
-import { ToggleGroup, ToggleInput } from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/display";
+import { ToggleGroup, ToggleInput } from "@wod-sdk-beta/fe/presentation/forms";
 import {
   DataRegion,
   SkeletonState,
   SkeletonStateGroup,
   SkeletonStateSlot,
   useSkeletonItems,
-} from "@wow-two-beta/fe/presentation/feedback";
-import { PageHeaderActions } from "@wow-two-beta/fe/presentation/layout";
+} from "@wod-sdk-beta/fe/presentation/feedback";
+import { PageHeaderActions } from "@wod-sdk-beta/fe/presentation/layout";
 import { ConsolePaths, ProductTab } from "@/application/navigation";
 import { useLastEnvironment, useShowInactive } from "@/application/preferences";
 import { useProducts } from "@/application/products";
@@ -693,11 +693,11 @@ function openDeploy(job?: DeploymentJob): void {
                           class="flex size-9 items-center justify-center rounded-lg border border-border bg-card"
                           ><Box :size="18" class="text-primary" /></span
                         ><span class="relative z-10 flex items-center gap-1"
-                          ><Badge
+                          ><InertPill
                             v-if="service && !ProductStatusRules.isServiceActive(record, service.service)"
                             size="sm"
                             variant="neutral"
-                            >Inactive</Badge
+                            >Inactive</InertPill
                           ><Text
                             as="span"
                             class="text-xs capitalize"

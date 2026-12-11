@@ -20,9 +20,9 @@ export interface PlacementModalProps {
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   CheckboxField,
   Field,
@@ -31,7 +31,7 @@ import {
   SelectPickerItem,
   SelectPickerTrigger,
   SelectPickerValue,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -40,8 +40,8 @@ import {
   ModalHeader,
   ModalSize,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
-import { useFormDialogSession } from "@wow-two-beta/fe/forms-engine";
+} from "@wod-sdk-beta/fe/presentation/overlays";
+import { useFormDialogSession } from "@wod-sdk-beta/fe/forms-engine";
 import { useAppForm } from "@/bootstrap/form";
 import {
   PlacementForms,

@@ -10,9 +10,9 @@ export interface HostingPanelProps {
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { ChevronRight, Database, ExternalLink, MapPin, ServerCog } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { Alert, DataRegion } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert, DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
 import { usePlacementChanges, usePlacements } from "@/application/infrastructure";
 import { useProductDescriptor } from "@/application/products";
 import { useServers } from "@/application/servers";
@@ -123,7 +123,7 @@ const startsOpen = (placement: Placement, index: number) => index === 0 || Infra
               <div v-if="placement.facts.databases.length" class="flex flex-wrap items-center gap-1.5 text-xs">
                 <Database :size="14" class="text-muted-foreground" aria-hidden="true" />
                 <span class="text-muted-foreground">Databases</span>
-                <Badge v-for="name in placement.facts.databases" :key="name" variant="outline" size="sm">{{ name }}</Badge>
+                <InertPill v-for="name in placement.facts.databases" :key="name" variant="outline" size="sm">{{ name }}</InertPill>
               </div>
               <ul v-if="placement.facts.sites.length" role="list" class="flex flex-col gap-1.5" aria-label="Placed sites">
                 <li
@@ -132,13 +132,13 @@ const startsOpen = (placement: Placement, index: number) => index === 0 || Infra
                   class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"
                 >
                   <span class="font-medium">{{ site.site }}</span>
-                  <Badge variant="neutral" size="sm">{{ site.environment }}</Badge>
+                  <InertPill variant="neutral" size="sm">{{ site.environment }}</InertPill>
                   <span class="font-mono">{{ site.node }}</span>
                   <span v-if="site.tailnetAddress" class="font-mono text-muted-foreground">{{ site.tailnetAddress }}</span>
-                  <Badge v-if="site.online !== undefined" :variant="site.online ? 'success' : 'neutral'" size="sm">{{
+                  <InertPill v-if="site.online !== undefined" :variant="site.online ? 'success' : 'neutral'" size="sm">{{
                     site.online ? "Online" : "Offline"
-                  }}</Badge>
-                  <Badge v-else-if="!site.joined" variant="warning" size="sm">Not joined</Badge>
+                  }}</InertPill>
+                  <InertPill v-else-if="!site.joined" variant="warning" size="sm">Not joined</InertPill>
                   <a
                     v-if="site.url"
                     :href="site.url"

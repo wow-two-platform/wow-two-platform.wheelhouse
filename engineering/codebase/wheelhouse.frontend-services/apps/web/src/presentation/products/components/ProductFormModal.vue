@@ -18,8 +18,8 @@ export interface ProductFormModalProps {
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   Field,
   SelectPicker,
@@ -30,7 +30,7 @@ import {
   SwitchField,
   TextAreaInput,
   TextInput,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -39,8 +39,8 @@ import {
   ModalHeader,
   ModalTitle,
   ModalSize,
-} from "@wow-two-beta/fe/presentation/overlays";
-import { useFormDialogSession } from "@wow-two-beta/fe/forms-engine";
+} from "@wod-sdk-beta/fe/presentation/overlays";
+import { useFormDialogSession } from "@wod-sdk-beta/fe/forms-engine";
 import { useAppForm } from "@/bootstrap/form";
 import {
   productFieldPath,

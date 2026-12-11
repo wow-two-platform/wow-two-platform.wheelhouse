@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { RouterLink } from "vue-router";
 import { FileKey, KeyRound, LockKeyhole } from "lucide-vue-next";
-import { Badge } from "@wow-two-beta/fe/presentation/display";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
 import { useBuiltInVaultIssues } from "@/application/settings";
 import { ConsolePaths } from "@/application/navigation";
 import { EnvironmentSettingsRules, RootKeyRules } from "@/domain/settings";
@@ -69,9 +69,9 @@ const reasonText: Record<string, string> = {
             class="font-medium hover:text-primary"
             >{{ item.product }}</RouterLink
           >
-          <Badge :variant="item.environment === 'prod' ? 'info' : 'neutral'">{{ item.environment }}</Badge>
+          <InertPill :variant="item.environment === 'prod' ? 'info' : 'neutral'">{{ item.environment }}</InertPill>
           <span class="font-mono text-xs">{{ item.key }}</span>
-          <Badge :variant="EnvironmentSettingsRules.expiryTone(item.level)">{{ EnvironmentSettingsRules.expiryLabel(item.level) }}</Badge>
+          <InertPill :variant="EnvironmentSettingsRules.expiryTone(item.level)">{{ EnvironmentSettingsRules.expiryLabel(item.level) }}</InertPill>
           <span class="text-xs text-muted-foreground">{{ item.expiresAt.slice(0, 10) }}</span>
         </p>
       </li>

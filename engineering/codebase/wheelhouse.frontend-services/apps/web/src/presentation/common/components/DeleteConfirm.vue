@@ -16,8 +16,8 @@ export interface DeleteConfirmProps {
 </script>
 <script setup lang="ts">
 import { Trash2 } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { ConfirmPopover } from "@wow-two-beta/fe/presentation/overlays";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { ConfirmPopover } from "@wod-sdk-beta/fe/presentation/overlays";
 
 /** Renders a quiet delete button whose confirmation the SDK popover asks; it keeps its row's size, never a smaller one. */
 defineOptions({ name: "DeleteConfirm" });

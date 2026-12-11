@@ -11,12 +11,12 @@ export interface ApplyBarProps {
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { CalendarClock, Play, X } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
-import { Field, TextInput, TypedConfirmField, useTypedConfirmation } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
+import { Field, TextInput, TypedConfirmField, useTypedConfirmation } from "@wod-sdk-beta/fe/presentation/forms";
 import { useApplySettings, useCancelApply } from "@/application/settings";
 import { EnvironmentSettingsRules } from "@/domain/settings";
 import { failureReason } from "@/integration/common";

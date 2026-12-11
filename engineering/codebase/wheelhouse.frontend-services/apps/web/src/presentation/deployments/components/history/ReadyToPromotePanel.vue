@@ -20,10 +20,10 @@ import { computed, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
 import { ArrowRight, Layers, Rocket } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { DataRegion, useSkeletonItems } from "@wow-two-beta/fe/presentation/feedback";
-import { CheckboxInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { DataRegion, useSkeletonItems } from "@wod-sdk-beta/fe/presentation/feedback";
+import { CheckboxInput } from "@wod-sdk-beta/fe/presentation/forms";
 
 import { ConsolePaths } from "@/application/navigation";
 import { FleetMaxItems, FleetRollouts, SelfDeployRules, rollbackRisks } from "@/domain/deployments";
@@ -131,9 +131,9 @@ function name(item: DeploymentPromotion): string {
                 >{{ props.productNames.get(item.product) ?? item.product }}</RouterLink
               >
               <FrozenBadge :product="item.product" environment="prod" />
-              <Badge v-if="held.has(item.prodTargetId)" variant="info">
+              <InertPill v-if="held.has(item.prodTargetId)" variant="info">
                 <Layers :size="12" aria-hidden="true" class="mr-1 inline" />In a fleet rollout
-              </Badge>
+              </InertPill>
             </p>
             <p v-if="item" class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
               <span class="font-mono text-xs text-foreground">{{ ReleaseSets.text(item.prodRelease) || "nothing" }}</span>
@@ -143,7 +143,7 @@ function name(item: DeploymentPromotion): string {
             </p>
             <p v-if="item" class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <DevCheckPill :verification="item.verification" :verifies="item.verifies" has-hold />
-              <Badge v-for="risk in rollbackRisks(item)" :key="risk" variant="warning">{{ risk }}</Badge>
+              <InertPill v-for="risk in rollbackRisks(item)" :key="risk" variant="warning">{{ risk }}</InertPill>
             </p>
             <ReleaseChangelog v-if="item" class="mt-2" :product="item.product" :from="item.prodRelease" :to="item.release" />
           </div>

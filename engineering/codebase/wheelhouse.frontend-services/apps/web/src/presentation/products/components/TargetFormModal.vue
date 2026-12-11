@@ -29,9 +29,9 @@ export interface TargetFormModalProps {
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   Field,
   NumberInput,
@@ -43,7 +43,7 @@ import {
   SelectPickerValue,
   TextAreaInput,
   TextInput,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -52,8 +52,8 @@ import {
   ModalHeader,
   ModalTitle,
   ModalSize,
-} from "@wow-two-beta/fe/presentation/overlays";
-import { useFieldArray, useFormDialogSession } from "@wow-two-beta/fe/forms-engine";
+} from "@wod-sdk-beta/fe/presentation/overlays";
+import { useFieldArray, useFormDialogSession } from "@wod-sdk-beta/fe/forms-engine";
 import { useAppForm } from "@/bootstrap/form";
 import {
   firstFreeEnvironment,
@@ -255,7 +255,7 @@ async function remove(): Promise<void> {
           <div v-if="props.services.length" class="flex flex-col gap-1.5">
             <span id="target-services-label" class="text-sm font-medium">Services</span>
             <ul role="list" aria-labelledby="target-services-label" class="flex flex-wrap gap-1.5">
-              <li v-for="service in props.services" :key="service"><Badge variant="outline" size="sm">{{ service }}</Badge></li>
+              <li v-for="service in props.services" :key="service"><InertPill variant="outline" size="sm">{{ service }}</InertPill></li>
             </ul>
             <span class="text-xs text-muted-foreground">From deploy.yml: each one runs on the chosen server</span>
           </div>

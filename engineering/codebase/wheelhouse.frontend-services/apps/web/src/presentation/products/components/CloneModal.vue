@@ -20,9 +20,9 @@ type CloneFormat = keyof typeof CloneFormats;
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { Check, ExternalLink, GitBranch, GitCommitHorizontal } from "lucide-vue-next";
-import { Button, CopyButton } from "@wow-two-beta/fe/presentation/actions";
-import { Spinner } from "@wow-two-beta/fe/presentation/feedback";
-import { ToggleGroup, ToggleInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button, CopyButton } from "@wod-sdk-beta/fe/presentation/actions";
+import { Spinner } from "@wod-sdk-beta/fe/presentation/feedback";
+import { ToggleGroup, ToggleInput } from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -31,7 +31,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 import { useProductBranches, useProductCommits } from "@/application/deployments";
 
 /**

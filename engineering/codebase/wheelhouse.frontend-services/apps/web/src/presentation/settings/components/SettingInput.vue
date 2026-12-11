@@ -24,7 +24,7 @@ import {
   SelectPickerTrigger,
   SelectPickerValue,
   TextInput,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import { SettingTypes } from "@/domain/settings";
 
 /**

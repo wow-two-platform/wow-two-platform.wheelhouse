@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { defaultMapFieldPath } from "@wow-two-beta/fe/forms-engine";
+import { defaultMapFieldPath } from "@wod-sdk-beta/fe/forms-engine";
 import { InventoryRules } from "@/domain/common";
 import { ProductDeploy, ProductStatus, type Product, type SaveProductRequest } from "@/domain/products";
 import type { ReleaseSourceQuery } from "@/integration/products";

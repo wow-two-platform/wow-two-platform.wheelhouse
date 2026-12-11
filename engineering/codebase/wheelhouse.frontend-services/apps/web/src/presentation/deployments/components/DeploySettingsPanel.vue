@@ -18,12 +18,12 @@ export interface DeploySettingsPanelProps {
 
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { Check, KeyRound, Link2, Pencil, Sparkles } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 
 import { useSettingSaver } from "@/application/settings";
 import { DeploySettingsRules } from "@/domain/deployments";
@@ -130,12 +130,12 @@ function edit(key: string, event: MouseEvent): void {
   <section class="flex flex-col gap-3 rounded-xl border border-border p-4" aria-label="Settings">
     <div class="flex flex-wrap items-center gap-2">
       <p class="text-sm font-medium">Settings</p>
-      <Badge v-if="missing.length" variant="warning"
-        >{{ missing.length }} required {{ pluralize(missing.length, "value") }} missing{{ held.length ? ` · ${held.length} set` : "" }}</Badge
+      <InertPill v-if="missing.length" variant="warning"
+        >{{ missing.length }} required {{ pluralize(missing.length, "value") }} missing{{ held.length ? ` · ${held.length} set` : "" }}</InertPill
       >
       <template v-else>
-        <Badge v-if="held.length" variant="success">{{ held.length }} set</Badge>
-        <Badge v-if="props.settings?.firstDeploy" variant="info">First deploy</Badge>
+        <InertPill v-if="held.length" variant="success">{{ held.length }} set</InertPill>
+        <InertPill v-if="props.settings?.firstDeploy" variant="info">First deploy</InertPill>
       </template>
     </div>
     <Alert

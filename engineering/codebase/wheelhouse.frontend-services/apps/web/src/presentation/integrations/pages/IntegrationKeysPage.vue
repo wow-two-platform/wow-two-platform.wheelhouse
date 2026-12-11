@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { KeyRound, Plus } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import {
-  Badge,
+  InertPill,
   RelativeTime,
   Table,
   TableBody,
@@ -12,10 +12,10 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@wow-two-beta/fe/presentation/display";
-import { Alert, DataRegion, useSkeletonItems } from "@wow-two-beta/fe/presentation/feedback";
-import { ConfirmPopover } from "@wow-two-beta/fe/presentation/overlays";
-import { PageHeaderActions } from "@wow-two-beta/fe/presentation/layout";
+} from "@wod-sdk-beta/fe/presentation/display";
+import { Alert, DataRegion, useSkeletonItems } from "@wod-sdk-beta/fe/presentation/feedback";
+import { ConfirmPopover } from "@wod-sdk-beta/fe/presentation/overlays";
+import { PageHeaderActions } from "@wod-sdk-beta/fe/presentation/layout";
 import { useIntegrationKeys } from "@/application/integrations";
 import type { IntegrationKey } from "@/domain/integrations";
 import { Panel } from "@/presentation/common/components";
@@ -89,9 +89,9 @@ async function confirmRevoke(key: IntegrationKey): Promise<void> {
             <TableCell>
               <span class="flex flex-wrap gap-1">
                 <template v-if="key">
-                  <Badge v-for="scope in key.scopes" :key="scope" size="sm" variant="neutral">{{ scope }}</Badge>
+                  <InertPill v-for="scope in key.scopes" :key="scope" size="sm" variant="neutral">{{ scope }}</InertPill>
                 </template>
-                <Badge v-else size="sm" variant="neutral">products:read</Badge>
+                <InertPill v-else size="sm" variant="neutral">products:read</InertPill>
               </span>
             </TableCell>
             <TableCell class="text-xs"
@@ -104,8 +104,8 @@ async function confirmRevoke(key: IntegrationKey): Promise<void> {
             >
             <TableCell label="" class="justify-end text-right">
               <template v-if="key">
-                <Badge v-if="key.revokedAt" size="sm" variant="outline" :title="`Revoked ${when(key.revokedAt)}`"
-                  >Revoked</Badge
+                <InertPill v-if="key.revokedAt" size="sm" variant="outline" :title="`Revoked ${when(key.revokedAt)}`"
+                  >Revoked</InertPill
                 >
                 <ConfirmPopover
                   v-else

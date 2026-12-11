@@ -18,7 +18,7 @@ export const ProductRowColumns = "grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_4.75rem
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import { Pin, TriangleAlert } from "lucide-vue-next";
-import { Badge, CardLink, Text } from "@wow-two-beta/fe/presentation/display";
+import { InertPill, CardLink, Text } from "@wod-sdk-beta/fe/presentation/display";
 import { ConsolePaths } from "@/application/navigation";
 import { ProductStatusRules, identityNoticeOf } from "@/domain/products";
 import { EnvironmentOrder } from "@/domain/targets";
@@ -56,7 +56,7 @@ const notice = computed(() => identityNoticeOf(props.product));
       <span v-if="notice" class="relative z-10 -ms-1.5 inline-flex shrink-0 text-warning" :title="notice"
         ><TriangleAlert :size="13" aria-hidden="true" /><span class="sr-only">{{ notice }}</span></span
       >
-      <Badge v-if="inactive" variant="neutral" size="sm" class="shrink-0">Inactive</Badge>
+      <InertPill v-if="inactive" variant="neutral" size="sm" class="shrink-0">Inactive</InertPill>
       <span v-if="props.product" class="min-w-0 truncate text-[13px] text-muted-foreground max-lg:hidden">{{
         props.product.description
       }}</span>

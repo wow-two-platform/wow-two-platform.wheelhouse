@@ -14,8 +14,8 @@ export interface EntityTreeListProps {
 import { ref } from "vue";
 import { ChevronDown, ChevronRight } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { CheckboxInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { CheckboxInput } from "@wod-sdk-beta/fe/presentation/forms";
 
 import { EntitySelection, type CheckState, type EntityNode } from "@/domain/deployments";
 

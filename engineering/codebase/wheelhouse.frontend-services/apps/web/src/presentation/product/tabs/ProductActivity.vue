@@ -6,8 +6,8 @@ export interface ProductActivityProps {
 }
 </script>
 <script setup lang="ts">
-import { PageHeaderActions } from "@wow-two-beta/fe/presentation/layout";
-import { RefreshButton } from "@wow-two-beta/fe/presentation/actions";
+import { PageHeaderActions } from "@wod-sdk-beta/fe/presentation/layout";
+import { RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
 import { AuditKeys } from "@/application/audit";
 import { useInvalidate, useRefresh } from "@/bootstrap/query";
 import AuditEntriesPanel from "@/presentation/audit/components/AuditEntriesPanel.vue";

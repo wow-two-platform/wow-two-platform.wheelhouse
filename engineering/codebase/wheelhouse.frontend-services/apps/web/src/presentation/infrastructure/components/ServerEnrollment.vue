@@ -9,11 +9,11 @@ export interface ServerEnrollmentProps {
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { RotateCcw, Rocket } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 import { useEnrollment, useEnrollmentChanges, useTailnet } from "@/application/infrastructure";
 import { EnrollmentRules, InfraJobRules, InfraJobStatus } from "@/domain/infrastructure";
 import { StatusPill } from "@/presentation/common/components";

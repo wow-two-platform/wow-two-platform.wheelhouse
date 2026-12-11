@@ -10,18 +10,18 @@ export interface LegacyProductSecretsProps {
 import { computed, watch } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
 import { ExternalLink, KeyRound } from "lucide-vue-next";
-import { Button, RefreshButton } from "@wow-two-beta/fe/presentation/actions";
+import { Button, RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
 import {
-  Badge,
+  InertPill,
   EmptyState,
   TabsGroup,
   TabsGroupList,
   TabsGroupPanel,
   TabsGroupTab,
-} from "@wow-two-beta/fe/presentation/display";
-import { Alert, DataRegion } from "@wow-two-beta/fe/presentation/feedback";
-import { ToggleGroup, ToggleInput } from "@wow-two-beta/fe/presentation/forms";
-import { PageHeaderActions } from "@wow-two-beta/fe/presentation/layout";
+} from "@wod-sdk-beta/fe/presentation/display";
+import { Alert, DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
+import { ToggleGroup, ToggleInput } from "@wod-sdk-beta/fe/presentation/forms";
+import { PageHeaderActions } from "@wod-sdk-beta/fe/presentation/layout";
 import { vaultLocation } from "@/application/navigation";
 import { useLastEnvironment } from "@/application/preferences";
 import { secretBindingsOf, secretEnvironmentOf } from "@/application/product/ProductSecrets";
@@ -164,7 +164,7 @@ watch(
       :description="`${props.product.name} in ${binding.environment}, on ${vault?.name ?? binding.vault}. Values are write-only.`"
     >
       <template #actions>
-        <Badge v-if="vault" :variant="VaultTone[vault.status]">{{ vault.status }}</Badge>
+        <InertPill v-if="vault" :variant="VaultTone[vault.status]">{{ vault.status }}</InertPill>
         <Button as-child variant="ghost" tone="neutral" size="sm">
           <RouterLink :to="vaultLocation(binding.vault, binding.namespace)"
             ><ExternalLink :size="14" />Open in vault</RouterLink

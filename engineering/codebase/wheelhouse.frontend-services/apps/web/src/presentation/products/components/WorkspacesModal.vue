@@ -7,17 +7,17 @@ export interface WorkspacesModalProps {
 </script>
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { ArrowDown, ArrowUp, GripVertical, Pencil, Plus } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Text } from "@wow-two-beta/fe/presentation/display";
-import { DataRegion, useSkeletonItems } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Text } from "@wod-sdk-beta/fe/presentation/display";
+import { DataRegion, useSkeletonItems } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   SortableGroup,
   SortableGroupHandle,
   SortableGroupItem,
   SortableGroupMoveButton,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -26,7 +26,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 import { useProducts } from "@/application/products";
 import { useWorkspaces } from "@/application/workspaces";
 import type { Workspace } from "@/domain/workspaces";

@@ -18,9 +18,9 @@ export interface WorkspaceSectionProps {
 </script>
 <script setup lang="ts">
 import { computed } from 'vue';
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { RouterLink } from 'vue-router';
-import { useSkeletonItems } from '@wow-two-beta/fe/presentation/feedback';
+import { useSkeletonItems } from '@wod-sdk-beta/fe/presentation/feedback';
 import { ConsolePaths } from '@/application/navigation';
 import ProductTile from '@/presentation/products/components/ProductTile.vue';
 

@@ -1,4 +1,4 @@
-import { createAuthBridge } from "@wow-two-beta/fe/auth";
+import { createAuthBridge } from "@wod-sdk-beta/fe/auth";
 import {
   createApiClient,
   ApiDecoderExtensions,
@@ -6,12 +6,12 @@ import {
   type ApiDecoder,
   type ApiError,
   type ApiFailure,
-} from "@wow-two-beta/fe/foundation/http";
+} from "@wod-sdk-beta/fe/foundation/http";
 import {
   ResultExtensions,
   type AppError,
   type Result,
-} from "@wow-two-beta/fe/foundation/results";
+} from "@wod-sdk-beta/fe/foundation/results";
 import type { ZodType } from "zod";
 import type { CurrentUser } from "@/domain/auth";
 

@@ -7,8 +7,8 @@ export interface ProductDeploymentsProps {
 </script>
 <script setup lang="ts">
 import { Rocket } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { PageHeaderActions } from "@wow-two-beta/fe/presentation/layout";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { PageHeaderActions } from "@wod-sdk-beta/fe/presentation/layout";
 import { DeployModal, DeploymentsPanel, useDeployModal } from "@/presentation/deployments";
 import ReleaseCatalogPanel from "@/presentation/deployments/components/ReleaseCatalogPanel.vue";
 

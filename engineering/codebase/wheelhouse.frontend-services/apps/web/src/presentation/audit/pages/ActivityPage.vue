@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { ShieldAlert, ShieldCheck } from "lucide-vue-next";
-import { Text } from "@wow-two-beta/fe/presentation/display";
-import { DataRegion } from "@wow-two-beta/fe/presentation/feedback";
-import { PageHeaderActions } from "@wow-two-beta/fe/presentation/layout";
-import { RefreshButton } from "@wow-two-beta/fe/presentation/actions";
+import { Text } from "@wod-sdk-beta/fe/presentation/display";
+import { DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
+import { PageHeaderActions } from "@wod-sdk-beta/fe/presentation/layout";
+import { RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
 
 import { AuditKeys, useAuditVerification } from "@/application/audit";
 import { useInvalidate, useRefresh } from "@/bootstrap/query";

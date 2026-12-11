@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
-import { BottomNavMenu, BottomNavMenuItem } from '@wow-two-beta/fe/presentation/nav';
+import { BottomNavMenu, BottomNavMenuItem } from '@wod-sdk-beta/fe/presentation/nav';
 import { ConsolePaths, primaryDestinationOf } from '@/application/navigation';
 import { useProductsTarget } from '../hooks/useProductsTarget';
 import { PrimaryDestinations } from './PrimaryDestinations';

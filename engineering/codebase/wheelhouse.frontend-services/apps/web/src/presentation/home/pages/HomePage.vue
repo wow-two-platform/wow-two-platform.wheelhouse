@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, provide, ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import { Button, RefreshButton } from '@wow-two-beta/fe/presentation/actions';
-import { DataRegion } from '@wow-two-beta/fe/presentation/feedback';
-import { PageHeaderActions } from '@wow-two-beta/fe/presentation/layout';
+import { Button, RefreshButton } from '@wod-sdk-beta/fe/presentation/actions';
+import { DataRegion } from '@wod-sdk-beta/fe/presentation/feedback';
+import { PageHeaderActions } from '@wod-sdk-beta/fe/presentation/layout';
 import { ConsolePaths } from '@/application/navigation';
 import { usePins } from '@/application/pins';
 import { TrendScalesKey, useProductFacts, usePortfolio, type PortfolioGroup } from '@/application/portfolio';
@@ -57,7 +57,7 @@ function isPinned(product: Product): boolean {
       :has-data="portfolio.hasData.value"
       :is-empty="portfolio.hasData.value && !portfolio.products.products.value.length"
       empty-title="Your portfolio starts with a product"
-      empty-description="Import the wow2 apps from the catalog, or add a product by hand."
+      empty-description="Import the WoD apps from the catalog, or add a product by hand."
       loading-label="Loading the portfolio"
       class="flex flex-col gap-8"
       @retry="refresh.refresh"

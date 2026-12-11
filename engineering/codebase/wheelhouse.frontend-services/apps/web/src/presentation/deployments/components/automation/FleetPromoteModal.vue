@@ -14,14 +14,14 @@ export interface FleetPromoteModalProps {
 
 <script setup lang="ts">
 import { ReleaseSets } from "@/domain/deployments";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { computed, ref, watch } from "vue";
 import { ArrowRight, Layers } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
-import { CheckboxField, Field, TextInput, TypedConfirmField } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
+import { CheckboxField, Field, TextInput, TypedConfirmField } from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -31,7 +31,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 
 import { useDeployFreezes, useDeploymentTargets, useStartFleet } from "@/application/deployments";
 import { DeployFreezes, DevCheckRules, rollbackRisks } from "@/domain/deployments";
@@ -140,7 +140,7 @@ function close(open: boolean): void {
               <span class="font-mono text-xs text-muted-foreground" aria-hidden="true">{{ index + 1 }}.</span>
               <span class="font-medium">{{ name(item) }}</span>
               <FrozenBadge :product="item.product" environment="prod" />
-              <Badge v-for="risk in rollbackRisks(item)" :key="risk" variant="warning">{{ risk }}</Badge>
+              <InertPill v-for="risk in rollbackRisks(item)" :key="risk" variant="warning">{{ risk }}</InertPill>
             </p>
             <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
               <span class="font-mono text-xs">{{ item.prodTargetId }}</span>

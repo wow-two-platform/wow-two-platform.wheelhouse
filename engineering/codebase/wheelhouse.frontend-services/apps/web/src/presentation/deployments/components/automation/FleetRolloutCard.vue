@@ -17,8 +17,8 @@ import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import { ArrowRight, Ban, CircleCheck, CircleDashed, CircleX, Clock, LoaderCircle } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, RelativeTime } from "@wow-two-beta/fe/presentation/display";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
 
 import { ConsolePaths } from "@/application/navigation";
 import { FleetItemStatus, FleetRollouts, FleetStatus, type FleetRolloutItem } from "@/domain/deployments";
@@ -61,7 +61,7 @@ function itemTone(item: FleetRolloutItem): string {
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex min-w-0 flex-col gap-1">
         <p class="flex flex-wrap items-center gap-2">
-          <Badge :variant="tone">{{ statusWord }}</Badge>
+          <InertPill :variant="tone">{{ statusWord }}</InertPill>
           <span class="font-medium">{{ FleetRollouts.summary(props.fleet) }}</span>
         </p>
         <p class="text-sm text-muted-foreground">

@@ -14,13 +14,13 @@ export interface EntityPickerProps {
 import { computed, ref } from "vue";
 import { ChevronDown, Layers } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { CountBadge } from "@wow-two-beta/fe/presentation/display";
-import { BottomSheet, BottomSheetTitle, Popover, PopoverContent, PopoverTrigger } from "@wow-two-beta/fe/presentation/overlays";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { CountBadge } from "@wod-sdk-beta/fe/presentation/display";
+import { BottomSheet, BottomSheetTitle, Popover, PopoverContent, PopoverTrigger } from "@wod-sdk-beta/fe/presentation/overlays";
 
 import { EntitySelection } from "@/domain/deployments";
 
-import { TailwindBreakpoints, useBreakpointBelow } from "@wow-two-beta/fe/foundation/device";
+import { TailwindBreakpoints, useBreakpointBelow } from "@wod-sdk-beta/fe/foundation/device";
 import EntityTreeList from "./EntityTreeList.vue";
 
 /**

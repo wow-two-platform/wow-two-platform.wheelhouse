@@ -13,7 +13,7 @@ export interface DeploymentDayStatsProps {
 <script setup lang="ts">
 import { computed } from "vue";
 
-import { SkeletonState } from "@wow-two-beta/fe/presentation/feedback";
+import { SkeletonState } from "@wod-sdk-beta/fe/presentation/feedback";
 
 import { AttentionTones, DeployState, type StatusTone } from "@/domain/common";
 import { DeploymentStates, type DeploymentStateCount } from "@/domain/deployments";

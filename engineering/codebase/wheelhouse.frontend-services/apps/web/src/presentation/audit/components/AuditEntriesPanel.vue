@@ -7,9 +7,9 @@ export interface AuditEntriesPanelProps {
 </script>
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import {
-  Badge,
+  InertPill,
   RelativeTime,
   Table,
   TableBody,
@@ -17,15 +17,15 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@wow-two-beta/fe/presentation/display";
-import { DataRegion, useSkeletonItems } from "@wow-two-beta/fe/presentation/feedback";
+} from "@wod-sdk-beta/fe/presentation/display";
+import { DataRegion, useSkeletonItems } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   SelectPicker,
   SelectPickerContent,
   SelectPickerItem,
   SelectPickerTrigger,
   SelectPickerValue,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import { useAuditEntries } from "@/application/audit";
 import { AuditArea, AuditExtensions, AuditOutcome } from "@/domain/audit";
 import { InfoPopover, Panel } from "@/presentation/common/components";
@@ -132,9 +132,9 @@ onMounted(() => void entries.refetch());
             <TableCell class="font-mono text-xs break-all">{{ entry?.subject }}</TableCell>
             <TableCell>
               <span class="block min-w-0">
-                <Badge :variant="entry?.outcome === AuditOutcome.Failed ? 'danger' : 'success'">{{
+                <InertPill :variant="entry?.outcome === AuditOutcome.Failed ? 'danger' : 'success'">{{
                   entry?.outcome === AuditOutcome.Failed ? "Failed" : "Done"
-                }}</Badge>
+                }}</InertPill>
                 <span v-if="entry?.reason" class="mt-1 block max-w-xs text-xs text-muted-foreground">{{
                   entry.reason
                 }}</span>

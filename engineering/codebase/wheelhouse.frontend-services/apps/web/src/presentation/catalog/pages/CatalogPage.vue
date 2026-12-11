@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { Download, ExternalLink } from 'lucide-vue-next';
-import { NoticeTone, notify } from '@wow-two-beta/fe/feedback';
-import { Button, RefreshButton } from '@wow-two-beta/fe/presentation/actions';
-import { Heading, Text } from '@wow-two-beta/fe/presentation/display';
-import { Alert, DataRegion, useSkeletonItems } from '@wow-two-beta/fe/presentation/feedback';
-import { PageHeaderActions } from '@wow-two-beta/fe/presentation/layout';
+import { NoticeTone, notify } from '@wod-sdk-beta/fe/feedback';
+import { Button, RefreshButton } from '@wod-sdk-beta/fe/presentation/actions';
+import { Heading, Text } from '@wod-sdk-beta/fe/presentation/display';
+import { Alert, DataRegion, useSkeletonItems } from '@wod-sdk-beta/fe/presentation/feedback';
+import { PageHeaderActions } from '@wod-sdk-beta/fe/presentation/layout';
 import { useCatalog } from '@/application/catalog';
 import { useWorkspaces } from '@/application/workspaces';
 import { useRefresh } from '@/bootstrap/query';
@@ -14,7 +14,7 @@ import { failureReason } from '@/integration/common';
 import CatalogWorkspacePanel from '../components/CatalogWorkspacePanel.vue';
 
 /**
- * Every app the hubs' `catalog.yml` files list — the wow2 workspace, the ventures hub and the Ocharo hub — against
+ * Every app the hubs' `catalog.yml` files list — the wod workspace, the ventures hub and the Ocharo hub — against
  * Wheelhouse, grouped by hub and then by catalog workspace. Each hub names the commit it was read at; a hub that could
  * not be read shows why, and the others still list theirs. The apps Wheelhouse deploys and has not imported, and the
  * products the catalog changed since, can be selected one by one or a workspace at a time and imported together, or a

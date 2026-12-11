@@ -28,8 +28,8 @@ export interface SettingFieldProps {
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { Check, Dices, LoaderCircle, TriangleAlert } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { CheckboxField, Field } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { CheckboxField, Field } from "@wod-sdk-beta/fe/presentation/forms";
 import { SettingTypes } from "@/domain/settings";
 import SettingInput from "./SettingInput.vue";
 

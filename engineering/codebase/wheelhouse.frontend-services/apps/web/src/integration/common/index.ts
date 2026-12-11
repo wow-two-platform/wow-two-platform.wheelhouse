@@ -10,4 +10,4 @@ export {
 export {
   ApiError,
   type ApiFailure,
-} from "@wow-two-beta/fe/foundation/http";
+} from "@wod-sdk-beta/fe/foundation/http";

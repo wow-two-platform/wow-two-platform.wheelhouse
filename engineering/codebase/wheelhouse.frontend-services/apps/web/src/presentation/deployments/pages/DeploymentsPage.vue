@@ -2,9 +2,9 @@
 import { computed, nextTick, ref, shallowRef } from "vue";
 import { Rocket } from "lucide-vue-next";
 
-import { notify } from "@wow-two-beta/fe/feedback";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { PageHeaderActions } from "@wow-two-beta/fe/presentation/layout";
+import { notify } from "@wod-sdk-beta/fe/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { PageHeaderActions } from "@wod-sdk-beta/fe/presentation/layout";
 
 import {
   buildEntityTree,

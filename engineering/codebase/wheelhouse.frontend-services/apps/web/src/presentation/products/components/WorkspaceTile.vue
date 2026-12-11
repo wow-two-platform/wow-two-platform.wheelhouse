@@ -15,8 +15,8 @@ export interface WorkspaceTileProps {
 }
 </script>
 <script setup lang="ts">
-import { Text } from "@wow-two-beta/fe/presentation/display";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { Text } from "@wod-sdk-beta/fe/presentation/display";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import WorkspaceStatPills from "./WorkspaceStatPills.vue";
 import WorkspaceTrend from "./WorkspaceTrend.vue";
 

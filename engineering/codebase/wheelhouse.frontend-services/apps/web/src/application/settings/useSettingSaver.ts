@@ -1,6 +1,6 @@
 import { onScopeDispose, reactive, toValue, type MaybeRefOrGetter } from "vue";
-import { ApiFailureFactory, type ApiFailure } from "@wow-two-beta/fe/foundation/http";
-import type { Result } from "@wow-two-beta/fe/foundation/results";
+import { ApiFailureFactory, type ApiFailure } from "@wod-sdk-beta/fe/foundation/http";
+import type { Result } from "@wod-sdk-beta/fe/foundation/results";
 import { useQueryCache } from "@/bootstrap/query";
 import type { DeploySettingValue } from "@/domain/deployments";
 import type { SavedSetting } from "@/domain/settings";

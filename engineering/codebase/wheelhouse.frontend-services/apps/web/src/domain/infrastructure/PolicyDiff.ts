@@ -1,5 +1,5 @@
 import type { PolicyDiffHunk, PolicyDiffLine } from './Tailnet';
-import { pluralize } from '@wow-two-beta/fe/foundation/formatters';
+import { pluralize } from '@wod-sdk-beta/fe/foundation/formatters';
 
 const Markers: Readonly<Record<PolicyDiffLine['kind'], string>> = { same: ' ', add: '+', remove: '-' };
 const Words: Readonly<Record<PolicyDiffLine['kind'], string>> = { same: 'unchanged', add: 'added', remove: 'removed' };

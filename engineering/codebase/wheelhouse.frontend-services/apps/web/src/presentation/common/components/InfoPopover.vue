@@ -14,15 +14,15 @@ export interface InfoPopoverProps {
 import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef } from "vue";
 import { Info } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { TailwindBreakpoints, useBreakpointBelow } from "@wow-two-beta/fe/foundation/device";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { TailwindBreakpoints, useBreakpointBelow } from "@wod-sdk-beta/fe/foundation/device";
 import {
   BottomSheet,
   BottomSheetTitle,
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 
 import InfoPopoverContent from "./InfoPopoverContent.vue";
 

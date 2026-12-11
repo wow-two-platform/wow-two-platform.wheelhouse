@@ -15,7 +15,7 @@ export interface PinToggleProps {
 <script setup lang="ts">
 import { computed } from "vue";
 import { Pin, PinOff } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import { usePins } from "@/application/pins";
 
 /** A pin toggle: pressed while pinned. The change shows at once and rolls back if the host refuses it. */

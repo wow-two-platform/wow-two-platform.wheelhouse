@@ -1,5 +1,5 @@
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
-import { useDebouncedValue } from "@wow-two-beta/fe/foundation/async";
+import { useDebouncedValue } from "@wod-sdk-beta/fe/foundation/async";
 import { useAppQuery, useRefresh } from "@/bootstrap/query";
 import { productsApi, type ReleaseSourceQuery } from "@/integration/products";
 

@@ -12,7 +12,7 @@ export interface ProductManageMenuProps {
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { Copy, Github, Pencil, Plus, RefreshCw, Settings2 } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,7 +21,7 @@ import {
   MenuItem,
   MenuLabel,
   MenuSeparator,
-} from "@wow-two-beta/fe/presentation/nav";
+} from "@wod-sdk-beta/fe/presentation/nav";
 import { ConsolePaths } from "@/application/navigation";
 import { usePlacements } from "@/application/infrastructure";
 import { IconAvailability, useProductDescriptor, useProducts } from "@/application/products";
@@ -33,7 +33,7 @@ import { SelfDeployRules } from "@/domain/deployments";
 import { ProductDescriptorRules, ProductStatus, ProductStatusRules } from "@/domain/products";
 import { environmentRank, type InventoryTarget } from "@/domain/targets";
 import { failureReason } from "@/integration/common";
-import { TailwindBreakpoints, useBreakpointBelow } from "@wow-two-beta/fe/foundation/device";
+import { TailwindBreakpoints, useBreakpointBelow } from "@wod-sdk-beta/fe/foundation/device";
 import CloneModal from "@/presentation/products/components/CloneModal.vue";
 import ProductFormModal from "@/presentation/products/components/ProductFormModal.vue";
 import TargetFormModal from "@/presentation/products/components/TargetFormModal.vue";

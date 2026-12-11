@@ -16,7 +16,7 @@ export interface WorkspaceFilterListProps {
 }
 </script>
 <script setup lang="ts">
-import { CheckboxInput } from "@wow-two-beta/fe/presentation/forms";
+import { CheckboxInput } from "@wod-sdk-beta/fe/presentation/forms";
 
 /**
  * Every workspace with its product count and a checkbox; none checked means every workspace. A workspace with a

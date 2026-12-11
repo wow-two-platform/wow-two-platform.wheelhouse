@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { ExternalLink } from 'lucide-vue-next';
 
-import { Badge } from '@wow-two-beta/fe/presentation/display';
-import { Alert, Spinner } from '@wow-two-beta/fe/presentation/feedback';
+import { InertPill } from '@wod-sdk-beta/fe/presentation/display';
+import { Alert, Spinner } from '@wod-sdk-beta/fe/presentation/feedback';
 
 import { useReleaseChangelog } from '@/application/deployments';
 import { ReleaseSets } from '@/domain/deployments';
@@ -45,7 +45,7 @@ const title = computed(() =>
           Not in this set yet: {{ ReleaseSets.notYet(data.notYet) }}. A repository joins the product's sets with its first release.
         </p>
         <p v-if="data.migrations.length" class="flex flex-wrap items-center gap-2">
-          <Badge variant="warning">Has migrations</Badge>
+          <InertPill variant="warning">Has migrations</InertPill>
           <span class="text-xs text-muted-foreground">{{ data.migrations.length }} changed {{ pluralize(data.migrations.length, 'file') }} under Migrations/</span>
         </p>
         <section v-for="item in data.releases" :key="item.release" class="flex flex-col gap-1">

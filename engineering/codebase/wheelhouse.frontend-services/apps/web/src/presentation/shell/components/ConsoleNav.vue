@@ -8,7 +8,7 @@ export interface ConsoleNavProps {
 <script setup lang="ts">
 import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
-import { SidebarMenu, SidebarMenuItem } from '@wow-two-beta/fe/presentation/nav';
+import { SidebarMenu, SidebarMenuItem } from '@wod-sdk-beta/fe/presentation/nav';
 import { ConsolePaths, primaryDestinationOf } from '@/application/navigation';
 import PinnedNav from './PinnedNav.vue';
 import { PrimaryDestinations } from './PrimaryDestinations';

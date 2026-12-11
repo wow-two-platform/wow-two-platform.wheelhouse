@@ -8,8 +8,8 @@ export interface AddServerMenuProps {
 <script setup lang="ts">
 import { computed, ref, shallowRef } from "vue";
 import { ChevronDown, Plus, Rocket, ServerCog } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, MenuItem } from "@wow-two-beta/fe/presentation/nav";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, MenuItem } from "@wod-sdk-beta/fe/presentation/nav";
 import { useEnrollmentChanges, useTailnet } from "@/application/infrastructure";
 import { useServerChanges } from "@/application/servers";
 import type { OneTimeKey } from "@/domain/infrastructure";

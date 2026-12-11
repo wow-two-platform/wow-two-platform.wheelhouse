@@ -17,7 +17,7 @@ import { ReleaseSets } from "@/domain/deployments";
 import { computed } from "vue";
 import { ArrowRight } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import {
   Table,
   TableBody,
@@ -25,7 +25,7 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@wow-two-beta/fe/presentation/display";
+} from "@wod-sdk-beta/fe/presentation/display";
 
 import { useTargetStates } from "@/application/deployments";
 import { compareEnvironments } from "@/domain/deployments";

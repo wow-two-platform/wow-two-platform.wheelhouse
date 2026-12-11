@@ -6,7 +6,7 @@ export interface NavDrawerProps {
 }
 </script>
 <script setup lang="ts">
-import { Drawer, DrawerContent, DrawerTitle } from '@wow-two-beta/fe/presentation/overlays';
+import { Drawer, DrawerContent, DrawerTitle } from '@wod-sdk-beta/fe/presentation/overlays';
 import ConsoleNav from './ConsoleNav.vue';
 
 /** Tablets keep the rail beside the content; this drawer opens the full sidebar over it and closes on navigation. */

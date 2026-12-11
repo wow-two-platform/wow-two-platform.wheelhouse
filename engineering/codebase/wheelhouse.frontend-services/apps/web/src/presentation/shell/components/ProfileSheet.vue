@@ -14,12 +14,12 @@ export interface ProfileSheetProps {
 import { computed, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { LogOut } from 'lucide-vue-next';
-import { useColorMode } from '@wow-two-beta/fe/foundation/primitives';
-import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { Avatar } from '@wow-two-beta/fe/presentation/display';
-import { ToggleGroup, ToggleInput } from '@wow-two-beta/fe/presentation/forms';
-import { SidebarMenu, SidebarMenuItem, SidebarMenuSection } from '@wow-two-beta/fe/presentation/nav';
-import { BottomSheet, BottomSheetTitle } from '@wow-two-beta/fe/presentation/overlays';
+import { useColorMode } from '@wod-sdk-beta/fe/foundation/primitives';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Avatar } from '@wod-sdk-beta/fe/presentation/display';
+import { ToggleGroup, ToggleInput } from '@wod-sdk-beta/fe/presentation/forms';
+import { SidebarMenu, SidebarMenuItem, SidebarMenuSection } from '@wod-sdk-beta/fe/presentation/nav';
+import { BottomSheet, BottomSheetTitle } from '@wod-sdk-beta/fe/presentation/overlays';
 import { AppearanceSchemes, ProfileLinkGroups, shortVersion } from './ProfileLinks';
 import ShowInactiveSwitch from './ShowInactiveSwitch.vue';
 

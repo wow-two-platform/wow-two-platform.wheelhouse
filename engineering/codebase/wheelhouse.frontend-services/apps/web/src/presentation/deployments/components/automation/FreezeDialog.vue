@@ -2,8 +2,8 @@
 import { ref, watch } from 'vue';
 import { Snowflake } from 'lucide-vue-next';
 
-import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { Field, TextInput } from '@wow-two-beta/fe/presentation/forms';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Field, TextInput } from '@wod-sdk-beta/fe/presentation/forms';
 import {
   Modal,
   ModalBody,
@@ -12,7 +12,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from '@wow-two-beta/fe/presentation/overlays';
+} from '@wod-sdk-beta/fe/presentation/overlays';
 
 import { useFreezeDeploys } from '@/application/deployments';
 

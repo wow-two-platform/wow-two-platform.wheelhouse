@@ -9,11 +9,11 @@ export interface ServerUpkeepProps {
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { RefreshCw } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 import { useTailnet, useUpkeep, useUpkeepChanges } from "@/application/infrastructure";
 import { InfraJobRules, InfraJobStatus, UpkeepRules } from "@/domain/infrastructure";
 import { failureReason } from "@/integration/common";

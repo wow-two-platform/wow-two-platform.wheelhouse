@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { KeyRound, ShieldCheck } from "lucide-vue-next";
-import { Button, CopyButton } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, CodeText, DescriptionGroup } from "@wow-two-beta/fe/presentation/display";
-import { Alert, DataRegion } from "@wow-two-beta/fe/presentation/feedback";
-import { Field, TextInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button, CopyButton } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, CodeText, DescriptionGroup } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert, DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
+import { Field, TextInput } from "@wod-sdk-beta/fe/presentation/forms";
 import { useBuiltInVault, useVaultOperations } from "@/application/settings";
 import { useVaults } from "@/application/secrets";
 import { RootKeyRules } from "@/domain/settings";
@@ -70,10 +70,10 @@ const reachable = computed(() => (standalone.data.value ?? []).filter((vault) =>
 <template>
   <Panel title="Built-in vault" description="Secrets every deploy renders, in Wheelhouse's own database under a root key kept apart.">
     <template #actions>
-      <Badge v-if="status.data.value" :variant="status.data.value.state === 'unsealed' ? 'success' : 'warning'">{{
+      <InertPill v-if="status.data.value" :variant="status.data.value.state === 'unsealed' ? 'success' : 'warning'">{{
         status.data.value.state
-      }}</Badge>
-      <Badge v-if="status.data.value?.mode === 'external'" variant="info">deploys still read the standalone vaults</Badge>
+      }}</InertPill>
+      <InertPill v-if="status.data.value?.mode === 'external'" variant="info">deploys still read the standalone vaults</InertPill>
     </template>
     <DataRegion
       :is-first-load="status.isFirstLoad.value"

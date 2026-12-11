@@ -11,10 +11,10 @@ export interface CreateKeyModalProps {
 
 <script setup lang="ts">
 import { onBeforeUnmount, ref, shallowRef, watch } from "vue";
-import { Button, CopyButton } from "@wow-two-beta/fe/presentation/actions";
-import { CodeText } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
-import { CheckboxField, Field, TextInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button, CopyButton } from "@wod-sdk-beta/fe/presentation/actions";
+import { CodeText } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
+import { CheckboxField, Field, TextInput } from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -23,7 +23,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 import { useAppForm } from "@/bootstrap/form";
 import {
   createIntegrationKeyForm,

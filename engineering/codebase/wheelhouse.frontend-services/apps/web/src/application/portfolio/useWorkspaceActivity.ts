@@ -1,5 +1,5 @@
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
-import { ResultExtensions } from "@wow-two-beta/fe/foundation/results";
+import { ResultExtensions } from "@wod-sdk-beta/fe/foundation/results";
 import { DeploymentKeys } from "@/application/deployments/DeploymentKeys";
 import { ownerTimeZone } from "@/application/deployments/hooks/useDeploymentHistoryViews";
 import { useAppQuery } from "@/bootstrap/query";

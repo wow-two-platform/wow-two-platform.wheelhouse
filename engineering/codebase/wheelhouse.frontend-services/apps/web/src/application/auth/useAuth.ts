@@ -1,11 +1,11 @@
 import { onMounted, onScopeDispose, ref, type Ref } from "vue";
-import { AuthStatus } from "@wow-two-beta/fe/auth";
-import { feedbackSessionExpiry } from "@wow-two-beta/fe/feedback";
+import { AuthStatus } from "@wod-sdk-beta/fe/auth";
+import { feedbackSessionExpiry } from "@wod-sdk-beta/fe/feedback";
 import {
   ApiFailureFactory,
   type ApiFailure,
-} from "@wow-two-beta/fe/foundation/http";
-import type { Result } from "@wow-two-beta/fe/foundation/results";
+} from "@wod-sdk-beta/fe/foundation/http";
+import type { Result } from "@wod-sdk-beta/fe/foundation/results";
 import type { CurrentUser } from "@/domain/auth";
 import { authApi } from "@/integration/auth";
 import { sessionBridge } from "@/integration/common";

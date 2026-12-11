@@ -11,11 +11,11 @@ export interface SecretsEditorProps {
 <script setup lang="ts">
 import { computed, ref, shallowRef } from "vue";
 import { History, KeyRound, Link2, Plus, RefreshCw } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
-import { ConfirmPopover } from "@wow-two-beta/fe/presentation/overlays";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
+import { ConfirmPopover } from "@wod-sdk-beta/fe/presentation/overlays";
 import {
-  Badge,
+  InertPill,
   EmptyState,
   RelativeTime,
   Table,
@@ -24,7 +24,7 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@wow-two-beta/fe/presentation/display";
+} from "@wod-sdk-beta/fe/presentation/display";
 import { useRegenerateSecret, useSettingKeys, useSettingLinks, useSettingSaver } from "@/application/settings";
 import { EnvironmentSettingsRules, type EnvironmentKey } from "@/domain/settings";
 import { DeleteConfirm } from "@/presentation/common/components";
@@ -105,16 +105,16 @@ const adding = ref(false);
             <span class="flex flex-col gap-1">
               <span class="font-mono text-xs">{{ row.key }}</span>
               <span class="flex flex-wrap gap-1">
-                <Badge v-if="row.required && !row.vault" variant="warning">required</Badge>
-                <Badge v-if="row.type !== 'text'" variant="neutral">{{ row.type }}</Badge>
-                <Badge v-if="row.adHoc" variant="neutral">added</Badge>
-                <Badge v-if="row.unapplied" variant="info">changed</Badge>
-                <Badge v-if="EnvironmentSettingsRules.canRegenerate(row)" variant="neutral" :title="EnvironmentSettingsRules.generateLabel(row.generate) ?? undefined"
-                  >generated</Badge
+                <InertPill v-if="row.required && !row.vault" variant="warning">required</InertPill>
+                <InertPill v-if="row.type !== 'text'" variant="neutral">{{ row.type }}</InertPill>
+                <InertPill v-if="row.adHoc" variant="neutral">added</InertPill>
+                <InertPill v-if="row.unapplied" variant="info">changed</InertPill>
+                <InertPill v-if="EnvironmentSettingsRules.canRegenerate(row)" variant="neutral" :title="EnvironmentSettingsRules.generateLabel(row.generate) ?? undefined"
+                  >generated</InertPill
                 >
-                <Badge v-if="EnvironmentSettingsRules.isLinked(row)" variant="neutral">linked</Badge>
-                <Badge v-if="row.unread" variant="warning" title="Generated, and nothing reads it: no from, no link from another product">unread</Badge>
-                <Badge v-if="row.held" variant="info" title="No service of this release declares it; it waits for a release that does">held</Badge>
+                <InertPill v-if="EnvironmentSettingsRules.isLinked(row)" variant="neutral">linked</InertPill>
+                <InertPill v-if="row.unread" variant="warning" title="Generated, and nothing reads it: no from, no link from another product">unread</InertPill>
+                <InertPill v-if="row.held" variant="info" title="No service of this release declares it; it waits for a release that does">held</InertPill>
               </span>
               <span v-if="row.link && row.vault" class="flex items-center gap-1 text-xs text-muted-foreground"
                 ><Link2 :size="12" aria-hidden="true" />{{ EnvironmentSettingsRules.sourceLabel(row) }}</span
@@ -139,10 +139,10 @@ const adding = ref(false);
             <template v-if="row.vault">{{ row.vault.updatedBy }} · <RelativeTime :value="row.vault.updatedAt" /></template>
           </TableCell>
           <TableCell>
-            <Badge
+            <InertPill
               v-if="EnvironmentSettingsRules.expiryLabel(row.vault?.expiry)"
               :variant="EnvironmentSettingsRules.expiryTone(row.vault?.expiry)"
-              >{{ EnvironmentSettingsRules.expiryLabel(row.vault?.expiry) }}</Badge
+              >{{ EnvironmentSettingsRules.expiryLabel(row.vault?.expiry) }}</InertPill
             >
             <span v-else-if="row.vault?.expiresAt" class="text-xs text-muted-foreground">{{ row.vault.expiresAt.slice(0, 10) }}</span>
           </TableCell>

@@ -11,8 +11,8 @@ export interface SettingsEditorProps {
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { Link2, Plus, Sparkles } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, EmptyState } from "@wow-two-beta/fe/presentation/display";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, EmptyState } from "@wod-sdk-beta/fe/presentation/display";
 import { useSettingKeys, useSettingLinks, useSettingSaver } from "@/application/settings";
 import { EnvironmentSettingsRules, type EnvironmentKey } from "@/domain/settings";
 import { DeleteConfirm } from "@/presentation/common/components";
@@ -91,11 +91,11 @@ async function save(row: EnvironmentKey, value: string, confirmPlain: boolean): 
           />
         </div>
         <div class="flex shrink-0 flex-wrap items-center gap-2 md:pt-7">
-          <Badge v-if="row.source === 'missing'" variant="warning">missing</Badge>
-          <Badge v-if="EnvironmentSettingsRules.isLinked(row)" variant="neutral">linked</Badge>
-          <Badge v-if="row.unapplied" variant="info">changed</Badge>
-          <Badge v-if="row.adHoc" variant="neutral">added</Badge>
-          <Badge v-if="row.held" variant="info" title="No service of this release declares it; it waits for a release that does">held</Badge>
+          <InertPill v-if="row.source === 'missing'" variant="warning">missing</InertPill>
+          <InertPill v-if="EnvironmentSettingsRules.isLinked(row)" variant="neutral">linked</InertPill>
+          <InertPill v-if="row.unapplied" variant="info">changed</InertPill>
+          <InertPill v-if="row.adHoc" variant="neutral">added</InertPill>
+          <InertPill v-if="row.held" variant="info" title="No service of this release declares it; it waits for a release that does">held</InertPill>
           <Button
             v-if="EnvironmentSettingsRules.canLink(row)"
             variant="ghost"

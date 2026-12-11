@@ -21,7 +21,7 @@ const {
   export { productsApi } from './src/integration/products';
   export { sessionBridge } from './src/integration/common';
   export { queryClient, queryPlugin, useAppQuery } from './src/bootstrap/query';
-  export { feedbackBus } from '@wow-two-beta/fe/feedback';
+  export { feedbackBus } from '@wod-sdk-beta/fe/feedback';
   export { timeoutManager } from '@tanstack/vue-query';
   export { createRenderer, h, nextTick } from 'vue';
 `);

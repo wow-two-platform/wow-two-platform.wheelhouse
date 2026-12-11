@@ -10,8 +10,8 @@ export interface AddKeyModalProps {
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   CheckboxField,
   Field,
@@ -21,7 +21,7 @@ import {
   SelectPickerTrigger,
   SelectPickerValue,
   TextInput,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -30,7 +30,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 import { useSettingKeys } from "@/application/settings";
 import { SettingTypes, type SettingType } from "@/domain/settings";
 import { failureReason } from "@/integration/common";

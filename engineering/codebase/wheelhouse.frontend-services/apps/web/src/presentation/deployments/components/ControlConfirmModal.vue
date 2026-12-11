@@ -16,10 +16,10 @@ export interface ControlConfirmModalProps {
 import { computed, ref, shallowRef, watch } from "vue";
 import { Copy as CopyIcon, Eraser, Pause, Play, RotateCw, SquareTerminal } from "lucide-vue-next";
 
-import { Button, CopyButton } from "@wow-two-beta/fe/presentation/actions";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
-import { Field, FilePicker, RadioField, RadioGroup, TextInput } from "@wow-two-beta/fe/presentation/forms";
-import { TypedConfirmModal } from "@wow-two-beta/fe/presentation/overlays";
+import { Button, CopyButton } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
+import { Field, FilePicker, RadioField, RadioGroup, TextInput } from "@wod-sdk-beta/fe/presentation/forms";
+import { TypedConfirmModal } from "@wod-sdk-beta/fe/presentation/overlays";
 
 import { useTargetControl } from "@/application/deployments";
 import { JobStatus } from "@/domain/deployments";

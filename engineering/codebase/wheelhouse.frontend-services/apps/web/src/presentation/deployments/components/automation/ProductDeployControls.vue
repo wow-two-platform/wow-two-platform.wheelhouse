@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-import { SwitchField } from '@wow-two-beta/fe/presentation/forms';
+import { SwitchField } from '@wod-sdk-beta/fe/presentation/forms';
 
 import {
   useDeployFreezes,

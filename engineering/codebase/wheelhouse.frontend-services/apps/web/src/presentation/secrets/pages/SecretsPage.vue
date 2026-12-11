@@ -1,29 +1,29 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { ChevronLeft, KeyRound } from "lucide-vue-next";
-import { Button, RefreshButton } from "@wow-two-beta/fe/presentation/actions";
+import { Button, RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
 import {
-  Badge,
+  InertPill,
   EmptyState,
   TabsGroup,
   TabsGroupList,
   TabsGroupTab,
   TabsGroupPanel,
-} from "@wow-two-beta/fe/presentation/display";
+} from "@wod-sdk-beta/fe/presentation/display";
 import {
   Alert,
   DataRegion,
   SkeletonStateGroup,
   SkeletonStateSlot,
-} from "@wow-two-beta/fe/presentation/feedback";
+} from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   SelectPicker,
   SelectPickerTrigger,
   SelectPickerValue,
   SelectPickerContent,
   SelectPickerItem,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import {
   SecretKeys,
   useVaultHygiene,
@@ -36,9 +36,9 @@ import { VaultStatus } from "@/domain/secrets";
 import {
   ListDetailLayout,
   PageHeaderActions,
-} from "@wow-two-beta/fe/presentation/layout";
+} from "@wod-sdk-beta/fe/presentation/layout";
 import { InfoPopover, Panel } from "@/presentation/common/components";
-import { useListDetailRoute } from "@wow-two-beta/fe/router";
+import { useListDetailRoute } from "@wod-sdk-beta/fe/router";
 import NamespaceList from "../components/NamespaceList.vue";
 import SecretsTable from "../components/SecretsTable.vue";
 import TokensTable from "../components/TokensTable.vue";
@@ -156,9 +156,9 @@ function selectNamespace(slug: string): void {
       </template>
       <template #actions>
         <SkeletonStateSlot shape="circle"
-          ><Badge :variant="selected ? VaultTone[selected.status] : 'success'">{{
+          ><InertPill :variant="selected ? VaultTone[selected.status] : 'success'">{{
             selected?.status ?? "unsealed"
-          }}</Badge></SkeletonStateSlot
+          }}</InertPill></SkeletonStateSlot
         >
         <SelectPicker
           v-if="(vaults?.length ?? 0) > 1"
@@ -210,13 +210,13 @@ function selectNamespace(slug: string): void {
           class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground"
         >
           <SkeletonStateSlot shape="circle"
-            ><Badge :variant="dueCount > 0 ? 'warning' : 'success'">
+            ><InertPill :variant="dueCount > 0 ? 'warning' : 'success'">
               {{
                 dueCount > 0
                   ? `${dueCount} rotation ${pluralize(dueCount, "issue")}`
                   : "Rotation up to date"
               }}
-            </Badge></SkeletonStateSlot
+            </InertPill></SkeletonStateSlot
           >
           <SkeletonStateSlot
             >{{ hygieneData?.secrets ?? 0 }} secrets ·

@@ -9,7 +9,7 @@ export interface ConditionBadgeProps {
 </script>
 
 <script setup lang="ts">
-import { Badge } from "@wow-two-beta/fe/presentation/display";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
 
 import { DeploymentExtensions } from "@/domain/deployments";
 
@@ -19,7 +19,7 @@ const props = defineProps<ConditionBadgeProps>();
 </script>
 
 <template>
-  <Badge :variant="DeploymentExtensions.conditionVariant(props.condition)">
+  <InertPill :variant="DeploymentExtensions.conditionVariant(props.condition)">
     {{ DeploymentExtensions.label(props.condition) }}
-  </Badge>
+  </InertPill>
 </template>

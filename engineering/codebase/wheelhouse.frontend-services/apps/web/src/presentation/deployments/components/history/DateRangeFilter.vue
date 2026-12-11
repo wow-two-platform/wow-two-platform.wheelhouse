@@ -12,12 +12,12 @@ export interface DateRangeFilterProps {
 import { computed, ref } from "vue";
 import { CalendarRange, ChevronDown } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { BottomSheet, BottomSheetTitle, Popover, PopoverContent, PopoverTrigger } from "@wow-two-beta/fe/presentation/overlays";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { BottomSheet, BottomSheetTitle, Popover, PopoverContent, PopoverTrigger } from "@wod-sdk-beta/fe/presentation/overlays";
 
 import { DeploymentFilters, type DeploymentRange as Range } from "@/domain/deployments";
 
-import { TailwindBreakpoints, useBreakpointBelow } from "@wow-two-beta/fe/foundation/device";
+import { TailwindBreakpoints, useBreakpointBelow } from "@wod-sdk-beta/fe/foundation/device";
 import DateRangeChoices from "./DateRangeChoices.vue";
 
 /**

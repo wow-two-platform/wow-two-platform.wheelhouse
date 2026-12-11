@@ -10,7 +10,7 @@ export type IntegrationScope = (typeof IntegrationScope)[keyof typeof Integratio
 export const IntegrationScopes: readonly { value: IntegrationScope; description: string }[] = [
   { value: IntegrationScope.CatalogRead, description: 'Read products, their lifecycle, sites and vault namespaces.' },
   { value: IntegrationScope.DeploymentsRead, description: 'Read servers, targets, deployment status and health through MCP.' },
-  { value: IntegrationScope.SettingsWrite, description: 'Save settings and secrets of any environment, write-only: the wow2 CLI.' },
+  { value: IntegrationScope.SettingsWrite, description: 'Save settings and secrets of any environment, write-only: the wod CLI.' },
 ];
 
 /** A key another program presents to read Wheelhouse, or to write settings; never its secret. */

@@ -25,8 +25,8 @@ export interface ProductGroupSectionProps {
 </script>
 <script setup lang="ts">
 import { ChevronDown } from "lucide-vue-next";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
-import { Text } from "@wow-two-beta/fe/presentation/display";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
+import { Text } from "@wod-sdk-beta/fe/presentation/display";
 import ProductListRow from "./ProductListRow.vue";
 import ProductTile from "./ProductTile.vue";
 

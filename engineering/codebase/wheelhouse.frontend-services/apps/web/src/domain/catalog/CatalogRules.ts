@@ -6,7 +6,7 @@ import {
   type CatalogImportResult,
   type CatalogSource,
 } from './Catalog';
-import { pluralize } from '@wow-two-beta/fe/foundation/formatters';
+import { pluralize } from '@wod-sdk-beta/fe/foundation/formatters';
 
 /** One catalog workspace's apps, and how many of them can be imported, are in Wheelhouse, or deploy elsewhere. */
 export interface CatalogWorkspaceGroup {

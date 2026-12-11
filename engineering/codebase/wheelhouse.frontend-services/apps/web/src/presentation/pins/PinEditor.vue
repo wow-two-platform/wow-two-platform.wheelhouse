@@ -17,7 +17,7 @@ import {
   SortableGroupHandle,
   SortableGroupItem,
   SortableGroupMoveButton,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import { usePins } from "@/application/pins";
 import PinIcon from "./PinIcon.vue";
 

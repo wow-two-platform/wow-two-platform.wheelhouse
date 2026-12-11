@@ -11,7 +11,7 @@ export interface ReleaseLabelProps {
 </script>
 <script setup lang="ts">
 import { computed } from "vue";
-import { Tag } from "@wow-two-beta/fe/presentation/display";
+import { Tag } from "@wod-sdk-beta/fe/presentation/display";
 import { ReleaseSets } from "@/domain/deployments";
 
 /**

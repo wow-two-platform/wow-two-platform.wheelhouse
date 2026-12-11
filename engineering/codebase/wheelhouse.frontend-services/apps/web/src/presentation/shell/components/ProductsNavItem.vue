@@ -9,7 +9,7 @@ export interface ProductsNavItemProps {
 import { computed } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { Boxes, Layers } from "lucide-vue-next";
-import { SidebarMenuItem } from "@wow-two-beta/fe/presentation/nav";
+import { SidebarMenuItem } from "@wod-sdk-beta/fe/presentation/nav";
 import { ConsolePaths, primaryDestinationOf, productTrailOf, workspaceLocation } from "@/application/navigation";
 import { usePortfolio } from "@/application/portfolio/usePortfolio";
 import { ProductStatusRules } from "@/domain/products";

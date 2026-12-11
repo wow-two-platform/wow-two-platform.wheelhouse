@@ -9,9 +9,9 @@ export interface ReleaseSourceFieldsProps {
 </script>
 
 <script setup lang="ts">
-import { Alert, Spinner } from "@wow-two-beta/fe/presentation/feedback";
-import { Field, TextInput } from "@wow-two-beta/fe/presentation/forms";
-import { RefreshButton } from "@wow-two-beta/fe/presentation/actions";
+import { Alert, Spinner } from "@wod-sdk-beta/fe/presentation/feedback";
+import { Field, TextInput } from "@wod-sdk-beta/fe/presentation/forms";
+import { RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
 import { useProductReleaseSource } from "@/application/products";
 import { failureReason } from "@/integration/common";
 

@@ -8,7 +8,7 @@ export interface MintedKeysProps {
 </script>
 
 <script setup lang="ts">
-import { Badge } from "@wow-two-beta/fe/presentation/display";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
 import { Measures } from "@/domain/common";
 
 /** Each minted key's ID, tags, node and expiry; the key itself never leaves the control host. */
@@ -27,7 +27,7 @@ defineSlots<{}>();
         class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"
       >
         <span class="font-mono">{{ mint.keyId }}</span>
-        <Badge v-for="tag in mint.tags" :key="tag" variant="outline" size="sm">{{ tag }}</Badge>
+        <InertPill v-for="tag in mint.tags" :key="tag" variant="outline" size="sm">{{ tag }}</InertPill>
         <span v-if="mint.node" class="text-muted-foreground">{{ mint.node }}</span>
         <span class="text-muted-foreground sm:ms-auto">expires {{ Measures.moment(mint.expires) }}</span>
       </li>

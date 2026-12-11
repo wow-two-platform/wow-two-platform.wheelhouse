@@ -20,9 +20,9 @@ export interface EnrollmentModalProps {
 
 <script setup lang="ts">
 import { computed, ref, shallowRef } from "vue";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Alert, Spinner } from "@wow-two-beta/fe/presentation/feedback";
-import { Field, NumberInput, TextAreaInput, TextInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert, Spinner } from "@wod-sdk-beta/fe/presentation/feedback";
+import { Field, NumberInput, TextAreaInput, TextInput } from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -31,8 +31,8 @@ import {
   ModalHeader,
   ModalSize,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
-import { useFormDialogSession } from "@wow-two-beta/fe/forms-engine";
+} from "@wod-sdk-beta/fe/presentation/overlays";
+import { useFormDialogSession } from "@wod-sdk-beta/fe/forms-engine";
 import { useAppForm } from "@/bootstrap/form";
 import {
   adminAfterLogin,

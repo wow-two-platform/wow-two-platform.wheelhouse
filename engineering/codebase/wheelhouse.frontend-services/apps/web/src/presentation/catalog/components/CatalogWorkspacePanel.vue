@@ -20,9 +20,9 @@ export interface CatalogWorkspacePanelProps {
 import { computed } from "vue";
 import { Download } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, DataTable, type DataTableColumn } from "@wow-two-beta/fe/presentation/display";
-import { CheckboxField } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, DataTable, type DataTableColumn } from "@wod-sdk-beta/fe/presentation/display";
+import { CheckboxField } from "@wod-sdk-beta/fe/presentation/forms";
 
 import { CatalogEntryState, CatalogRules, WorkspaceSelection, type CatalogEntry } from "@/domain/catalog";
 import { Panel } from "@/presentation/common/components";
@@ -71,8 +71,8 @@ const state = computed(() =>
         <span v-if="props.group" class="font-mono text-xs font-normal text-muted-foreground">{{
           props.group.slug
         }}</span>
-        <Badge v-if="props.group && !props.isKnown" size="sm" variant="info" title="Importing creates this workspace"
-          >New</Badge
+        <InertPill v-if="props.group && !props.isKnown" size="sm" variant="info" title="Importing creates this workspace"
+          >New</InertPill
         >
       </span>
     </template>
@@ -141,7 +141,7 @@ const state = computed(() =>
           >
         </div>
         <span v-else-if="column.key === 'kind'" class="capitalize">{{ row.kind }}</span>
-        <Badge
+        <InertPill
           v-else-if="column.key === 'state'"
           size="sm"
           :variant="States[CatalogRules.stateOf(row)].variant"
@@ -154,7 +154,7 @@ const state = computed(() =>
                   ? 'Not deployed'
                   : `Deployed by ${row.deploy}`
           "
-          >{{ States[CatalogRules.stateOf(row)].label }}</Badge
+          >{{ States[CatalogRules.stateOf(row)].label }}</InertPill
         >
       </template>
     </DataTable>

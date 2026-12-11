@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SwitchField } from '@wow-two-beta/fe/presentation/forms';
+import { SwitchField } from '@wod-sdk-beta/fe/presentation/forms';
 import { useShowInactive } from '@/application/preferences';
 
 /** The one "Show inactive" switch: inactive products and services stay hidden everywhere until it is on. */

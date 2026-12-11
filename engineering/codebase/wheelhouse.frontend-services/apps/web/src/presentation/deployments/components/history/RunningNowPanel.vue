@@ -16,13 +16,13 @@ export interface RunningNowPanelProps {
 
 <script setup lang="ts">
 import { ReleaseSets } from "@/domain/deployments";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { ServiceControls } from "@/domain/deployments/controls";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import { LoaderCircle } from "lucide-vue-next";
 
-import { Badge } from "@wow-two-beta/fe/presentation/display";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
 
 import { ConsolePaths } from "@/application/navigation";
 import { Measures } from "@/domain/common";
@@ -70,7 +70,7 @@ function elapsed(item: DeploymentItem): string {
           <span class="min-w-0">
             <span class="flex flex-wrap items-center gap-2">
               <span class="font-medium">{{ item.product ? (props.productNames.get(item.product) ?? item.product) : item.targetId }}</span>
-              <Badge :variant="item.environment === 'prod' ? 'info' : 'neutral'">{{ item.environment ?? item.targetId }}</Badge>
+              <InertPill :variant="item.environment === 'prod' ? 'info' : 'neutral'">{{ item.environment ?? item.targetId }}</InertPill>
               <span class="font-mono text-xs">{{
                 item.operation ? ServiceControls.labelOf(item.operation) : ReleaseSets.text(item.release) || item.bundleId
               }}</span>

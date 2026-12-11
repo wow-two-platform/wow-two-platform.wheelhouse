@@ -11,11 +11,11 @@ export interface AttemptsToggleProps {
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { Eye, EyeOff } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Tooltip } from "@wow-two-beta/fe/presentation/overlays";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Tooltip } from "@wod-sdk-beta/fe/presentation/overlays";
 
 import { useShowAllAttempts } from "@/application/preferences";
 

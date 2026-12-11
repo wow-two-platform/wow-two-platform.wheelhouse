@@ -9,7 +9,7 @@ export interface VaultStateAlertProps {
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 
 /** Says why secrets neither save nor render: a sealed built-in vault, or an unreachable standalone one. */
 defineOptions({ name: "VaultStateAlert" });

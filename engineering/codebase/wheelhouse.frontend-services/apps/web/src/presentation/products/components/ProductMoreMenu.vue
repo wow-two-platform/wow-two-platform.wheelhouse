@@ -9,14 +9,14 @@ export interface ProductMoreMenuProps {
 <script setup lang="ts">
 import { computed } from "vue";
 import { Ellipsis, Eye, EyeOff, Github, Pencil, Pin, PinOff } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
   MenuItem,
   MenuSeparator,
-} from "@wow-two-beta/fe/presentation/nav";
+} from "@wod-sdk-beta/fe/presentation/nav";
 import { usePins } from "@/application/pins";
 import { useProducts } from "@/application/products";
 import { PinKind } from "@/domain/pins";

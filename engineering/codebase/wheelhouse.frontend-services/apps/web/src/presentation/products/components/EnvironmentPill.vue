@@ -13,9 +13,9 @@ export interface EnvironmentPillProps {
 import { ReleaseSets } from "@/domain/deployments";
 import { computed } from "vue";
 import { Clock, Eye, X } from "lucide-vue-next";
-import { RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { SkeletonState } from "@wow-two-beta/fe/presentation/feedback";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@wow-two-beta/fe/presentation/overlays";
+import { RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { SkeletonState } from "@wod-sdk-beta/fe/presentation/feedback";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@wod-sdk-beta/fe/presentation/overlays";
 import { DeployStateWords, SubstateWords } from "@/domain/common";
 import { PillState, PillStateWords } from "@/domain/portfolio";
 import { statusClass, StatusIcons, statusIconClass } from "@/presentation/common/components";

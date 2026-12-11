@@ -2,8 +2,8 @@
 import { defineAsyncComponent, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import { Check, Pencil } from 'lucide-vue-next';
-import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { DataRegion, SkeletonState } from '@wow-two-beta/fe/presentation/feedback';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { DataRegion, SkeletonState } from '@wod-sdk-beta/fe/presentation/feedback';
 import { usePinned } from '@/application/pins';
 import { PinIcon } from '@/presentation/pins';
 

@@ -103,25 +103,25 @@ test("a workspace's importable apps are selected and cleared together, leaving o
 test("the catalog groups hub by hub in the read order, each with its workspaces and counts, a failed hub empty", () => {
   const catalog = {
     sources: [
-      hub("wow-two/wow-two-ws", { name: "wow2", commit: "4f2c9e1a7b3d" }),
+      hub("wod-hq/wod-ws", { name: "wod", commit: "4f2c9e1a7b3d" }),
       hub("o/ventures", { name: "10x Ventures", commit: "aa11bb22cc33" }),
       hub("ocharo-hq/ocharo-ws", { commit: "ff00", error: "catalog.yml in ocharo-hq/ocharo-ws@main, line 3: …" }),
     ],
     workspaces: [
-      { slug: "wow2-platform", name: "wow2 platform", description: "", source: "wow-two/wow-two-ws" },
+      { slug: "wod-platform", name: "wod platform", description: "", source: "wod-hq/wod-ws" },
       { slug: "ventures", name: "Ventures", description: "", source: "o/ventures" },
     ],
-    entries: [...entries, entry("logs", { workspace: "wow2-platform", source: "wow-two/wow-two-ws" }), entry("lost", { source: "x/gone" })],
+    entries: [...entries, entry("logs", { workspace: "wod-platform", source: "wod-hq/wod-ws" }), entry("lost", { source: "x/gone" })],
   };
   const hubs = CatalogRules.sources(catalog);
-  assert.deepEqual(hubs.map((group) => group.name), ["wow2", "10x Ventures", "ocharo-hq/ocharo-ws", "x/gone"]);
+  assert.deepEqual(hubs.map((group) => group.name), ["wod", "10x Ventures", "ocharo-hq/ocharo-ws", "x/gone"]);
   assert.deepEqual(hubs.map((group) => group.groups.map((workspace) => workspace.slug)),
-    [["wow2-platform"], ["ventures"], [], ["ventures"]]);
+    [["wod-platform"], ["ventures"], [], ["ventures"]]);
   assert.deepEqual(hubs.map((group) => [group.entries, group.importable]), [[1, 1], [4, 2], [0, 0], [1, 1]]);
   assert.equal(CatalogRules.sourceCountsLine(hubs[1]), "4 apps · 2 importable");
   assert.equal(CatalogRules.sourceCountsLine({ ...hubs[0], importable: 0 }), "1 app · nothing to import");
   assert.equal(CatalogRules.sourceCountsLine(hubs[2]), "Not listed");
-  assert.equal(CatalogRules.sourceHref(hubs[0].source), "https://github.com/wow-two/wow-two-ws/blob/4f2c9e1a7b3d/catalog.yml");
+  assert.equal(CatalogRules.sourceHref(hubs[0].source), "https://github.com/wod-hq/wod-ws/blob/4f2c9e1a7b3d/catalog.yml");
   assert.equal(CatalogRules.sourceHref(hub("o/r")), "https://github.com/o/r/blob/main/catalog.yml");
   assert.equal(CatalogRules.sourceHref(hubs[3].source), null);
   assert.equal(CatalogRules.sourceHref(hub("not a repository")), null);
@@ -136,10 +136,10 @@ test("the import result and the source read as one line each", () => {
     "Moved 1 product and updated 1 product.");
   assert.equal(CatalogRules.summary({ createdWorkspaces: 0, createdProducts: 0, movedProducts: 0, updatedProducts: 2 }),
     "Updated 2 products.");
-  assert.equal(CatalogRules.sourceLabel({ repository: "wow-two/wow-two-ws", path: "catalog.yml", ref: "main",
-    commit: "4f2c9e1a7b3d" }), "wow-two/wow-two-ws@4f2c9e1");
-  assert.equal(CatalogRules.sourceLabel({ repository: "wow-two/wow-two-ws", path: "catalog.yml", ref: "main", commit: null }),
-    "wow-two/wow-two-ws@main");
+  assert.equal(CatalogRules.sourceLabel({ repository: "wod-hq/wod-ws", path: "catalog.yml", ref: "main",
+    commit: "4f2c9e1a7b3d" }), "wod-hq/wod-ws@4f2c9e1");
+  assert.equal(CatalogRules.sourceLabel({ repository: "wod-hq/wod-ws", path: "catalog.yml", ref: "main", commit: null }),
+    "wod-hq/wod-ws@main");
   const warnings = [1, 2, 3].map((index) => ({ slug: `app-${index}`, message: "created without images" }));
   assert.equal(CatalogRules.warningLine({ warnings }),
     "app-1: created without images; app-2: created without images; and 1 more");

@@ -11,9 +11,9 @@ import { ReleaseSets } from "@/domain/deployments";
 import { computed, ref } from "vue";
 import { Rocket } from "lucide-vue-next";
 
-import { Button, RefreshButton } from "@wow-two-beta/fe/presentation/actions";
+import { Button, RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
 import {
-  Badge,
+  InertPill,
   RelativeTime,
   Table,
   TableBody,
@@ -22,15 +22,15 @@ import {
   TableHeaderCell,
   TableRow,
   Text,
-} from "@wow-two-beta/fe/presentation/display";
-import { DataRegion, useSkeletonItems } from "@wow-two-beta/fe/presentation/feedback";
+} from "@wod-sdk-beta/fe/presentation/display";
+import { DataRegion, useSkeletonItems } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   SelectPicker,
   SelectPickerContent,
   SelectPickerItem,
   SelectPickerTrigger,
   SelectPickerValue,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 
 import { useRefresh } from "@/bootstrap/query";
 import { useReleaseArtifacts } from "@/application/deployments";
@@ -127,9 +127,9 @@ const rows = useSkeletonItems(() => (releases.data.value ? visible.value : undef
             <TableCell>
               <span class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                 <Text as="span" class="font-mono text-xs font-medium">{{ ReleaseSets.text(artifact?.release) }}</Text>
-                <Badge :variant="artifact?.kind === 'candidate' ? 'neutral' : 'success'">{{
+                <InertPill :variant="artifact?.kind === 'candidate' ? 'neutral' : 'success'">{{
                   artifact?.kind === "candidate" ? "Commit build" : artifact?.prerelease ? "Pre-release" : "Release"
-                }}</Badge>
+                }}</InertPill>
               </span>
             </TableCell>
             <TableCell v-if="!props.product" class="text-xs">{{ artifact?.product }}</TableCell>

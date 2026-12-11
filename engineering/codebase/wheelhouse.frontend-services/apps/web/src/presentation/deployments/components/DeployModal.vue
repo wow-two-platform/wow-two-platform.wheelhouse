@@ -21,9 +21,9 @@ import { ReleaseSets } from "@/domain/deployments";
 import { computed, ref, shallowRef, watch } from "vue";
 import { ArrowLeft, Hammer, Rocket, ShieldCheck } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge } from "@wow-two-beta/fe/presentation/display";
-import { Alert, Spinner } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert, Spinner } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   Field,
   SelectPicker,
@@ -35,7 +35,7 @@ import {
   TextInput,
   TypedConfirmField,
   useTypedConfirmation,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -45,7 +45,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 
 import {
   useCoveringFreeze,
@@ -737,7 +737,7 @@ function close(open: boolean): void {
             description="This release does not declare that the previous images run on its schema. If the rollout fails after replacing containers, the target stays on it until you recover it by hand."
           />
           <p v-if="risks.length" class="flex flex-wrap gap-1.5" aria-label="Release risks">
-            <Badge v-for="risk in risks" :key="risk" variant="warning">{{ risk }}</Badge>
+            <InertPill v-for="risk in risks" :key="risk" variant="warning">{{ risk }}</InertPill>
           </p>
           <ReleaseChangelog
             v-if="isProd && selectedTarget && selectedRelease && selectedRelease.kind === 'release' && !prodState.loading.value"

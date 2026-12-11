@@ -5,10 +5,10 @@ import { computed, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { ArrowRight, Crosshair, ExternalLink, FileText, RotateCcw, SlidersHorizontal, TriangleAlert, Undo2, Wrench } from "lucide-vue-next";
 
-import { Button, RefreshButton } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, DescriptionGroup, RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { Alert, DataRegion } from "@wow-two-beta/fe/presentation/feedback";
-import { PageHeaderActions } from "@wow-two-beta/fe/presentation/layout";
+import { Button, RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, DescriptionGroup, RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert, DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
+import { PageHeaderActions } from "@wod-sdk-beta/fe/presentation/layout";
 
 import { useDeploymentDetail, useDeploymentOutcome, useDeploymentTargets, useTargetState } from "@/application/deployments";
 import { ConsolePaths, productLocation } from "@/application/navigation";
@@ -276,10 +276,10 @@ function rollBack(): void {
                     <span class="font-mono text-base font-semibold" :class="deployment?.operation ? 'text-muted-foreground' : ''">{{
                       ReleaseSets.text(deployment?.release) || deployment?.bundleId || "—"
                     }}</span>
-                    <Badge :variant="deployment?.environment === 'prod' ? 'info' : 'neutral'">{{
+                    <InertPill :variant="deployment?.environment === 'prod' ? 'info' : 'neutral'">{{
                       deployment?.environment ?? deployment?.targetId ?? "—"
-                    }}</Badge>
-                    <Badge v-if="deployment?.kind === 'candidate'" variant="neutral">commit build</Badge>
+                    }}</InertPill>
+                    <InertPill v-if="deployment?.kind === 'candidate'" variant="neutral">commit build</InertPill>
                   </span>
                 </span>
               </span>
@@ -508,7 +508,7 @@ function rollBack(): void {
                       >· {{ ChangeReasonWords[row.result.reason] ?? row.result.reason }}</span
                     >
                   </template>
-                  <Badge v-else-if="row.legacy" :variant="row.legacy.tone">{{ row.legacy.label }}</Badge>
+                  <InertPill v-else-if="row.legacy" :variant="row.legacy.tone">{{ row.legacy.label }}</InertPill>
                   <span v-else class="text-muted-foreground">{{ row.changed ? "changed" : "kept running" }}</span>
                 </span>
                 <span class="text-xs text-muted-foreground">{{ row.result?.health ?? "—" }}</span>
@@ -551,10 +551,10 @@ function rollBack(): void {
               <li v-for="site in detail.data.value.sites" :key="site.name + site.url" class="min-w-0 text-sm">
                 <span class="flex items-center justify-between gap-2">
                   <span class="font-medium">{{ site.name }}</span>
-                  <Badge v-if="site.probe" :variant="site.probe.ok ? 'success' : 'warning'">{{
+                  <InertPill v-if="site.probe" :variant="site.probe.ok ? 'success' : 'warning'">{{
                     site.probe.ok ? `answered${site.probe.status ? ` ${site.probe.status}` : ""}` : "no answer"
-                  }}</Badge>
-                  <Badge v-else variant="neutral">not probed</Badge>
+                  }}</InertPill>
+                  <InertPill v-else variant="neutral">not probed</InertPill>
                 </span>
                 <a
                   :href="site.url"

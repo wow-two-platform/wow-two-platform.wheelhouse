@@ -1,5 +1,5 @@
 import type { ActivityDay } from './models/DeploymentActivity';
-import { pluralize } from '@wow-two-beta/fe/foundation/formatters';
+import { pluralize } from '@wod-sdk-beta/fe/foundation/formatters';
 
 /** What a day's cell says: no applied rollout, or the loudest attention among its applied, finished ones. */
 export type CellTone = 'empty' | 'success' | 'danger' | 'warning';

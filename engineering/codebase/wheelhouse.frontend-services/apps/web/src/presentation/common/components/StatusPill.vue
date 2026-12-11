@@ -13,7 +13,7 @@ export interface StatusPillProps {
 </script>
 <script setup lang="ts">
 import { computed } from "vue";
-import { Badge } from "@wow-two-beta/fe/presentation/display";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
 import { StatusIcons, isSpinningState, statusBadge } from "./StatusStyles";
 
 /**
@@ -28,7 +28,7 @@ defineSlots<{}>();
 const look = computed(() => statusBadge(props.state));
 </script>
 <template>
-  <Badge
+  <InertPill
     :variant="look.variant"
     is-outlined
     :border-style="look.borderStyle"
@@ -39,5 +39,5 @@ const look = computed(() => statusBadge(props.state));
   >
     <template #leading><component :is="StatusIcons[props.state]" :size="14" :class="look.iconClass" /></template>
     {{ props.label }}
-  </Badge>
+  </InertPill>
 </template>

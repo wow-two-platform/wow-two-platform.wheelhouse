@@ -1,5 +1,5 @@
 import type { Component } from "vue";
-import type { BadgeBorderStyle, BadgeVariant } from "@wow-two-beta/fe/presentation/display";
+import type { InertPillBorderStyle, InertPillVariant } from "@wod-sdk-beta/fe/presentation/display";
 import {
   Activity,
   CircleArrowUp,
@@ -116,10 +116,10 @@ export const StatusToneClass: Readonly<Record<StatusTone, string>> = {
     "border-dashed border-border-strong bg-transparent text-subtle-foreground [&_svg]:text-subtle-foreground [&_[data-detail]]:text-subtle-foreground [&_[data-env]]:font-medium",
 };
 
-/** One tone as an SDK `Badge`: its variant, the outline's style, and the classes for the pill and its icon. */
+/** One tone as an SDK `InertPill`: its variant, the outline's style, and the classes for the pill and its icon. */
 export interface StatusBadgeLook {
-  readonly variant: BadgeVariant;
-  readonly borderStyle: BadgeBorderStyle;
+  readonly variant: InertPillVariant;
+  readonly borderStyle: InertPillBorderStyle;
   /** Extra classes on the pill, over the variant's. */
   readonly className: string;
   /** The icon's colour where the pill's text colour is not it. */
@@ -127,7 +127,7 @@ export interface StatusBadgeLook {
 }
 
 /**
- * Each tone as a `Badge`, matching `StatusToneClass`: calm keeps the card fill with only its icon green, the loud tones
+ * Each tone as a `InertPill`, matching `StatusToneClass`: calm keeps the card fill with only its icon green, the loud tones
  * take their tint, quiet mutes, and empty dashes a stronger outline around subtle text.
  */
 export const StatusBadges: Readonly<Record<StatusTone, StatusBadgeLook>> = {

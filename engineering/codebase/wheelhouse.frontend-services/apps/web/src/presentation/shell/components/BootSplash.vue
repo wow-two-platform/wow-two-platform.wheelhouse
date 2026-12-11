@@ -8,7 +8,7 @@ export interface BootSplashProps {
 }
 </script>
 <script setup lang="ts">
-import { SplashScreen } from '@wow-two-beta/fe/presentation/feedback';
+import { SplashScreen } from '@wod-sdk-beta/fe/presentation/feedback';
 import BrandLogo from './BrandLogo.vue';
 
 /**

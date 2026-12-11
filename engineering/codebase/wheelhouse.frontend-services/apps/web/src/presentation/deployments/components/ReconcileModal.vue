@@ -17,7 +17,7 @@ import { ReleaseSets } from "@/domain/deployments";
 import { failureReason } from "@/integration/common";
 import { watch } from "vue";
 
-import { TypedConfirmModal } from "@wow-two-beta/fe/presentation/overlays";
+import { TypedConfirmModal } from "@wod-sdk-beta/fe/presentation/overlays";
 
 import { useReconcileTarget } from "@/application/deployments";
 

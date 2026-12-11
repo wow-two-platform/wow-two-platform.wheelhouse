@@ -9,11 +9,11 @@ export interface ProductSettingsProps {
 </script>
 <script setup lang="ts">
 import { SlidersHorizontal } from "lucide-vue-next";
-import { EmptyState } from "@wow-two-beta/fe/presentation/display";
-import { DataRegion } from "@wow-two-beta/fe/presentation/feedback";
-import { ToggleGroup, ToggleInput } from "@wow-two-beta/fe/presentation/forms";
-import { PageHeaderActions } from "@wow-two-beta/fe/presentation/layout";
-import { RefreshButton } from "@wow-two-beta/fe/presentation/actions";
+import { EmptyState } from "@wod-sdk-beta/fe/presentation/display";
+import { DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
+import { ToggleGroup, ToggleInput } from "@wod-sdk-beta/fe/presentation/forms";
+import { PageHeaderActions } from "@wod-sdk-beta/fe/presentation/layout";
+import { RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
 import { useEnvironmentSettings } from "@/application/settings";
 import { useInvalidate, useRefresh } from "@/bootstrap/query";
 import { SettingsKeys } from "@/application/settings";

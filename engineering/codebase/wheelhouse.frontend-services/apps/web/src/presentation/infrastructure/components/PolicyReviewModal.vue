@@ -8,8 +8,8 @@ export interface PolicyReviewModalProps {
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { CircleCheck, Undo2 } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Alert, DataRegion } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert, DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   ConfirmPopover,
   Modal,
@@ -19,7 +19,7 @@ import {
   ModalHeader,
   ModalSize,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 import { usePolicyChanges, usePolicyReview } from "@/application/infrastructure";
 import { Measures } from "@/domain/common";
 import { PolicyDiff, TailnetRules } from "@/domain/infrastructure";

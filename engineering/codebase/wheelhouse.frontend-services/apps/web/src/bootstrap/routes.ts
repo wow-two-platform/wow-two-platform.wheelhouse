@@ -1,4 +1,4 @@
-import { createAppRouter, type AppRoute, type LazyRoute } from '@wow-two-beta/fe/router';
+import { createAppRouter, type AppRoute, type LazyRoute } from '@wod-sdk-beta/fe/router';
 import { ConsolePaths, legacyProductRedirect, workspaceHash } from '@/application/navigation/ConsolePaths';
 import { MovedProductTabs } from '@/application/navigation/ProductTabs';
 

@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { Snowflake } from 'lucide-vue-next';
 
-import { Badge } from '@wow-two-beta/fe/presentation/display';
+import { InertPill } from '@wod-sdk-beta/fe/presentation/display';
 
 import { useCoveringFreeze } from '@/application/deployments';
 import { DeployFreezes } from '@/domain/deployments';
@@ -20,7 +20,7 @@ const label = computed(() => (freeze.value ? DeployFreezes.describe(freeze.value
 </script>
 
 <template>
-  <Badge v-if="freeze" variant="warning" :title="label" :aria-label="label">
+  <InertPill v-if="freeze" variant="warning" :title="label" :aria-label="label">
     <Snowflake :size="12" aria-hidden="true" class="mr-1 inline" />Frozen
-  </Badge>
+  </InertPill>
 </template>

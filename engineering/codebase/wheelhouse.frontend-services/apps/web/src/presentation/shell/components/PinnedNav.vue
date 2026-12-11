@@ -9,8 +9,8 @@ export interface PinnedNavProps {
 import { computed, defineAsyncComponent, ref } from "vue";
 import { RouterLink } from "vue-router";
 import { Check, Pencil } from "lucide-vue-next";
-import { SkeletonState } from "@wow-two-beta/fe/presentation/feedback";
-import { SidebarMenuItem, SidebarMenuSection } from "@wow-two-beta/fe/presentation/nav";
+import { SkeletonState } from "@wod-sdk-beta/fe/presentation/feedback";
+import { SidebarMenuItem, SidebarMenuSection } from "@wod-sdk-beta/fe/presentation/nav";
 import { ConsolePaths } from "@/application/navigation";
 import { usePinned } from "@/application/pins";
 import { ProductStatusRules } from "@/domain/products";

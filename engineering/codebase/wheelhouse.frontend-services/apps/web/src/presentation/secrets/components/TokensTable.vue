@@ -11,9 +11,9 @@ export interface TokensTableProps {
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from "vue";
 import { Plus } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import {
-  Badge,
+  InertPill,
   RelativeTime,
   Table,
   TableBody,
@@ -21,14 +21,14 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@wow-two-beta/fe/presentation/display";
+} from "@wod-sdk-beta/fe/presentation/display";
 import {
   DataRegion,
   SkeletonStateSlot,
   StatusIndicator,
   useSkeletonItems,
-} from "@wow-two-beta/fe/presentation/feedback";
-import { ConfirmPopover } from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/feedback";
+import { ConfirmPopover } from "@wod-sdk-beta/fe/presentation/overlays";
 import { useTokenChanges, useVaultTokens } from "@/application/secrets";
 import MintTokenModal from "./MintTokenModal.vue";
 
@@ -152,14 +152,14 @@ async function confirmRevoke(): Promise<void> {
                     :tone="token?.isRevoked ? 'neutral' : 'success'"
                     :label="token?.isRevoked ? 'Revoked' : 'Active'"
                 /></SkeletonStateSlot>
-                <Badge
+                <InertPill
                   v-if="token && flags.get(token.id)"
                   :variant="
                     flags.get(token.id) === 'expired' ? 'danger' : 'warning'
                   "
                 >
                   {{ flags.get(token.id) }}
-                </Badge>
+                </InertPill>
               </span>
             </TableCell>
             <TableCell label="" class="justify-end text-right">

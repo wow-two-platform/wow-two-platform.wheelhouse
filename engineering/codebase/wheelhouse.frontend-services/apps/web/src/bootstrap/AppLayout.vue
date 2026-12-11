@@ -13,16 +13,16 @@ const SidebarWidth = { Full: '248px', Rail: '64px' } as const;
 import { computed, defineAsyncComponent, ref, useTemplateRef, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { PanelLeft } from 'lucide-vue-next';
-import { TailwindBreakpoints, useBreakpoint } from '@wow-two-beta/fe/foundation/device';
-import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { Badge } from '@wow-two-beta/fe/presentation/display';
+import { TailwindBreakpoints, useBreakpoint } from '@wod-sdk-beta/fe/foundation/device';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { InertPill } from '@wod-sdk-beta/fe/presentation/display';
 import {
   AppShell,
   AppShellContent,
   AppShellHeader,
   AppShellMain,
   AppShellSidebar,
-} from '@wow-two-beta/fe/presentation/layout';
+} from '@wod-sdk-beta/fe/presentation/layout';
 import { scopeOf } from '@/application/navigation';
 import { usePortfolio } from '@/application/portfolio/usePortfolio';
 import { useSidebarCollapsed } from '@/application/preferences';
@@ -169,12 +169,12 @@ watch(isDesktop, (desktop) => {
             ><PanelLeft :size="18"
           /></Button>
           <ScopeBar :crumbs="crumbs" />
-          <Badge
+          <InertPill
             v-if="system.localRig.value"
             variant="warning"
             class="hidden shrink-0 sm:inline-flex"
             title="Deployments go to the local server"
-            >Local server</Badge
+            >Local server</InertPill
           >
           <ProfileMenu
             class="shrink-0"

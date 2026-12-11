@@ -24,9 +24,9 @@ import { ServiceControls } from "@/domain/deployments/controls";
 import { computed } from "vue";
 import { RouterLink, useRouter } from "vue-router";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import {
-  Badge,
+  InertPill,
   RelativeTime,
   Table,
   TableBody,
@@ -34,8 +34,8 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@wow-two-beta/fe/presentation/display";
-import { useSkeletonItems } from "@wow-two-beta/fe/presentation/feedback";
+} from "@wod-sdk-beta/fe/presentation/display";
+import { useSkeletonItems } from "@wod-sdk-beta/fe/presentation/feedback";
 
 import { ConsolePaths } from "@/application/navigation";
 import { DeployState, Measures } from "@/domain/common";
@@ -137,16 +137,16 @@ function open(item: DeploymentItem | undefined, event: MouseEvent): void {
                 : `Deployment of ${ReleaseSets.text(item.release) || item.bundleId || 'an unknown release'} to ${item.targetId ?? 'a removed target'}`"
             >
               {{ item.operation ? ServiceControls.labelOf(item.operation) : ReleaseSets.text(item.release) || item.bundleId || "—" }}
-              <Badge v-if="item.kind === 'candidate'" variant="neutral">build</Badge>
+              <InertPill v-if="item.kind === 'candidate'" variant="neutral">build</InertPill>
             </RouterLink>
           </TableCell>
           <TableCell v-if="!props.isProductHidden" class="text-sm">
             <template v-if="item">{{ productOf(item) }}</template>
           </TableCell>
           <TableCell>
-            <Badge v-if="item" :variant="item.environment === 'prod' ? 'info' : 'neutral'">{{
+            <InertPill v-if="item" :variant="item.environment === 'prod' ? 'info' : 'neutral'">{{
               item.environment ?? item.targetId ?? "—"
-            }}</Badge>
+            }}</InertPill>
           </TableCell>
           <TableCell class="font-mono text-xs">
             <template v-if="item">

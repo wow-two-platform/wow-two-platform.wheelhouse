@@ -2,15 +2,15 @@
 import { computed, defineAsyncComponent, nextTick, useTemplateRef, watch } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
 import { ChevronLeft } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 import {
   EmptyState,
   TabsGroup,
   TabsGroupList,
   TabsGroupPanel,
   TabsGroupTab,
-} from "@wow-two-beta/fe/presentation/display";
-import { DataRegion } from "@wow-two-beta/fe/presentation/feedback";
+} from "@wod-sdk-beta/fe/presentation/display";
+import { DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
 import { ConsolePaths, ProductTab, ProductTabs, productTabOf } from "@/application/navigation";
 import { workspaceOf } from "@/application/portfolio";
 import { buildProductInventory } from "@/application/product/ProductInventory";

@@ -27,9 +27,9 @@ import {
   Layers,
   Server,
 } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Badge, EmptyState, RelativeTime } from "@wow-two-beta/fe/presentation/display";
-import { CanvasArea } from "@wow-two-beta/fe/presentation/layout";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill, EmptyState, RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
+import { CanvasArea } from "@wod-sdk-beta/fe/presentation/layout";
 import { TopologyAvailability } from "@/domain/topology";
 import {
   buildServiceMapLayout,
@@ -465,9 +465,9 @@ function condition(value: string | null): string {
             <h3 class="flex items-center gap-2 text-sm font-semibold">
               <Layers :size="16" />{{ selected.name }}
             </h3>
-            <Badge :variant="selectedObservation?.tone ?? 'neutral'">{{
+            <InertPill :variant="selectedObservation?.tone ?? 'neutral'">{{
               selectedObservation?.label
-            }}</Badge>
+            }}</InertPill>
           </div>
           <p class="mt-2 break-all font-mono text-xs text-muted-foreground">
             {{ selected.image ?? "Image not declared" }}

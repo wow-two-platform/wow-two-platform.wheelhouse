@@ -8,10 +8,10 @@ export interface BuildUsagePanelProps {
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { Hammer } from "lucide-vue-next";
 
-import { DataRegion, SkeletonStateSlot } from "@wow-two-beta/fe/presentation/feedback";
+import { DataRegion, SkeletonStateSlot } from "@wod-sdk-beta/fe/presentation/feedback";
 
 import { useBuildUsage } from "@/application/deployments";
 import { InfoPopover } from "@/presentation/common/components";

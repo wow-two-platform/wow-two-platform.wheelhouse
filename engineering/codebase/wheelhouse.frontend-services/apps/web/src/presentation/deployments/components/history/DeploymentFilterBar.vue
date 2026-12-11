@@ -17,7 +17,7 @@ export interface DeploymentFilterBarProps {
 <script setup lang="ts">
 import { computed } from "vue";
 
-import { Tag } from "@wow-two-beta/fe/presentation/display";
+import { Tag } from "@wod-sdk-beta/fe/presentation/display";
 
 import { useDeploymentRangeStats } from "@/application/deployments";
 import { EntitySelection, type DeploymentFilterState as Filter } from "@/domain/deployments";

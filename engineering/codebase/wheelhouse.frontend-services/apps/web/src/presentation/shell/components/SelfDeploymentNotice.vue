@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { Alert } from '@wow-two-beta/fe/presentation/feedback';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Alert } from '@wod-sdk-beta/fe/presentation/feedback';
 
 import { useSelfDeployment } from '@/application/deployments';
 import { useDismissedSelfNotices } from '@/application/preferences';

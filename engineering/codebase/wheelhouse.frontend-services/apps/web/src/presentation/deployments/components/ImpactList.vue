@@ -16,7 +16,7 @@ export interface ImpactListProps {
 import { RouterLink } from "vue-router";
 import { Crosshair, Network } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
 
 import { ServiceResultTones } from "@/domain/common";
 import { ServiceResultIcons } from "@/presentation/common/components";

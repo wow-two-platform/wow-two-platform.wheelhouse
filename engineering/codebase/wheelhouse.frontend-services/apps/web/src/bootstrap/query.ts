@@ -9,7 +9,7 @@ import {
   type EffectScope,
   type MaybeRefOrGetter,
 } from 'vue';
-import { feedbackQueryErrors } from '@wow-two-beta/fe/feedback';
+import { feedbackQueryErrors } from '@wod-sdk-beta/fe/feedback';
 import {
   createQueryClient,
   useAppQuery,
@@ -17,7 +17,7 @@ import {
   type AppQueryMeta,
   type Endpoint,
   type UseAppQueryReturn,
-} from '@wow-two-beta/fe/query';
+} from '@wod-sdk-beta/fe/query';
 import { sessionBridge } from '@/integration/common';
 
 export {
@@ -29,7 +29,7 @@ export {
   useQueryCache,
   useRefresh,
   queryPlugin,
-} from '@wow-two-beta/fe/query';
+} from '@wod-sdk-beta/fe/query';
 
 /**
  * Owns the signed-in session's in-memory server cache. A failed read or write becomes a toast (`App.vue` mounts the

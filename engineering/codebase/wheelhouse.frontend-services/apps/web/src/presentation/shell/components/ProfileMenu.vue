@@ -13,10 +13,10 @@ export interface ProfileMenuProps {
 import { computed, defineAsyncComponent, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { Check, ChevronDown, LogOut } from 'lucide-vue-next';
-import { TailwindBreakpoints, useBreakpointBelow } from '@wow-two-beta/fe/foundation/device';
-import { useColorMode } from '@wow-two-beta/fe/foundation/primitives';
-import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { Avatar } from '@wow-two-beta/fe/presentation/display';
+import { TailwindBreakpoints, useBreakpointBelow } from '@wod-sdk-beta/fe/foundation/device';
+import { useColorMode } from '@wod-sdk-beta/fe/foundation/primitives';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Avatar } from '@wod-sdk-beta/fe/presentation/display';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,7 +27,7 @@ import {
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
-} from '@wow-two-beta/fe/presentation/nav';
+} from '@wod-sdk-beta/fe/presentation/nav';
 import { useShowInactive } from '@/application/preferences';
 import { AppearanceSchemes, ProfileLinkGroups, shortVersion } from './ProfileLinks';
 

@@ -21,7 +21,7 @@ export interface ProductIconOptions {
 
 /**
  * The console path of a product's or service's icon. The host resolves the file from the product's repository by the
- * wow-two product icons convention, so the path names the variant, never a file.
+ * WoD product icons convention, so the path names the variant, never a file.
  */
 export function productIconUrl(slug: string, options: ProductIconOptions = {}): string {
   const { service, theme = IconTheme.Light, form = IconForm.Short, color = IconColor.Colored } = options;

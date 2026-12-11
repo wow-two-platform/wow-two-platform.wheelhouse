@@ -15,8 +15,8 @@ export interface OpenSiteMenuProps {
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { ChevronDown, ExternalLink, Globe, Lock } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Popover, PopoverContent, PopoverTrigger } from "@wow-two-beta/fe/presentation/overlays";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Popover, PopoverContent, PopoverTrigger } from "@wod-sdk-beta/fe/presentation/overlays";
 import { directSiteOf, siteLinksOf } from "@/domain/portfolio";
 import { EnvironmentOrder } from "@/domain/targets";
 

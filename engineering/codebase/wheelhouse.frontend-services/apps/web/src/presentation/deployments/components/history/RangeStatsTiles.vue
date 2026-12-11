@@ -13,8 +13,8 @@ export interface RangeStatsTilesProps {
 <script setup lang="ts">
 import { computed } from "vue";
 
-import { StatCard, type StatCardTrend } from "@wow-two-beta/fe/presentation/display";
-import { DataRegion, useSkeletonItems } from "@wow-two-beta/fe/presentation/feedback";
+import { StatCard, type StatCardTrend } from "@wod-sdk-beta/fe/presentation/display";
+import { DataRegion, useSkeletonItems } from "@wod-sdk-beta/fe/presentation/feedback";
 
 import { useDeploymentRangeStats } from "@/application/deployments";
 import { useShowAllAttempts } from "@/application/preferences";

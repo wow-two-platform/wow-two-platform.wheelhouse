@@ -10,8 +10,8 @@ export interface ScopeBarProps {
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { Breadcrumb } from '@wow-two-beta/fe/presentation/nav';
-import { PageHeader } from '@wow-two-beta/fe/presentation/layout';
+import { Breadcrumb } from '@wod-sdk-beta/fe/presentation/nav';
+import { PageHeader } from '@wod-sdk-beta/fe/presentation/layout';
 import { ProductIcon } from '@/presentation/products';
 
 /**

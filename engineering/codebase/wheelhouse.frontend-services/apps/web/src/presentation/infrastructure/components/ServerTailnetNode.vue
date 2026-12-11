@@ -9,7 +9,7 @@ export interface ServerTailnetNodeProps {
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { Badge, RelativeTime } from "@wow-two-beta/fe/presentation/display";
+import { InertPill, RelativeTime } from "@wod-sdk-beta/fe/presentation/display";
 import { useTailnet } from "@/application/infrastructure";
 import { TailnetRules } from "@/domain/infrastructure";
 import { VpsProvider } from "@/domain/servers";
@@ -45,12 +45,12 @@ const address = computed(() => (node.value ? TailnetRules.addressOf(node.value) 
         }}</span></span
       >
       <span v-if="address" class="font-mono text-xs">{{ address }}</span>
-      <Badge :variant="node.online ? 'success' : 'neutral'" size="sm">{{ node.online ? "Online" : "Offline" }}</Badge>
+      <InertPill :variant="node.online ? 'success' : 'neutral'" size="sm">{{ node.online ? "Online" : "Offline" }}</InertPill>
       <span v-if="!node.online && node.lastSeen" class="text-xs text-muted-foreground"
         >last seen <RelativeTime :value="node.lastSeen"
       /></span>
       <span class="flex flex-wrap gap-1">
-        <Badge v-for="tag in node.tags" :key="tag" variant="outline" size="sm">{{ tag }}</Badge>
+        <InertPill v-for="tag in node.tags" :key="tag" variant="outline" size="sm">{{ tag }}</InertPill>
       </span>
       <span class="text-xs text-muted-foreground sm:ms-auto">
         <template v-if="node.keyExpiryDisabled">Key never expires</template>

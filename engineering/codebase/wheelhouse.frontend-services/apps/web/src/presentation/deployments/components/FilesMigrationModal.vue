@@ -14,8 +14,8 @@ export interface FilesMigrationModalProps {
 import { computed, ref, watch } from "vue";
 import { ArrowLeft, FolderInput, Upload } from "lucide-vue-next";
 
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Alert, Spinner } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert, Spinner } from "@wod-sdk-beta/fe/presentation/feedback";
 import {
   CheckboxField,
   Field,
@@ -25,7 +25,7 @@ import {
   SelectPickerTrigger,
   SelectPickerValue,
   TextInput,
-} from "@wow-two-beta/fe/presentation/forms";
+} from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -35,7 +35,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
+} from "@wod-sdk-beta/fe/presentation/overlays";
 
 import {
   useCancelFilesMigration,

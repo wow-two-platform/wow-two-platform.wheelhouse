@@ -35,7 +35,7 @@ const SegmentGap = 1;
 </script>
 <script setup lang="ts">
 import { computed } from "vue";
-import { SkeletonState } from "@wow-two-beta/fe/presentation/feedback";
+import { SkeletonState } from "@wod-sdk-beta/fe/presentation/feedback";
 
 /**
  * A sparkline of counts per period: thin columns, one per week (or the day or month its labels name), their series

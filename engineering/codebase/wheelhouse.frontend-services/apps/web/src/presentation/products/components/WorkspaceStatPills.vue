@@ -12,8 +12,8 @@ export interface WorkspaceStatPillsProps {
 </script>
 <script setup lang="ts">
 import { computed } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
-import { SkeletonState } from "@wow-two-beta/fe/presentation/feedback";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
+import { SkeletonState } from "@wod-sdk-beta/fe/presentation/feedback";
 import { StatusState, StatusWords } from "@/domain/common/StatusVocabulary";
 import { ProductConditionWords } from "@/domain/portfolio";
 import { statusClass, StatusIcons, statusIconClass } from "@/presentation/common/components/StatusStyles";

@@ -15,9 +15,9 @@ export interface VaultFormModalProps {
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
-import { Field, TextInput } from "@wow-two-beta/fe/presentation/forms";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
+import { Field, TextInput } from "@wod-sdk-beta/fe/presentation/forms";
 import {
   Modal,
   ModalBody,
@@ -25,8 +25,8 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTitle,
-} from "@wow-two-beta/fe/presentation/overlays";
-import { useFormDialogSession } from "@wow-two-beta/fe/forms-engine";
+} from "@wod-sdk-beta/fe/presentation/overlays";
+import { useFormDialogSession } from "@wod-sdk-beta/fe/forms-engine";
 import { useAppForm } from "@/bootstrap/form";
 import {
   vaultDefinitionFormOf,

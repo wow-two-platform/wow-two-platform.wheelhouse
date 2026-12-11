@@ -3,7 +3,7 @@ import { ReleaseSets, TargetCondition, type DeploymentStats } from '@/domain/dep
 import { ServerExtensions, RESTART_WARNING, USAGE_THRESHOLDS, type ServerVitals } from '@/domain/servers';
 import { ServiceControls } from '@/domain/deployments/controls/ServiceControls';
 import { VaultStatus, type VaultHygiene, type VaultSummary } from '@/domain/secrets';
-import { pluralize } from '@wow-two-beta/fe/foundation/formatters';
+import { pluralize } from '@wod-sdk-beta/fe/foundation/formatters';
 
 /** How urgent an attention item is. */
 export type AttentionTone = 'danger' | 'warning';

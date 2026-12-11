@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { pluralize } from "@wow-two-beta/fe/foundation/formatters";
+import { pluralize } from "@wod-sdk-beta/fe/foundation/formatters";
 import { FileCheck2 } from "lucide-vue-next";
-import { Button } from "@wow-two-beta/fe/presentation/actions";
-import { DataRegion } from "@wow-two-beta/fe/presentation/feedback";
+import { Button } from "@wod-sdk-beta/fe/presentation/actions";
+import { DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
 import { useTailnet } from "@/application/infrastructure";
 import {
   TAILNET_CLIENT_TAG,

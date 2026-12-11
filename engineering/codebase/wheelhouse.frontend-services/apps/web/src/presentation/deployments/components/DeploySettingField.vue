@@ -20,7 +20,7 @@ export interface DeploySettingFieldProps {
 </script>
 
 <script setup lang="ts">
-import { CheckboxField } from "@wow-two-beta/fe/presentation/forms";
+import { CheckboxField } from "@wod-sdk-beta/fe/presentation/forms";
 
 import SettingField from "@/presentation/settings/components/SettingField.vue";
 

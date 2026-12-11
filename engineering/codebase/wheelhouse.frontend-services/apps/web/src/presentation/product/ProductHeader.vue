@@ -13,12 +13,12 @@ export interface ProductHeaderProps {
 import { computed, ref, useTemplateRef } from "vue";
 import { RouterLink } from "vue-router";
 import { Layers } from "lucide-vue-next";
-import { Badge, Text } from "@wow-two-beta/fe/presentation/display";
-import { Alert } from "@wow-two-beta/fe/presentation/feedback";
+import { InertPill, Text } from "@wod-sdk-beta/fe/presentation/display";
+import { Alert } from "@wod-sdk-beta/fe/presentation/feedback";
 import { ConsolePaths } from "@/application/navigation";
 import { PinKind } from "@/domain/pins";
 import { ProductStatusRules, identityNoticeOf } from "@/domain/products";
-import { TailwindBreakpoints, useBreakpointBelow } from "@wow-two-beta/fe/foundation/device";
+import { TailwindBreakpoints, useBreakpointBelow } from "@wod-sdk-beta/fe/foundation/device";
 import { PinToggle } from "@/presentation/pins";
 import { ProductIcon } from "@/presentation/products";
 import OpenSiteMenu from "@/presentation/products/components/OpenSiteMenu.vue";
@@ -58,8 +58,8 @@ defineExpose({ addEnvironment: () => manage.value?.addEnvironment() });
             <Text as="span" class="truncate text-xl font-semibold tracking-tight text-inherit sm:text-2xl" skeleton-width="10rem">{{
               props.product ? (record?.name ?? props.product.key) : ""
             }}</Text>
-            <Badge v-if="record && !ProductStatusRules.isActive(record)" variant="neutral" size="sm" class="shrink-0"
-              >Inactive</Badge
+            <InertPill v-if="record && !ProductStatusRules.isActive(record)" variant="neutral" size="sm" class="shrink-0"
+              >Inactive</InertPill
             >
           </h2>
           <div v-if="record" class="-me-1 flex shrink-0 items-center gap-1.5 sm:me-0" aria-label="Product actions" role="group">

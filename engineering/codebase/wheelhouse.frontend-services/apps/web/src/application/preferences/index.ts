@@ -1,5 +1,5 @@
 import { computed, type Ref } from "vue";
-import { createPersistentRef, localStorageStorageBroker } from "@wow-two-beta/fe/foundation/storage";
+import { createPersistentRef, localStorageStorageBroker } from "@wod-sdk-beta/fe/foundation/storage";
 import { DeploymentEnvironment } from "@/domain/targets";
 
 /** The `localStorage` keys the console's own view choices live under, beside `wheelhouse.theme`. */

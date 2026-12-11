@@ -13,12 +13,12 @@ import { computed, nextTick, ref, useTemplateRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { CalendarDays, List, MousePointerClick, X } from "lucide-vue-next";
 
-import { Button, RefreshButton } from "@wow-two-beta/fe/presentation/actions";
-import { Badge } from "@wow-two-beta/fe/presentation/display";
-import { ToggleGroup, ToggleInput } from "@wow-two-beta/fe/presentation/forms";
-import { DataRegion } from "@wow-two-beta/fe/presentation/feedback";
-import { TailwindBreakpoints, useBreakpointUp } from "@wow-two-beta/fe/foundation/device";
-import { useResizeObserver } from "@wow-two-beta/fe/foundation/observers";
+import { Button, RefreshButton } from "@wod-sdk-beta/fe/presentation/actions";
+import { InertPill } from "@wod-sdk-beta/fe/presentation/display";
+import { ToggleGroup, ToggleInput } from "@wod-sdk-beta/fe/presentation/forms";
+import { DataRegion } from "@wod-sdk-beta/fe/presentation/feedback";
+import { TailwindBreakpoints, useBreakpointUp } from "@wod-sdk-beta/fe/foundation/device";
+import { useResizeObserver } from "@wod-sdk-beta/fe/foundation/observers";
 
 import {
   buildEntityTree,
@@ -255,7 +255,7 @@ function setView(value: unknown): void {
             <div class="flex items-center justify-between gap-3">
               <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                 <h3 class="text-sm font-semibold">{{ dayTitle }}</h3>
-                <Badge v-if="isToday" variant="neutral">today</Badge>
+                <InertPill v-if="isToday" variant="neutral">today</InertPill>
                 <InfoPopover title="The day">
                   <p class="mb-2.5">
                     One row per product. Each environment's lane holds its last deploy that day, what it runs now; with

@@ -3,8 +3,8 @@ import vue from "@vitejs/plugin-vue";
 import tailwindcss from "@tailwindcss/vite";
 import mkcert from "vite-plugin-mkcert";
 import { fileURLToPath } from "node:url";
-import { colorModeScript } from "@wow-two-beta/fe/foundation/primitives";
-import { ThemeStorageKey } from "./src/bootstrap/theme";
+import { colorModeScript } from "@wod-sdk-beta/fe/foundation/primitives";
+import { ThemeStorageKey } from "./src/bootstrap/theme.ts";
 
 /** Holds the build's version: CI passes `APP_VERSION`; a local build is `dev`. */
 const version = process.env.APP_VERSION || "dev";
