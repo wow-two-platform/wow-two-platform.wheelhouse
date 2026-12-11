@@ -1,7 +1,7 @@
 # Keysmith, the local rig's product for generated and linked setting keys (`rehearse.py generated`); never a real
 # product. Both services run the image beside this file, which `rehearse.py` builds and the generator publishes to the
 # rig's registry with --image, so `build` and `paths` only satisfy the descriptor's rules.
-# Format: wow-two-ws/conventions/deployment/descriptor/deploy-descriptor.md § Generated and linked keys
+# Format: wod-ws/conventions/deployment/descriptor/deploy-descriptor.md § Generated and linked keys
 descriptor: 2
 product: keysmith
 name: Keysmith

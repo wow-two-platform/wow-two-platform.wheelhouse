@@ -229,7 +229,7 @@ host starts.
 `WHEELHOUSE_SELF_DEPLOY` (a repository variable) is the one switch. `true`: `deploy-dev.yml` only reports that prod
 deploys dev, and a dispatched `promote-prod.yml` fails before the `prod` environment; `ci_deploy.py` refuses too.
 `false` or unset: CI deploys dev and promotes prod as before. Set it with
-`gh variable set WHEELHOUSE_SELF_DEPLOY --body true -R wow-two-platform/wow-two-platform.wheelhouse`.
+`gh variable set WHEELHOUSE_SELF_DEPLOY --body true -R wod-platform/wod-platform.wheelhouse`.
 
 Retire CI's path after a week and three self-promotions (decision 64), in this order:
 
@@ -249,7 +249,7 @@ host CLI is the fallback; bringing CI back needs a new key and new secrets.
 
 The owner, in order; every step up to the burn-in reverts with the switch:
 
-1. Promote prod to v0.5 through CI: `gh workflow run promote-prod.yml -R wow-two-platform/wow-two-platform.wheelhouse`
+1. Promote prod to v0.5 through CI: `gh workflow run promote-prod.yml -R wod-platform/wod-platform.wheelhouse`
    (an empty release takes the newest one dev ran; the summary names it), then approve the `prod` environment.
 2. Give prod the GitHub App (vps.md § GitHub access): its key in prod's volume, the App ID in `console-prod.json`.
 3. Install the kit's new files on the host and read both consoles (vps.md § Break-glass self-deploy, Install).
@@ -258,7 +258,7 @@ The owner, in order; every step up to the burn-in reverts with the switch:
    `wheelhouse`, its release source and its catalog workspace. Servers: `control`; authorize prod's runner for it. Then
    both targets from Add environment; Check passes.
 5. From prod, deploy the release dev runs to `wheelhouse-dev`; its dev check passes; the dev console restarts once.
-6. `gh variable set WHEELHOUSE_SELF_DEPLOY --body true -R wow-two-platform/wow-two-platform.wheelhouse`, then turn
+6. `gh variable set WHEELHOUSE_SELF_DEPLOY --body true -R wod-platform/wod-platform.wheelhouse`, then turn
    Wheelhouse's auto-deploy to dev on in prod. The next main push reaches dev within about two minutes of publishing.
 7. Promote one release from prod's Ready to promote; the page comes back about a minute later with the outcome.
 8. Roll prod back once from the host, then promote forward again from the console:
@@ -517,8 +517,8 @@ Owner steps, once:
    file ([registry sign-in](../architecture/architecture.md#registry-sign-in)).
 3. Installable on any account. Create it, note its App ID and generate a private key.
 4. Install it with all repositories on every owner with private repositories (`sulton-max`, `ocharo-hq`,
-   `wow-two-apps`, `wow-two-platform`), and on any other owner Issues names. A public-only owner (the wow2 hub's
-   `wow-two`) works without it; installing there too gives its reads its own rate limit.
+   `wod-apps`, `wod-platform`), and on any other owner Issues names. A public-only owner (the wow2 hub's
+   `wod-hq`) works without it; installing there too gives its reads its own rate limit.
 5. Place the key and set the App ID on each console: [VPS › GitHub access](vps/vps.md#github-access).
 
 Rotate by generating a new key, replacing the file and deleting the old key in GitHub; the key is read at each token

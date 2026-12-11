@@ -119,7 +119,7 @@ class SelfDeployTests(unittest.TestCase):
                           "rollbackCompatible": True}, json.loads(Path(target).read_text()))
         self.assertEqual(0o600, Path(target).stat().st_mode & 0o777)
         self.assertEqual(self.manifest, json.loads((Path(bundle) / "release.json").read_text()))
-        self.assertTrue(fetch.calls[0].endswith("/repos/wow-two-platform/wow-two-platform.wheelhouse/releases/tags/v0.5.21"))
+        self.assertTrue(fetch.calls[0].endswith("/repos/wod-platform/wod-platform.wheelhouse/releases/tags/v0.5.21"))
         self.assertTrue(fetch.calls[1].endswith("/releases/download/v0.5.21/wheelhouse-release.tar.gz"))
         entry = self.log()[0]
         self.assertEqual(("deploy", "prod", "v0.5.21", "console down", "self-deploy:ops"),

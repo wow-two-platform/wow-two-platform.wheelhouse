@@ -8,5 +8,5 @@ deltas live here.
 | Doc | Covers |
 |---|---|
 | `backend-guidelines.md` | .NET deltas — SDK adoption, results → HTTP, bespoke SQL migrations, ports |
-| `frontend-guidelines.md` | Vue deltas — the fe sdk `@wow-two-beta/fe`, same-origin API, workspace invariants |
+| `frontend-guidelines.md` | Vue deltas — the fe sdk `@wod-sdk-beta/fe`, same-origin API, workspace invariants |
 | `rules.md` | Operational rules — secrets, failure reasons, outbound execution, versioning |

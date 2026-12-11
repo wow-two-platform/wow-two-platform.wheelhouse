@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lay out Wheelhouse's icon set from the approved brand exports.
 
-Copies four approved PNGs, byte for byte, to product/brand/icons/ under the wow-two product icons convention
+Copies four approved PNGs, byte for byte, to product/brand/icons/ under the WoD product icons convention
 (conventions/design/identity/product-icons.md). Each source must match its SHA-256 in product/brand/manifest.json.
 Needs only the standard library; use --output-dir for an isolated replay.
 """

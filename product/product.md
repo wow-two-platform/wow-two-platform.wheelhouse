@@ -14,7 +14,7 @@ The single operator of a growing micro-SaaS portfolio (target 50–100 launches 
 
 ## Model
 
-Internal infrastructure, **not a sold product**. A `wow-two-platform` service that manages the *other* products, so it sits above them operationally. Value = collapsing deploy + domains + secrets + monitoring for the whole fleet into one control plane, and serving as a flagship internal .NET build.
+Internal infrastructure, **not a sold product**. A `wod-platform` service that manages the *other* products, so it sits above them operationally. Value = collapsing deploy + domains + secrets + monitoring for the whole fleet into one control plane, and serving as a flagship internal .NET build.
 
 ## Name
 
@@ -23,6 +23,6 @@ Internal infrastructure, **not a sold product**. A `wow-two-platform` service th
 ## Positioning
 
 - **vs manual ops (SSH + registrar tabs + scattered `.env`):** one dashboard, one audited path; deploy/rollback/domain/secret in a few clicks instead of a checklist.
-- **vs Vercel/Heroku/Coolify (buy):** bespoke on the wow-two stack (Docker + Traefik + SSH.NET + GHCR) for full control and learning. The registry + domain-buying + unified dashboard + cost/kill-gate layer is the value-add; deployment is the commodity underneath. Coolify is the fast-lane fallback substrate if the bespoke deploy thread stalls.
+- **vs Vercel/Heroku/Coolify (buy):** bespoke on the WoD stack (Docker + Traefik + SSH.NET + GHCR) for full control and learning. The registry + domain-buying + unified dashboard + cost/kill-gate layer is the value-add; deployment is the commodity underneath. Coolify is the fast-lane fallback substrate if the bespoke deploy thread stalls.
 
 > Full design spec: `wod-ws/ideas/wheelhouse-spec.md`.

@@ -25,7 +25,7 @@ engineering/                      ← the execution (build · ship · run)
     │   ├── Wheelhouse.Infrastructure← integration clients and bounded deployment gateway
     │   ├── Wheelhouse.Persistence   ← EF Core PostgreSQL context, repositories, SQL migrations
     │   └── Wheelhouse.Api           ← slim host, controllers, serves the SPA from wwwroot
-    ├── wheelhouse.frontend-services/        ← pnpm workspace; apps/web = Vue 3 + Vite + Tailwind v4 + @wow-two-beta/fe
+    ├── wheelhouse.frontend-services/        ← pnpm workspace; apps/web = Vue 3 + Vite + Tailwind v4 + @wod-sdk-beta/fe
     └── wheelhouse.runner-services/          ← Python runner: fleet, release catalog, SSH transport, target executor
 ```
 
@@ -62,8 +62,8 @@ Container startup requires an explicit database password and owner login; see
 
 ## Stack
 
-- **Backend:** .NET 11, Clean Architecture, the be sdk `WoW2.Sdk.Beta.Be` (mediator, results, identity), EF Core 11 + PostgreSQL.
-- **Frontend:** Vue 3, Vue Router, Vite 6, Tailwind v4, the fe sdk `@wow-two-beta/fe`.
+- **Backend:** .NET 11, Clean Architecture, the be sdk `WoD.Sdk.Beta.Be` (mediator, results, identity), EF Core 11 + PostgreSQL.
+- **Frontend:** Vue 3, Vue Router, Vite 8, Tailwind v4, the fe sdk `@wod-sdk-beta/fe`.
 - **Runtime (target):** Docker + Traefik per Hetzner VPS; images from GHCR.
 
 The original design spec lives in the workspace at `wod-ws/ideas/wheelhouse-spec.md`.

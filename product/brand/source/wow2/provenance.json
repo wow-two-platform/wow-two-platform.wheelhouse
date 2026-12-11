@@ -2,7 +2,7 @@
   "brand": "WoW2",
   "identity": "Panels",
   "adopted_on": "2026-09-29",
-  "canonical_repository": "wow-two-ws",
+  "canonical_repository": "wod-ws",
   "canonical_guide": "docs/brand/wow2/brand.md",
   "approved_master": {
     "path": "docs/brand/wow2/source/panels-approved.png",

@@ -51,7 +51,7 @@ flowchart LR
 
 Wheelhouse keeps business logic only: domain meaning, inventory and deployment use cases, version-resolution policy,
 store predicates and settings values. Host wiring, data, web contracts, identity, integration clients, UI building
-blocks and the test harness come from the wow-two SDKs; a new generic piece proves inline, then extracts in the next
+blocks and the test harness come from the WoD SDKs; a new generic piece proves inline, then extracts in the next
 Adoption version. snake_case is database-only (column names and stored enum values); the JSON wire stays camelCase.
 Time comes from the SDK `TimeProvider`.
 
@@ -553,7 +553,7 @@ reach the audit trail and are not inventory.
 ### Catalog hubs
 
 Wheelhouse reads one YAML catalog from each hub in `Catalog:Sources` — a list of `{ Repository, Path, Ref }`, default
-`wow-two/wow-two-ws`, `sulton-max/10x-ventures` and `ocharo-hq/ocharo-ws`, each `catalog.yml` at `main` (an empty
+`wod-hq/wod-ws`, `sulton-max/10x-ventures` and `ocharo-hq/ocharo-ws`, each `catalog.yml` at `main` (an empty
 list reads those three) — validated options, read with the owner's GitHub App token through the be sdk
 `IGitHubRepositoryReader`. Each read checks every ref's head again, so a pushed catalog shows at once; a commit's file
 stays cached. The format (`catalog: 1`, `hub`, `workspaces`, `entries`) and which hub owns which entries are owned by

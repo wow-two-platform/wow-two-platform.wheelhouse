@@ -7,7 +7,7 @@ product release bundles to the VPS targets its inventory defines, over SSH (Dock
 secret rotation and fleet monitoring remain planned capabilities. Single-user; **never exposed publicly**.
 Named DryDock until 2026-09-26; history before then says DryDock.
 
-> This is a **platform service** in the `wow-two-platform` org. It manages the *other* products —
+> This is a **platform service** in the `wod-platform` org. It manages the *other* products —
 > it sits above them operationally.
 
 ## Structure
@@ -20,7 +20,7 @@ engineering/              ← the execution (build · ship · run)
 │   └── planning/ = backlog.md + version-track/v{X.Y}/ (newest folder = active version)
 └── codebase/
     ├── wheelhouse.backend-services/   ← .NET 11 Clean Architecture solution (Wheelhouse.BackendServices.slnx)
-    ├── wheelhouse.frontend-services/  ← pnpm workspace; apps/web = Vue 3 + Vite + Tailwind v4 + the fe sdk @wow-two-beta/fe
+    ├── wheelhouse.frontend-services/  ← pnpm workspace; apps/web = Vue 3 + Vite + Tailwind v4 + the fe sdk @wod-sdk-beta/fe
     │                                     (Home · Products · Deployments · Servers; /p/:product/:tab; profile menu)
     └── wheelhouse.runner-services/    ← Python runner: fleet, catalog, SSH transport, target executor,
                                           infra.py (Tailscale, server enrollment, product placement)
@@ -92,19 +92,19 @@ Reserve unit for I/O-free logic; everything user-facing is covered e2e. Full rul
 
 - **File-per-type**, slim `Program.cs` (delegates to `Api/Configurations/*`), SDK `AppResult` / `AppError`.
   Controllers send requests via `ISender`, render the result with the SDK `this.ToActionResult(result)`.
-- **Ports:** HTTPS even (8210) + HTTP odd (8211), per the wow-two launch-profile rule.
+- **Ports:** HTTPS even (8210) + HTTP odd (8211), per the WoD launch-profile rule.
 - **DB:** Postgres (Npgsql). Schema owned by the **bespoke SQL migrator**
   (`…Beta.Data.Migrations.Bespoke`) over hand-authored `Migrations/{NNN}/{Apply,Rollback}.sql`;
   EF Core is a pure mapper. The rollout's migrate step applies; a deployed boot only checks; Testcontainers-PG under E2E.
 
 ## Beta SDK usage (per workspace direction)
 
-- **Frontend → fe sdk `@wow-two-beta/fe` (`0.0.36`, in `apps/web/package.json`).** Use its components (Button, Card,
-  Badge, Heading, Text, EmptyState, Alert, Spinner, TextInput, …) before hand-rolling. Tailwind v4 wiring: `index.css`
-  imports `tailwindcss` + `@wow-two-beta/fe/styles.css` and `@source`s the package's `dist` so its
+- **Frontend → fe sdk `@wod-sdk-beta/fe` (`0.0.89`, in `apps/web/package.json`).** Use its components (Button, Card,
+  InertPill, Heading, Text, EmptyState, Alert, Spinner, TextInput, …) before hand-rolling. Tailwind v4 wiring: `index.css`
+  imports `tailwindcss` + `@wod-sdk-beta/fe/styles.css` and `@source`s the package's `dist` so its
   utility classes are generated. Shared capability gaps belong in the SDK. Product composition stays local.
-- **Backend → be sdk `WoW2.Sdk.Beta.Be` (adopted, `10.0.95-beta`; identity from `WoW2.Sdk.Beta.Be.Identity.*`
-  `10.0.9-beta`, split out of the core at `10.0.82`).** `v0.2` migrated every layer onto
+- **Backend → be sdk `WoD.Sdk.Beta.Be` (adopted, `11.0.13-beta`; identity from `WoD.Sdk.Beta.Be.Identity.*`
+  `11.0.5-beta`, split out of the core at `10.0.82`).** `v0.2` migrated every layer onto
   the SDK: host floor (`AddApiDefaults`/`UseApiDefaults`), mediator + results + validation, identity
   (GitHub OAuth + cookie + allowlist/default-deny + scoped API keys), the bespoke SQL
   migrator, and `…Be.Testing` for the test harness. Products hold business logic only; new infra proves

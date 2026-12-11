@@ -33,7 +33,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-REPOSITORY = "wow-two-platform/wow-two-platform.wheelhouse"
+REPOSITORY = "wod-platform/wod-platform.wheelhouse"
 ASSET = "wheelhouse-release.tar.gz"
 # The only image repository a downloaded release may run; a bundle given by hand (the rig) is the operator's own.
 IMAGE = "ghcr.io/" + REPOSITORY + "/console"

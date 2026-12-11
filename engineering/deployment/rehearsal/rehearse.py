@@ -46,7 +46,7 @@ expiry, that no answer, log, record or journal outside those files holds a value
 and that the command ran with no network; it exits non-zero on any failed check.
 
 `set-reset` proves a reset of one migration set on the products host, the rig's VPS (its own Docker daemon, platform
-PostgreSQL and database placement; `products` first): Ledger (ledger/), whose identity service carries WoW2's Identity
+PostgreSQL and database placement; `products` first): Ledger (ledger/), whose identity service carries WoD's Identity
 image and its real `identity` set beside the desk's data in one database, deploys; 001's checksum is rewritten as an
 in-place migration rewrite leaves it, so Check now and the next deploy refuse on drift; the set reset, through the
 transport as the console submits it, snapshots the database, stops only identity, rolls the set back to 0 with the
@@ -1672,7 +1672,7 @@ def prove_generated():
 
 
 # Ledger, the rig's product for a set reset (`set-reset`): its descriptor and identity image live in ledger/. Its
-# identity service hosts WoW2 Identity's `identity` migration set in Ledger's database on the products host; its desk
+# identity service hosts WoD Identity's `identity` migration set in Ledger's database on the products host; its desk
 # runs Keysmith's image, and the proof keeps a table of the desk's in the same database.
 LEDGER = "ledger"
 LEDGER_TARGET = LEDGER + "-dev"
@@ -1680,7 +1680,7 @@ LEDGER_FOLDER = HERE / "ledger"
 LEDGER_SET = "identity"
 LEDGER_IMAGES = {"identity": "ledger-identity:local", "desk": KEYSMITH_IMAGE}
 LEDGER_DATABASE = LEDGER + "_dev"
-# WoW2's Identity image, built by its own repository (wow-two-sdk-beta.identity, deployment.md § Local run).
+# WoD's Identity image, built by its own repository (wod-sdk-beta.identity, deployment.md § Local run).
 IDENTITY_IMAGE = "identity:local"
 PRODUCTS_PLATFORM = "cd " + PRODUCTS_ROOT + "/platform && docker compose --env-file host.env -f compose.yml "
 
@@ -1691,7 +1691,7 @@ def ledger_bundle():
     it. Its tag carries a digest of the descriptor and the images, so a rerun reuses the last one."""
     import hashlib
     if subprocess.run(["docker", "image", "inspect", IDENTITY_IMAGE], capture_output=True).returncode:
-        sys.exit("Build WoW2's Identity image first as " + IDENTITY_IMAGE + ": wow-two-sdk-beta.identity, "
+        sys.exit("Build WoD's Identity image first as " + IDENTITY_IMAGE + ": wod-sdk-beta.identity, "
                  "engineering/deployment/deployment.md § Local run")
     run("docker", "build", "-q", "-t", KEYSMITH_IMAGE, str(KEYSMITH_FOLDER))
     run("docker", "build", "-q", "-t", LEDGER_IMAGES["identity"], str(LEDGER_FOLDER))

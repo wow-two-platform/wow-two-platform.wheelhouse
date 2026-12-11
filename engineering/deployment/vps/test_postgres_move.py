@@ -241,14 +241,14 @@ class MoveTests(unittest.TestCase):
             (self.root / target / "lock").touch()
 
     def add_workloads(self):
-        return {"prod": self.host.add("wheelhouse-prod", "console", "ghcr.io/wow-two-platform/wheelhouse@sha256:1",
+        return {"prod": self.host.add("wheelhouse-prod", "console", "ghcr.io/wod-platform/wheelhouse@sha256:1",
                                       ["control"]),
-                "dev": self.host.add("wheelhouse-dev", "console", "ghcr.io/wow-two-platform/wheelhouse@sha256:2",
+                "dev": self.host.add("wheelhouse-dev", "console", "ghcr.io/wod-platform/wheelhouse@sha256:2",
                                      ["control"]),
-                "canary": self.host.add("wheelhousecanary-dev", "canary", "ghcr.io/wow-two-platform/canary@sha256:3",
+                "canary": self.host.add("wheelhousecanary-dev", "canary", "ghcr.io/wod-platform/canary@sha256:3",
                                         ["platform"]),
                 # Stopped by its owner: the move leaves it as it is.
-                "stopped": self.host.add("wheelhousecanary-prod", "canary", "ghcr.io/wow-two-platform/canary@sha256:3",
+                "stopped": self.host.add("wheelhousecanary-prod", "canary", "ghcr.io/wod-platform/canary@sha256:3",
                                          ["platform"], state="exited")}
 
     def moved(self, reason="PostgreSQL 18 everywhere"):

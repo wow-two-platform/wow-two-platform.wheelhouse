@@ -1,9 +1,9 @@
 # Ledger, the local rig's product for a set reset (`rehearse.py set-reset`); never a real product. As in Ocharo, its
 # identity service hosts the `identity` migration set in the product's own database, beside the desk's data. identity
-# runs the image beside this file (WoW2's Identity, so its migrate verbs are real) and desk runs Keysmith's; rehearse.py
+# runs the image beside this file (WoD's Identity, so its migrate verbs are real) and desk runs Keysmith's; rehearse.py
 # builds both and the generator publishes them to the rig's registry with --image, so `build` and `paths` only satisfy
 # the descriptor's rules.
-# Format: wow-two-ws/conventions/deployment/descriptor/deploy-descriptor.md
+# Format: wod-ws/conventions/deployment/descriptor/deploy-descriptor.md
 descriptor: 2
 product: ledger
 name: Ledger
