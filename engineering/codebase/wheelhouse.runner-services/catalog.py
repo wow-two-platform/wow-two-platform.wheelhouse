@@ -95,7 +95,7 @@ LOCAL_PRODUCTS: tuple[Product, ...] = (
     # Its console image is private, so it deploys `rehearse.py self` imports until targets can pull private images.
     Product("wheelhouse", "Wheelhouse",
             "The portfolio's deploy and operations control plane.",
-            "wow-two-platform/wow-two-platform.wheelhouse"),
+            "wod-platform/wod-platform.wheelhouse"),
 )
 
 

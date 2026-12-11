@@ -208,7 +208,7 @@ class CiDriverTests(unittest.TestCase):
             self.assertFalse(ci_deploy.is_current('b' * 40))
 
     def test_promotion_runs_only_from_the_dispatched_main_workflow(self):
-        base = {'GITHUB_REPOSITORY': 'wow-two-platform/wow-two-platform.wheelhouse', 'GITHUB_REF': 'refs/heads/main',
+        base = {'GITHUB_REPOSITORY': 'wod-platform/wod-platform.wheelhouse', 'GITHUB_REF': 'refs/heads/main',
                 'GITHUB_SHA': 'a' * 40, 'GITHUB_RUN_ID': '1', 'GITHUB_RUN_ATTEMPT': '1', 'GH_TOKEN': 'token'}
         for event, promote, message in (('push', 'v0.3.6', 'dispatched promotion'),
                                         ('workflow_dispatch', '', 'Only main pushes')):
@@ -219,7 +219,7 @@ class CiDriverTests(unittest.TestCase):
                     ci_deploy.deploy(Path(directory))
 
     def test_promotion_proves_the_release_on_dev_before_launching_prod(self):
-        env = {'GITHUB_REPOSITORY': 'wow-two-platform/wow-two-platform.wheelhouse', 'GITHUB_REF': 'refs/heads/main',
+        env = {'GITHUB_REPOSITORY': 'wod-platform/wod-platform.wheelhouse', 'GITHUB_REF': 'refs/heads/main',
                'GITHUB_EVENT_NAME': 'workflow_dispatch', 'PROMOTE_RELEASE': 'v0.3.6', 'GITHUB_SHA': 'a' * 40,
                'GITHUB_RUN_ID': '7', 'GITHUB_RUN_ATTEMPT': '1', 'GH_TOKEN': 'token', 'DEV_SSH_HOST': 'host',
                'DEV_SSH_USER': 'user', 'DEV_SSH_KEY': 'key', 'DEV_SSH_KNOWN_HOSTS': 'known'}
@@ -253,7 +253,7 @@ class CiDriverTests(unittest.TestCase):
             return result, resolve, [call.args[0] for call in ssh.run.call_args_list], summary.read_text()
 
     def test_an_empty_promotion_takes_the_newest_dev_proven_release_and_says_why(self):
-        env = {'GITHUB_REPOSITORY': 'wow-two-platform/wow-two-platform.wheelhouse', 'GITHUB_REF': 'refs/heads/main',
+        env = {'GITHUB_REPOSITORY': 'wod-platform/wod-platform.wheelhouse', 'GITHUB_REF': 'refs/heads/main',
                'GITHUB_EVENT_NAME': 'workflow_dispatch', 'PROMOTE': 'true', 'PROMOTE_RELEASE': '',
                'GITHUB_SHA': 'a' * 40, 'GITHUB_RUN_ID': '7', 'GITHUB_RUN_ATTEMPT': '1', 'GH_TOKEN': 'token',
                'DEV_SSH_HOST': 'host', 'DEV_SSH_USER': 'user', 'DEV_SSH_KEY': 'key', 'DEV_SSH_KNOWN_HOSTS': 'known'}

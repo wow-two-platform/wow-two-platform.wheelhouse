@@ -149,7 +149,7 @@ class SourceTests(unittest.TestCase):
 
     def test_short_names_drop_the_product_prefix(self):
         self.assertEqual('studio', catalog.short_name('ocharo', 'ocharo-hq/ocharo-studio'))
-        self.assertEqual('wheelhouse', catalog.short_name('wheelhouse', 'wow-two-platform/wow-two-platform.wheelhouse'))
+        self.assertEqual('wheelhouse', catalog.short_name('wheelhouse', 'wod-platform/wod-platform.wheelhouse'))
         self.assertEqual('assets', catalog.short_name('ocharo', 'ocharo-hq/Ocharo.Assets'))
         self.assertEqual('r2d2', catalog.short_name('pilot', 'owner/2d2'))
 

@@ -67,12 +67,12 @@ class CatalogTests(unittest.TestCase):
 
     def test_a_product_without_a_release_source_still_lists_its_commits(self):
         def fake_fetch(url, *args, **kwargs):
-            self.assertIn('wow-two-platform/wow-two-platform.wheelhouse/commits', url)
+            self.assertIn('wod-platform/wod-platform.wheelhouse/commits', url)
             return json.dumps([{'sha': 'a' * 40, 'commit': {'message': 'feat: x', 'author': {'name': 'Max'}}}])
         with patch.dict(os.environ, RIG), patch.object(catalog, 'PRODUCTS', ()), patch.object(artifacts, 'fetch', fake_fetch):
             listed = artifacts.commits('wheelhouse', 'main')
         self.assertEqual([(None, False)], [(item['buildId'], item['canBuild']) for item in listed])
-        self.assertTrue(listed[0]['url'].startswith('https://github.com/wow-two-platform/wow-two-platform.wheelhouse/'))
+        self.assertTrue(listed[0]['url'].startswith('https://github.com/wod-platform/wod-platform.wheelhouse/'))
 
 
 class SitesTests(unittest.TestCase):

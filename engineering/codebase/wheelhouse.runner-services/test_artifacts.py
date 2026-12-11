@@ -564,10 +564,10 @@ class GitHubAccessTests(unittest.TestCase):
         import os
         os.environ.pop('WHEELHOUSE_GITHUB_TOKEN_FILE')
         self.assertEqual(('BORROWED', artifacts.Credential.BORROWED),
-                         artifacts.access('https://api.github.com/repos/wow-two/wow-two-ws/releases'))
+                         artifacts.access('https://api.github.com/repos/wod-hq/wod-ws/releases'))
         self.assertEqual(('INSTALLED', artifacts.Credential.INSTALLATION),
                          artifacts.access('https://api.github.com/repos/ocharo-hq/site/releases'))
-        self.assertEqual((None, None), artifacts.access('https://api.github.com/orgs/wow-two/packages/container/x/versions'),
+        self.assertEqual((None, None), artifacts.access('https://api.github.com/orgs/wod-hq/packages/container/x/versions'),
                          'an installation token never reads packages')
 
     def test_a_borrowed_token_github_refuses_is_retried_anonymously(self):
@@ -585,7 +585,7 @@ class GitHubAccessTests(unittest.TestCase):
             return response
         artifacts.build_opener.return_value.open.side_effect = open_once
 
-        self.assertEqual(b'[]', artifacts.fetch('https://api.github.com/repos/wow-two/wow-two-ws/releases'))
+        self.assertEqual(b'[]', artifacts.fetch('https://api.github.com/repos/wod-hq/wod-ws/releases'))
         self.assertEqual(['Bearer BORROWED', None], [request.get_header('Authorization') for request in self.requests])
         self.assertFalse(self.access.exists(), 'the anonymous retry succeeded')
 
@@ -593,7 +593,7 @@ class GitHubAccessTests(unittest.TestCase):
         import os
         os.environ.pop('WHEELHOUSE_GITHUB_TOKEN_FILE')
         with self.assertRaisesRegex(ValueError, 'GitHub App installed'):
-            artifacts.post('https://api.github.com/repos/wow-two/wow-two-ws/actions/workflows/w.yml/dispatches', {})
+            artifacts.post('https://api.github.com/repos/wod-hq/wod-ws/actions/workflows/w.yml/dispatches', {})
 
     def test_a_repository_unseen_without_its_owners_app_is_noted_until_it_is_read(self):
         self.opener()

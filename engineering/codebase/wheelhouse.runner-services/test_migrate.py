@@ -293,7 +293,7 @@ class MigrateStepTests(unittest.TestCase):
         # M77: a per-product Identity from its own repository, pinned by tag; the bundle names it by digest and versions
         # it by the tag, and its item runs before the items whose sets key into its set.
         self.release("v1", "1", [(1, "001-pings", "expand")])
-        identity = "ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.identity/identity@sha256:" + "e" * 64
+        identity = "ghcr.io/wod-sdk-beta/wod-sdk-beta.identity/identity@sha256:" + "e" * 64
         Rig.images[identity], Rig.labels[identity] = [], "identity-0.3.0"
         self.manifest["images"]["identity"] = identity
         self.manifest["versions"] = {"identity": {"version": "0.3.0", "changedIn": "v1"},

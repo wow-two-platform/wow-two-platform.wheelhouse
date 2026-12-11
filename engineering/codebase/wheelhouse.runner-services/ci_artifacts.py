@@ -14,7 +14,7 @@ import artifacts
 import transport
 from runner import CommandFailed, Rejected, SHA, require, validate_bundle
 
-REPOSITORY = "wow-two-platform/wow-two-platform.wheelhouse"
+REPOSITORY = "wod-platform/wod-platform.wheelhouse"
 ASSET = "wheelhouse-release.tar.gz"
 IMAGE = "ghcr.io/" + REPOSITORY + "/console"
 VERSION = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")

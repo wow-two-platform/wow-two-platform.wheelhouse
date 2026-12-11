@@ -13,7 +13,7 @@ import test_controls
 import transport
 from test_controls import ControlDocker
 
-IMAGE = "ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.files/files:0.3.1"
+IMAGE = "ghcr.io/wod-sdk-beta/wod-sdk-beta.files/files:0.3.1"
 TOKEN = "import-token-SECRET-123"
 PASSWORD = "PGPASSWORD-SECRET-456"
 CONNECTION = "Host=postgres;Port=5432;Database=desk;Username=desk;Password=" + PASSWORD

@@ -24,7 +24,7 @@ SIGNING = "Identity:Server:Keys:Signing:0"
 CLIENT = "Identity:Server:Clients:0:ClientSecret"
 ISSUER = "Identity:Server:Issuer"
 COMMAND = ["dotnet", "Identity.Api.dll", "keys", "generate", "--role", "signing"]
-IDENTITY_IMAGE = "ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.identity/identity@sha256:" + "c" * 64
+IDENTITY_IMAGE = "ghcr.io/wod-sdk-beta/wod-sdk-beta.identity/identity@sha256:" + "c" * 64
 DESK_IMAGE = "ghcr.io/owner/pilot/desk@sha256:" + "d" * 64
 
 
@@ -400,7 +400,7 @@ class GenerateSettingTests(unittest.TestCase):
                                       ("identity", "Bad Key", "Invalid setting key")):
             with self.subTest(key=key), self.assertRaisesRegex(runner.Rejected, message):
                 runner.generate_setting(self.target, self.manifest, service, key, docker_factory=GenerateDocker)
-        self.manifest["images"]["identity"] = "ghcr.io/wow-two-sdk-beta/identity:0.3.6"
+        self.manifest["images"]["identity"] = "ghcr.io/wod-sdk-beta/identity:0.3.6"
         with self.assertRaisesRegex(runner.Rejected, "immutable image digests"):
             self.generate()
         self.assertEqual([], GenerateDocker.runs)

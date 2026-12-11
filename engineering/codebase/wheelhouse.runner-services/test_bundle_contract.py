@@ -319,7 +319,7 @@ class BundleContractTests(unittest.TestCase):
     @unittest.skipUnless(release is not None and hasattr(release, "pinned_images"), "the pinned generator predates pins")
     def test_a_pinned_image_of_another_repository_passes_the_runner_by_digest(self):
         declared = copy.deepcopy(DESCRIPTOR)
-        declared["services"]["identity"] = {"image": "ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.identity/identity:0.3.0",
+        declared["services"]["identity"] = {"image": "ghcr.io/wod-sdk-beta/wod-sdk-beta.identity/identity:0.3.0",
                                             "health": "/health", "needs": ["postgres"]}
         self.descriptor = release.validate(declared)
         identity = release.build_identity(self.repo, self.commit, "main")
@@ -329,7 +329,7 @@ class BundleContractTests(unittest.TestCase):
         compose_bytes, manifest = release.render(self.descriptor, planned, images, "main", identity=identity)
         release.write_bundle(self.repo / "pinned", compose_bytes, manifest)
         validated = runner.validate_bundle(self.repo / "pinned")
-        self.assertEqual("ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.identity/identity@sha256:" + "c" * 64,
+        self.assertEqual("ghcr.io/wod-sdk-beta/wod-sdk-beta.identity/identity@sha256:" + "c" * 64,
                          validated["images"]["identity"])
         self.assertEqual("0.3.0", validated["versions"]["identity"]["version"])
 

@@ -471,7 +471,7 @@ class RegistryPullTests(unittest.TestCase):
         self.assertTrue(self.configs and all(not config.exists() for config in self.configs))
 
     def test_a_sign_in_for_named_repositories_leaves_another_owners_pinned_image_to_compose(self):
-        self.images["identity"] = "ghcr.io/wow-two-sdk-beta/identity/identity@sha256:" + "c" * 64
+        self.images["identity"] = "ghcr.io/wod-sdk-beta/identity/identity@sha256:" + "c" * 64
         (self.bundle / "release.json").write_text(json.dumps({"images": self.images}))
         result = self.pull({**self.login, "repositories": ["ghcr.io/owner/pilot/api"]})
         self.assertEqual({"images": 3, "fetched": 3, "signedIn": "installation"}, result)
@@ -691,10 +691,10 @@ class RegistryChoiceTests(unittest.TestCase):
     def test_another_owners_public_pinned_image_leaves_the_app_token_to_the_products_own(self):
         # M77: a per-product Identity pinned from another owner is public; the product's own images take the App's
         # token, and the sign-in names the repositories it covers.
-        pinned = "ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.identity/identity@sha256:" + "c" * 64
+        pinned = "ghcr.io/wod-sdk-beta/wod-sdk-beta.identity/identity@sha256:" + "c" * 64
 
         def check(image, user, password):
-            public = image[0].startswith("wow-two-sdk-beta/")
+            public = image[0].startswith("wod-sdk-beta/")
             return (public or password == "ghs_APP", 200 if public or password == "ghs_APP" else 403)
         login, attempt = registry.sign_in_for(self.images + [pinned], check=check, login=lambda token: "machine")
         self.assertEqual(("installation", ["ghcr.io/ocharo-hq/ocharo-platform/desk",

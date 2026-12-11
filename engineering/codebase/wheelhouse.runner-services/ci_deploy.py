@@ -19,7 +19,7 @@ import ci_remote
 import runner
 from transport import Ssh
 
-REPOSITORY = 'wow-two-platform/wow-two-platform.wheelhouse'
+REPOSITORY = 'wod-platform/wod-platform.wheelhouse'
 TARGETS = {'dev': '/srv/wheelhouse/config/wheelhouse-dev.json',
            'prod': '/srv/wheelhouse/config/wheelhouse-prod.json'}
 # The repository variable that hands Wheelhouse's deploys to Wheelhouse itself.
