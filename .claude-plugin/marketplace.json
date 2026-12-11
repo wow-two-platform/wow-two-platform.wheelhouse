@@ -1,0 +1,11 @@
+{
+  "name": "wheelhouse",
+  "owner": { "name": "wod-platform" },
+  "plugins": [
+    {
+      "name": "wheelhouse",
+      "source": "./plugins/wheelhouse",
+      "description": "Read-only Wheelhouse MCP for Claude Code: projects, servers, targets, deployments and fleet vitals."
+    }
+  ]
+}

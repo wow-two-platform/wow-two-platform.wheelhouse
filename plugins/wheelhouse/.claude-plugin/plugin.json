@@ -1,0 +1,20 @@
+{
+  "name": "wheelhouse",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to the Wheelhouse read-only MCP endpoint and teaches it which tool answers which question.",
+  "userConfig": {
+    "url": {
+      "type": "string",
+      "title": "Wheelhouse MCP URL",
+      "description": "The console's /mcp address on the tailnet, e.g. https://<wheelhouse-host>/mcp",
+      "required": true
+    },
+    "api_key": {
+      "type": "string",
+      "title": "Integration key",
+      "description": "Created in the console under Settings -> Integration keys with the catalog:read and deployments:read scopes.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

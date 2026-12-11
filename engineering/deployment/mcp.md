@@ -23,6 +23,14 @@ an authenticated external client connection remains manual acceptance.
 - No deployed console sets `Mcp`: `prepare.py` writes none, so only each console's own origin passes. Add an origin to
   the console's settings file (`Mcp:AllowedOrigins:0`) to let a browser-based client in.
 
+## Claude Code plugin
+
+- The `wheelhouse` plugin in `plugins/wheelhouse/` connects Claude Code to this endpoint and adds a skill that maps questions to the tools.
+- Install with `/plugin marketplace add wod-platform/wod-platform.wheelhouse`, then `/plugin install wheelhouse@wheelhouse`.
+- It asks for the endpoint URL and an integration key with `catalog:read` and `deployments:read`.
+- It replaces `claude mcp add --header`: the key goes to Claude Code's credential store, not plain-text client config.
+- Install, key rotation, updates and reach (tailnet devices only): `plugins/wheelhouse/wheelhouse.md`.
+
 ## Scopes and tools
 
 | Scope | Tools |
