@@ -32,7 +32,7 @@ public sealed class GitHubCredentialsTests : IDisposable
     {
         File.WriteAllText(_rig.Settings.GitHubTokenFile, "FALLBACK\n");
 
-        var credential = await _rig.Credentials.ForOwnerAsync("wow-two", CancellationToken.None);
+        var credential = await _rig.Credentials.ForOwnerAsync("wod-hq", CancellationToken.None);
 
         credential.Should().Be(new GitHubCredential("FALLBACK", GitHubCredentialSource.TokenFile));
     }
@@ -41,14 +41,14 @@ public sealed class GitHubCredentialsTests : IDisposable
     public async Task ForOwnerAsync_ShouldReadTheTokenFileTheOwnerPlacedUnderTheRunnerRoot_WhenNoneIsConfigured()
     {
         _rig.Settings.GitHubTokenFile = "";
-        (await _rig.Credentials.ForOwnerAsync("wow-two", CancellationToken.None)).Should().BeNull();
+        (await _rig.Credentials.ForOwnerAsync("wod-hq", CancellationToken.None)).Should().BeNull();
         _rig.Settings.TokenFile().Should().BeEmpty("a missing default never reaches the runner");
 
         var placed = Path.Combine(_rig.Root, "github-token", "token");
         Directory.CreateDirectory(Path.GetDirectoryName(placed)!);
         File.WriteAllText(placed, "ghp_PLACED\n");
 
-        (await _rig.Credentials.ForOwnerAsync("wow-two", CancellationToken.None))
+        (await _rig.Credentials.ForOwnerAsync("wod-hq", CancellationToken.None))
             .Should().Be(new GitHubCredential("ghp_PLACED", GitHubCredentialSource.TokenFile));
         _rig.Settings.TokenFile().Should().Be(placed);
     }
@@ -58,7 +58,7 @@ public sealed class GitHubCredentialsTests : IDisposable
     {
         File.WriteAllText(_rig.Settings.GitHubTokenFile, "two words\n");
 
-        (await _rig.Credentials.ForOwnerAsync("wow-two", CancellationToken.None)).Should().BeNull();
+        (await _rig.Credentials.ForOwnerAsync("wod-hq", CancellationToken.None)).Should().BeNull();
     }
 
     [Fact]
@@ -66,12 +66,12 @@ public sealed class GitHubCredentialsTests : IDisposable
     {
         _rig.Install("ocharo-hq", 22);
         _rig.GitHub.Answers["GET repos/ocharo-hq/ocharo-ws/commits/main"] = () => new HttpResponseMessage(HttpStatusCode.OK);
-        _rig.GitHub.Answers["GET repos/wow-two/wow-two-ws/commits/main"] = () => new HttpResponseMessage(HttpStatusCode.OK);
+        _rig.GitHub.Answers["GET repos/wod-hq/wod-ws/commits/main"] = () => new HttpResponseMessage(HttpStatusCode.OK);
         using var client = Client();
 
         await client.SendAsync(Get("repos/Ocharo-HQ/ocharo-ws/commits/main", "SIGNED-IN"));
-        await client.SendAsync(Get("repos/wow-two/wow-two-ws/commits/main", "SIGNED-IN"));
-        await client.SendAsync(Get("repos/wow-two/wow-two-ws/commits/main"));
+        await client.SendAsync(Get("repos/wod-hq/wod-ws/commits/main", "SIGNED-IN"));
+        await client.SendAsync(Get("repos/wod-hq/wod-ws/commits/main"));
 
         var reads = _rig.GitHub.Requests.Where(call => call.Route.StartsWith("GET repos/", StringComparison.Ordinal)).ToList();
         reads.Select(call => call.Authorization).Should().Equal(
@@ -82,7 +82,7 @@ public sealed class GitHubCredentialsTests : IDisposable
     public async Task Handler_ShouldNoteARateLimitedOwner_AndClearItOnALaterSuccess()
     {
         var limited = true;
-        _rig.GitHub.Answers["GET repos/wow-two/wow-two-ws/commits/main"] = () =>
+        _rig.GitHub.Answers["GET repos/wod-hq/wod-ws/commits/main"] = () =>
         {
             if (!limited)
                 return new HttpResponseMessage(HttpStatusCode.OK);
@@ -92,15 +92,15 @@ public sealed class GitHubCredentialsTests : IDisposable
         };
         using var client = Client();
 
-        await client.SendAsync(Get("repos/wow-two/wow-two-ws/commits/main"));
+        await client.SendAsync(Get("repos/wod-hq/wod-ws/commits/main"));
 
         var issue = _rig.Monitor.Current().Should().ContainSingle(item => item.Status == 403).Subject;
-        issue.Owner.Should().Be("wow-two");
+        issue.Owner.Should().Be("wod-hq");
         issue.Cause.Should().Be(GitHubAccessCauses.Refused(403, authenticated: false, rateLimited: true, installed: false));
         issue.Cause.Should().EndWith("Install the GitHub App on this owner.");
 
         limited = false;
-        await client.SendAsync(Get("repos/wow-two/wow-two-ws/commits/main"));
+        await client.SendAsync(Get("repos/wod-hq/wod-ws/commits/main"));
         _rig.Monitor.Current().Should().NotContain(item => item.Status == 403);
     }
 
@@ -124,10 +124,10 @@ public sealed class GitHubCredentialsTests : IDisposable
     {
         _rig.Install("ocharo-hq", 22);
         var answers = new Queue<HttpStatusCode>([HttpStatusCode.Forbidden, HttpStatusCode.OK]);
-        _rig.GitHub.Answers["GET repos/wow-two/wow-two-ws/commits/main"] = () => new HttpResponseMessage(answers.Dequeue());
+        _rig.GitHub.Answers["GET repos/wod-hq/wod-ws/commits/main"] = () => new HttpResponseMessage(answers.Dequeue());
         using var client = Client();
 
-        var response = await client.SendAsync(Get("repos/wow-two/wow-two-ws/commits/main"));
+        var response = await client.SendAsync(Get("repos/wod-hq/wod-ws/commits/main"));
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         _rig.GitHub.Requests.Where(call => call.Route.StartsWith("GET repos/", StringComparison.Ordinal))

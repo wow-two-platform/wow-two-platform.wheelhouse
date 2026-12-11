@@ -2,8 +2,8 @@ using System.Text.RegularExpressions;
 using Wheelhouse.Application.Catalog.Models;
 using Wheelhouse.Application.Catalog.Parsers;
 using Wheelhouse.Domain.Products.Models;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Application.Catalog.Services;
 

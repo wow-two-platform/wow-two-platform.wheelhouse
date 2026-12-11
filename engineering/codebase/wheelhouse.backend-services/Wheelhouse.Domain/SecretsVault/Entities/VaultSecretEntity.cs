@@ -1,11 +1,11 @@
 using Wheelhouse.Domain.Targets.Enums;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.SecretsVault.Entities;
 
 /// <summary>Represents one secret of a product environment, keyed by its configuration path. Its values live in
 /// <see cref="VaultSecretVersionEntity"/> rows, encrypted; this row holds metadata only.</summary>
-public sealed class VaultSecretEntity : IKeyedEntity<Guid>, IHasTableName, IAuditable
+public sealed class VaultSecretEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, in the <c>vault</c> schema.</summary>
     public static string TableName => "vault_secrets";

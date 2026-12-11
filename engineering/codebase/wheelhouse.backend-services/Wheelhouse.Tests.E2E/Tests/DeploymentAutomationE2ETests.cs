@@ -240,20 +240,20 @@ public sealed class DeploymentAutomationE2ETests(WheelhouseAppFixture fixture) :
     private sealed class RecordingGateway(StubDeploymentGateway inner, List<(string, string?)> reads)
         : Wheelhouse.Application.Abstractions.IDeploymentGateway
     {
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ReadAsync(string resource, string? id, CancellationToken ct)
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ReadAsync(string resource, string? id, CancellationToken ct)
         {
             reads.Add((resource, id));
             return inner.ReadAsync(resource, id, ct);
         }
 
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> CheckAsync(string target, string? release, CancellationToken ct) => inner.CheckAsync(target, release, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> StartAsync(string target, string release, string actor, string? confirm, bool skipDevPass, string? reason, CancellationToken ct) =>
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> CheckAsync(string target, string? release, CancellationToken ct) => inner.CheckAsync(target, release, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> StartAsync(string target, string release, string actor, string? confirm, bool skipDevPass, string? reason, CancellationToken ct) =>
             inner.StartAsync(target, release, actor, confirm, skipDevPass, reason, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ReconcileAsync(string target, string job, string actor, CancellationToken ct) => inner.ReconcileAsync(target, job, actor, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> CommitsAsync(string product, string branch, CancellationToken ct) => inner.CommitsAsync(product, branch, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ChangelogAsync(string product, string? from, string to, CancellationToken ct) => inner.ChangelogAsync(product, from, to, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> RequestBuildAsync(string product, string commit, CancellationToken ct) => inner.RequestBuildAsync(product, commit, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> LogsAsync(string target, string service, int tail, CancellationToken ct) => inner.LogsAsync(target, service, tail, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ReconcileAsync(string target, string job, string actor, CancellationToken ct) => inner.ReconcileAsync(target, job, actor, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> CommitsAsync(string product, string branch, CancellationToken ct) => inner.CommitsAsync(product, branch, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ChangelogAsync(string product, string? from, string to, CancellationToken ct) => inner.ChangelogAsync(product, from, to, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> RequestBuildAsync(string product, string commit, CancellationToken ct) => inner.RequestBuildAsync(product, commit, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> LogsAsync(string target, string service, int tail, CancellationToken ct) => inner.LogsAsync(target, service, tail, ct);
     }
 
     /// <summary>Makes <paramref name="release"/> ForeverPin's newest published release.</summary>

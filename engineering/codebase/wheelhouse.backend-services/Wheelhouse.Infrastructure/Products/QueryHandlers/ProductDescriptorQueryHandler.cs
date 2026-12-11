@@ -4,9 +4,9 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Products.Models;
 using Wheelhouse.Application.Products.Queries;
 using Wheelhouse.Application.Products.Services;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Products.QueryHandlers;
 

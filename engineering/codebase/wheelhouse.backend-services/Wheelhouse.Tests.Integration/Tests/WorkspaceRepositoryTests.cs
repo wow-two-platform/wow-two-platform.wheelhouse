@@ -29,14 +29,14 @@ public sealed class WorkspaceRepositoryTests(WheelhouseTestDb db) : IAsyncLifeti
     {
         await using (var ctx = db.NewContext())
         {
-            var workspaces = new WorkspacesRepository(ctx);
+            var workspaces = new WorkspacesRepository(ctx, EntityValidators.Workspaces);
             await workspaces.CreateAsync(InventoryRows.Workspace("zeta", 2));
             await workspaces.CreateAsync(InventoryRows.Workspace("beta", 1));
             await workspaces.CreateAsync(InventoryRows.Workspace("alpha", 1));
         }
 
         await using var read = db.NewContext();
-        var repository = new WorkspacesRepository(read);
+        var repository = new WorkspacesRepository(read, EntityValidators.Workspaces);
         (await repository.GetAllAsync()).Select(workspace => workspace.Slug).Should().Equal("own-ventures", "alpha", "beta", "zeta");
         (await repository.NextOrderAsync()).Should().Be(3);
         (await repository.GetBySlugAsync("beta"))!.Order.Should().Be(1);
@@ -49,7 +49,7 @@ public sealed class WorkspaceRepositoryTests(WheelhouseTestDb db) : IAsyncLifeti
         await db.ResetAsync();
 
         await using var read = db.NewContext();
-        (await new WorkspacesRepository(read).NextOrderAsync()).Should().Be(0);
+        (await new WorkspacesRepository(read, EntityValidators.Workspaces).NextOrderAsync()).Should().Be(0);
     }
 
     [Fact]
@@ -59,16 +59,16 @@ public sealed class WorkspaceRepositoryTests(WheelhouseTestDb db) : IAsyncLifeti
         var second = InventoryRows.Workspace("second", 2);
         await using (var ctx = db.NewContext())
         {
-            var workspaces = new WorkspacesRepository(ctx);
+            var workspaces = new WorkspacesRepository(ctx, EntityValidators.Workspaces);
             await workspaces.CreateAsync(first);
             await workspaces.CreateAsync(second);
         }
 
         await using (var ctx = db.NewContext())
-            await new WorkspacesRepository(ctx).ReorderAsync([second.Id, InventoryRows.WorkspaceId, first.Id]);
+            await new WorkspacesRepository(ctx, EntityValidators.Workspaces).ReorderAsync([second.Id, InventoryRows.WorkspaceId, first.Id]);
 
         await using var read = db.NewContext();
-        (await new WorkspacesRepository(read).GetAllAsync()).Select(workspace => (workspace.Slug, workspace.Order))
+        (await new WorkspacesRepository(read, EntityValidators.Workspaces).GetAllAsync()).Select(workspace => (workspace.Slug, workspace.Order))
             .Should().Equal(("second", 0), ("own-ventures", 1), ("first", 2));
     }
 
@@ -79,12 +79,12 @@ public sealed class WorkspaceRepositoryTests(WheelhouseTestDb db) : IAsyncLifeti
         var empty = InventoryRows.Workspace("empty", 1);
         await using (var ctx = db.NewContext())
         {
-            await new WorkspacesRepository(ctx).CreateAsync(empty);
-            await new ProductsRepository(ctx).CreateAsync(pilot);
+            await new WorkspacesRepository(ctx, EntityValidators.Workspaces).CreateAsync(empty);
+            await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(pilot);
         }
 
         await using var read = db.NewContext();
-        var products = new ProductsRepository(read);
+        var products = new ProductsRepository(read, EntityValidators.Products);
         (await products.FindAsync(pilot.Id.ToString()))!.Slug.Should().Be("pilot");
         (await products.FindAsync("pilot"))!.Id.Should().Be(pilot.Id);
         (await products.FindAsync(Guid.NewGuid().ToString())).Should().BeNull();
@@ -106,7 +106,7 @@ public sealed class WorkspaceRepositoryTests(WheelhouseTestDb db) : IAsyncLifeti
     public async Task Workspace_ShouldStay_WhileAProductBelongsToIt()
     {
         await using (var ctx = db.NewContext())
-            await new ProductsRepository(ctx).CreateAsync(InventoryRows.Product("pilot"));
+            await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(InventoryRows.Product("pilot"));
 
         await using var remove = db.NewContext();
         remove.Workspaces.Remove(await remove.Workspaces.SingleAsync());

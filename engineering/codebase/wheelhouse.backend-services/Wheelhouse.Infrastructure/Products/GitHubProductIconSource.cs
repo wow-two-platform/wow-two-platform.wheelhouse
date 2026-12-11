@@ -1,6 +1,6 @@
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Products;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
 
 namespace Wheelhouse.Infrastructure.Products;
 

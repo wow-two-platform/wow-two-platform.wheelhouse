@@ -11,9 +11,9 @@ using Wheelhouse.Application.Products.Models;
 using Wheelhouse.Application.Servers.Models;
 using Wheelhouse.Infrastructure.Infra;
 using Wheelhouse.Infrastructure.Jobs;
-using WoW.Two.Sdk.Beta.Be.Jobs.Core.BackgroundServices;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
-using WoW.Two.Sdk.Beta.Be.Foundation.Configuration;
+using WoD.Sdk.Beta.Be.Jobs.Core.BackgroundServices;
+using WoD.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Configuration;
 
 namespace Wheelhouse.Tests.Integration.Tests;
 

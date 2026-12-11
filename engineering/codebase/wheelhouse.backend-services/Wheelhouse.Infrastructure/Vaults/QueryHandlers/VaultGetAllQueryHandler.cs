@@ -3,8 +3,8 @@ using Wheelhouse.Application.Vaults;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Vaults.Models;
 using Wheelhouse.Application.Vaults.Queries;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Vaults.QueryHandlers;
 

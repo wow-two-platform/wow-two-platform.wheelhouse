@@ -7,8 +7,8 @@ using Wheelhouse.Domain.Deployments.Enums;
 using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Targets.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
 
 namespace Wheelhouse.Application.Deployments.FilesMigrations.Services;
 

@@ -30,7 +30,7 @@ public sealed class ServiceStatusRepositoryTests(WheelhouseTestDb db) : IAsyncLi
     {
         var pilot = InventoryRows.Product("pilot");
         await using (var ctx = db.NewContext())
-            await new ProductsRepository(ctx).CreateAsync(pilot);
+            await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(pilot);
 
         await using (var ctx = db.NewContext())
         {
@@ -52,7 +52,7 @@ public sealed class ServiceStatusRepositoryTests(WheelhouseTestDb db) : IAsyncLi
         var pilot = InventoryRows.Product("pilot");
         await using (var ctx = db.NewContext())
         {
-            await new ProductsRepository(ctx).CreateAsync(pilot);
+            await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(pilot);
             await new ServiceStatusesRepository(ctx).SetAsync(pilot.Id, "api", ProductStatus.Inactive);
         }
 

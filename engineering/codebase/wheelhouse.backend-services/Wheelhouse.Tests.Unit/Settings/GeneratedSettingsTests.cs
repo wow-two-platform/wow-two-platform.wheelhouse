@@ -7,8 +7,8 @@ using Wheelhouse.Application.Deployments.Settings.Services;
 using Wheelhouse.Application.SecretsVault.Models;
 using Wheelhouse.Domain.Settings.Enums;
 using Wheelhouse.Infrastructure.Deployments;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Tests.Unit.Settings;
 

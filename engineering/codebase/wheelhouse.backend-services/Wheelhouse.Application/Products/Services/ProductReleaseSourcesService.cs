@@ -5,6 +5,7 @@ using Wheelhouse.Application.Catalog.Services;
 using Wheelhouse.Domain.Audit.Enums;
 using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Domain.Products.Models;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
 namespace Wheelhouse.Application.Products.Services;
 
@@ -146,7 +147,12 @@ public sealed partial class ProductReleaseSourcesService(
             return false;
         tracked.Release = after[0].Release;
         tracked.Components = [.. after.Skip(1).Select(item => new ProductComponentValueObject { Repository = item.Repository, Release = item.Release })];
-        await products.UpdateAsync(tracked, ct);
+        if (await products.UpdateAsync(tracked, ct) is Result.Failure rejected)
+        {
+            LogKept(logger, stored.Slug, rejected.Error.Message);
+            return false;
+        }
+
         LogFollowed(logger, stored.Slug, detail);
         try
         {

@@ -11,7 +11,7 @@ using Wheelhouse.Persistence;
 using Wheelhouse.Persistence.Repositories;
 using Wheelhouse.Tests.Integration.Harness;
 using Wheelhouse.Tests.Integration.Support;
-using WoW.Two.Sdk.Beta.Be.Data.Sessions;
+using WoD.Sdk.Beta.Be.Data.Sessions;
 
 namespace Wheelhouse.Tests.Integration.Tests;
 
@@ -38,7 +38,7 @@ public sealed class SecretsVaultStoreTests(WheelhouseTestDb db) : IAsyncLifetime
     {
         var product = InventoryRows.Product(slug);
         await using var ctx = db.NewContext();
-        await new ProductsRepository(ctx).CreateAsync(product);
+        await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(product);
         return product;
     }
 

@@ -7,8 +7,8 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Tests.E2E.Harness;
 using Wheelhouse.Tests.E2E.Support;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
-using WoW.Two.Sdk.Beta.Be.Testing.Web;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Testing.Web;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
@@ -23,7 +23,7 @@ namespace Wheelhouse.Tests.E2E.Tests;
 public sealed class ProductIdentityE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2EBase(fixture)
 {
     private const string ForeverPin = "sulton-max/10x-venture-forever-pin";
-    private const string Wheelhouse = "wow-two-platform/wow-two-platform.wheelhouse";
+    private const string Wheelhouse = "wod-platform/wod-platform.wheelhouse";
     private const string DescriptorPath = "engineering/deployment/deploy.yml";
     private const string RetiredPath = "product/product.json";
     private const string RetiredNotice =

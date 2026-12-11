@@ -1,6 +1,6 @@
 using FluentValidation;
 using Wheelhouse.Application.Catalog.Commands;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Application.Catalog.Validators;
 

@@ -1,10 +1,10 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Deployments.Entities;
 
 /// <summary>Represents what the control plane deploys of one product on its own. A product without a row takes the
 /// defaults: <see cref="AutoDeployDev"/> on, <see cref="AutoPromote"/> off.</summary>
-public sealed class ProductAutomationEntity : IHasTableName, IAuditable
+public sealed class ProductAutomationEntity : IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "product_automation";

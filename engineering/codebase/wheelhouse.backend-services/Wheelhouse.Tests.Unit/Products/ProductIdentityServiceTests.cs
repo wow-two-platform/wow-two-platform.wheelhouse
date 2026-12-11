@@ -3,8 +3,8 @@ using Wheelhouse.Application.Products.Services;
 using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Domain.Products.Enums;
 using Wheelhouse.Tests.Unit.Fakes;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
-using WoW.Two.Sdk.Beta.Be.Testing.Integrations;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Testing.Integrations;
 
 namespace Wheelhouse.Tests.Unit.Products;
 

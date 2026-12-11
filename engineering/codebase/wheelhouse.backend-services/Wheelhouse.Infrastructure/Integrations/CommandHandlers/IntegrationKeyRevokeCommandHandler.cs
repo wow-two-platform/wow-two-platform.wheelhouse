@@ -3,9 +3,10 @@ using Wheelhouse.Application;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Integrations.Commands;
 using Wheelhouse.Application.Integrations.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Integrations.CommandHandlers;
 
@@ -24,7 +25,8 @@ public sealed class IntegrationKeyRevokeCommandHandler(IIntegrationKeysRepositor
         if (key.RevokedAt is null)
         {
             key.RevokedAt = time.GetUtcNow();
-            await keys.UpdateAsync(key, cancellationToken);
+            if (await keys.UpdateAsync(key, cancellationToken) is Result.Failure updateFailed)
+                return AppResult<IntegrationKeyDto>.Fail(updateFailed.Error);
         }
 
         return AppResult<IntegrationKeyDto>.Ok(IntegrationKeyMapper.Map(key));

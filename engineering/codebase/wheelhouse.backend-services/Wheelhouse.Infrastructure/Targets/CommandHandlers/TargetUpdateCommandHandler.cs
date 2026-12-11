@@ -4,9 +4,10 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Targets.Commands;
 using Wheelhouse.Application.Targets.Models;
 using Wheelhouse.Application.Targets.Services;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Targets.CommandHandlers;
 
@@ -40,7 +41,8 @@ public sealed class TargetUpdateCommandHandler(
         target.Settings = request.Settings;
         target.SmokeChecks = request.SmokeChecks;
         target.Sites = request.Sites;
-        await targets.UpdateAsync(target, cancellationToken);
+        if (await targets.UpdateAsync(target, cancellationToken) is Result.Failure updateFailed)
+            return AppResult<TargetDto>.Fail(updateFailed.Error);
         return AppResult<TargetDto>.Ok(TargetMapper.Map(target, product.Slug, server.Slug));
     }
 }

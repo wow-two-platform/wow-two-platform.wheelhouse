@@ -2,7 +2,7 @@ using FluentValidation;
 using Wheelhouse.Application.Deployments.Controls.Commands;
 using Wheelhouse.Application.Deployments.Freezes.Validators;
 using Wheelhouse.Domain.Deployments.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Application.Deployments.Controls.Validators;
 

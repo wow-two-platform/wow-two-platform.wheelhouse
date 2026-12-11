@@ -1,7 +1,7 @@
 using System.Text;
 using AwesomeAssertions;
 using Wheelhouse.Application.Catalog.Services;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
 
 namespace Wheelhouse.Tests.Unit.Catalog;
 

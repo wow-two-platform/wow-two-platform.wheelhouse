@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.DependencyInjection;
 using Wheelhouse.Api.Auth;
 using Wheelhouse.Domain.Integrations.Constants;
-using WoW.Two.Sdk.Beta.Be.Identity.ApiKeys;
-using WoW.Two.Sdk.Beta.Be.Testing.Auth;
+using WoD.Sdk.Beta.Be.Identity.ApiKeys;
+using WoD.Sdk.Beta.Be.Testing.Auth;
 
 namespace Wheelhouse.Tests.E2E.Harness;
 
@@ -31,7 +31,7 @@ public static class TestAuthExtensions
             options.Name = AdminLogin;
             options.RequiredHeader = AdminHeader;
             // The login as the claim normalizer writes it, which the allowlist reads.
-            options.ExtraClaims = [new Claim("wt:username", AdminLogin)];
+            options.ExtraClaims = [new Claim("wod:username", AdminLogin)];
         });
 
         var adminPolicy = new AuthorizationPolicyBuilder(TestAuthHandler.SchemeName).RequireAuthenticatedUser().Build();

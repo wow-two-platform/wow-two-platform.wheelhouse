@@ -1,6 +1,6 @@
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
-using WoW.Two.Sdk.Beta.Be.Web.Contracts.Paging;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Web.Contracts.Paging;
 
 namespace Wheelhouse.Application.Audit;
 

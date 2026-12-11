@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Wheelhouse.Application.SecretsVault.Services;
-using WoW.Two.Sdk.Beta.Be.Jobs.Core;
+using WoD.Sdk.Beta.Be.Jobs.Core;
 
 namespace Wheelhouse.Infrastructure.Jobs;
 

@@ -5,9 +5,10 @@ using Wheelhouse.Application.Targets.Commands;
 using Wheelhouse.Application.Targets.Models;
 using Wheelhouse.Application.Targets.Services;
 using Wheelhouse.Domain.Targets.Entities;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Targets.CommandHandlers;
 
@@ -32,7 +33,7 @@ public sealed class TargetCreateCommandHandler(
                 request.Settings, request.Sites, console.Host) is { } refusal)
             return AppResult<TargetDto>.Fail(AppErrorFactory.Validation(refusal));
 
-        var target = await targets.CreateAsync(new TargetEntity
+        if ((await targets.CreateAsync(new TargetEntity
         {
             Id = Guid.CreateVersion7(),
             Slug = request.Slug,
@@ -44,7 +45,8 @@ public sealed class TargetCreateCommandHandler(
             Settings = request.Settings,
             SmokeChecks = request.SmokeChecks,
             Sites = request.Sites,
-        }, cancellationToken);
+        }, cancellationToken)).IsFailure(out var error, out var target))
+            return AppResult<TargetDto>.Fail(error);
         return AppResult<TargetDto>.Ok(TargetMapper.Map(target, product.Slug, server.Slug));
     }
 }

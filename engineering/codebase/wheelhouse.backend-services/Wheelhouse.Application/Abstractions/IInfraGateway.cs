@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Wheelhouse.Application.Products.Models;
 using Wheelhouse.Application.Servers.Models;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Application.Abstractions;
 

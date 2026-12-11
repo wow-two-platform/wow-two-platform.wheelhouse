@@ -8,9 +8,9 @@ using Wheelhouse.Application.SecretsVault.Models;
 using Wheelhouse.Domain.Audit.Enums;
 using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Domain.Targets.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.Sessions;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Data.Sessions;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Application.Deployments.Settings.Services;
 

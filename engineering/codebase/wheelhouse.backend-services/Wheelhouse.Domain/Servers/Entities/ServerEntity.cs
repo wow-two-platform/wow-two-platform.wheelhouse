@@ -1,12 +1,12 @@
 using Wheelhouse.Domain.Servers.Enums;
 using Wheelhouse.Domain.Servers.Models;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Servers.Entities;
 
 /// <summary>Represents a host Wheelhouse deploys to over SSH. Its credentials never live here: the SSH identity and
 /// the pinned host key are files the owner places on the control host.</summary>
-public sealed record ServerEntity : IKeyedEntity<Guid>, IHasTableName, IAuditable
+public sealed record ServerEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "servers";

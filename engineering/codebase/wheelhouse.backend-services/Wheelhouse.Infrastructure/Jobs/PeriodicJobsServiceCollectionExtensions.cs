@@ -9,7 +9,7 @@ using Wheelhouse.Application.Deployments.Fleets.Services;
 using Wheelhouse.Application.Deployments.Settings.Services;
 using Wheelhouse.Application.InfraJobs;
 using Wheelhouse.Application.Operations;
-using WoW.Two.Sdk.Beta.Be.Jobs.Core;
+using WoD.Sdk.Beta.Be.Jobs.Core;
 
 namespace Wheelhouse.Infrastructure.Jobs;
 

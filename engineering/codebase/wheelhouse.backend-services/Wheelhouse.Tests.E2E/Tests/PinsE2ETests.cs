@@ -10,7 +10,8 @@ using Wheelhouse.Domain.Pins.Enums;
 using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Tests.E2E.Harness;
 using Wheelhouse.Tests.E2E.Support;
-using WoW.Two.Sdk.Beta.Be.Testing.Web;
+using WoD.Sdk.Beta.Be.Testing.Web;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
@@ -51,7 +52,7 @@ public sealed class PinsE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2EBa
         {
             Id = Guid.NewGuid(), Slug = slug, Name = slug, Description = "", Repository = "owner/" + slug,
             DefaultBranch = "main", WorkspaceId = workspace,
-        })).Id;
+        })).ValueOrThrow().Id;
     }
 
     private async Task<Guid> ProductIdAsync(string slug) =>
@@ -163,7 +164,7 @@ public sealed class PinsE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2EBa
             theirs = (await pins.CreateAsync(new PinEntity
             {
                 Id = Guid.NewGuid(), Owner = "someone-else", Kind = PinKind.Product, ProductId = await ProductIdAsync("foreverpin"), Order = 0,
-            })).Id;
+            })).ValueOrThrow().Id;
         }
 
         (await ListAsync()).Select(pin => pin.Id).Should().Equal(mine.Id);

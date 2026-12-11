@@ -5,9 +5,9 @@ using Wheelhouse.Application.SecretsVault.Constants;
 using Wheelhouse.Application.SecretsVault.Models;
 using Wheelhouse.Domain.SecretsVault.Entities;
 using Wheelhouse.Domain.Targets.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Foundation.Security;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Security;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Application.SecretsVault.Services;
 

@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Wheelhouse.Application.Deployments.Following.Services;
 using Wheelhouse.Application.InfraJobs;
 using Wheelhouse.Tests.E2E.Harness;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 

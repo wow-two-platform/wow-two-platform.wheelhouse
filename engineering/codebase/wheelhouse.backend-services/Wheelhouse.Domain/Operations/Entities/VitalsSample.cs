@@ -1,11 +1,11 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Operations.Entities;
 
 /// <summary>One reading at one instant, kept 30 days for trends: a server's own host figures (no target), or one
 /// target's container health. A figure is null where the host hid it, the reading does not carry it, or the server or
 /// target could not be read.</summary>
-public sealed class VitalsSample : IKeyedEntity<Guid>, IHasTableName
+public sealed class VitalsSample : IEntityWithId<Guid>, IHasTableName
 {
     /// <summary>Gets the storage table name — the single source of truth shared by EF mapping and hand-written SQL.</summary>
     public static string TableName => "vitals_samples";

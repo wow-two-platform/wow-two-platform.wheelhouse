@@ -4,8 +4,8 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.SecretsVault.Commands;
 using Wheelhouse.Application.SecretsVault.Models;
 using Wheelhouse.Application.SecretsVault.Services;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.SecretsVault.CommandHandlers;
 

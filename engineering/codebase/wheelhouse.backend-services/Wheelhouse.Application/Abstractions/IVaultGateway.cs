@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Wheelhouse.Application.Vaults;
 using Wheelhouse.Application.Vaults.Changes;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Application.Abstractions;
 
@@ -15,7 +15,7 @@ public interface IVaultGateway
     Task<AppResult<IReadOnlyDictionary<string, string>>> ReadValuesAsync(
         string vault, string ns, IReadOnlyCollection<string> keys, string purpose, CancellationToken ct) =>
         Task.FromResult(AppResult<IReadOnlyDictionary<string, string>>.Fail(
-            WoW.Two.Sdk.Beta.Be.Foundation.Errors.AppErrorFactory.ExternalUnavailable("This vault gateway cannot read values.")));
+            WoD.Sdk.Beta.Be.Foundation.Errors.AppErrorFactory.ExternalUnavailable("This vault gateway cannot read values.")));
 
     /// <summary>Reads vault metadata; <paramref name="vault"/> and <paramref name="ns"/> apply to the narrower resources.</summary>
     Task<AppResult<JsonElement>> ReadAsync(VaultResource resource, string? vault, string? ns, CancellationToken ct);

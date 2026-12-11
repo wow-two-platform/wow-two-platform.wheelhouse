@@ -1,6 +1,6 @@
 using Wheelhouse.Domain.Pins.Entities;
 using Wheelhouse.Domain.Pins.Enums;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Application.Abstractions;
 

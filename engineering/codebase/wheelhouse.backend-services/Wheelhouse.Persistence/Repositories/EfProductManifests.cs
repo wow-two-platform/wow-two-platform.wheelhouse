@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Domain.Products.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Uniqueness.Extensions;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Uniqueness.Extensions;
 
 namespace Wheelhouse.Persistence.Repositories;
 

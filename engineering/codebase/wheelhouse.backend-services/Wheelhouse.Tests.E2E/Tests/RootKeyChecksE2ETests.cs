@@ -10,8 +10,8 @@ using Microsoft.Extensions.Hosting;
 using Npgsql;
 using Wheelhouse.Application.SecretsVault.Services;
 using Wheelhouse.Tests.E2E.Harness;
-using WoW.Two.Sdk.Beta.Be.Foundation.Security;
-using WoW.Two.Sdk.Beta.Be.Jobs.Core.BackgroundServices;
+using WoD.Sdk.Beta.Be.Foundation.Security;
+using WoD.Sdk.Beta.Be.Jobs.Core.BackgroundServices;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 

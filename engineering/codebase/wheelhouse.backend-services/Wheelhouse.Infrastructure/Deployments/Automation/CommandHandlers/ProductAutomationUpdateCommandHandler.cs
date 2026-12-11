@@ -6,9 +6,9 @@ using Wheelhouse.Application.Deployments.Automation.Commands;
 using Wheelhouse.Application.Deployments.Automation.Models;
 using Wheelhouse.Application.Deployments.Automation.Services;
 using Wheelhouse.Domain.Products.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Deployments.Automation.CommandHandlers;
 

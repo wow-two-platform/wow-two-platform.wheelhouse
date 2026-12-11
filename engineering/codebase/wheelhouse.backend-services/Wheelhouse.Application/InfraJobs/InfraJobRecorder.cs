@@ -3,8 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Wheelhouse.Domain.Servers.Models;
 using Microsoft.Extensions.Logging;
 using Wheelhouse.Application.Abstractions;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Application.InfraJobs;
 

@@ -2,7 +2,7 @@ using System.Text.Json;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Vaults;
 using Wheelhouse.Application.Vaults.Changes;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Tests.E2E.Harness;
 
@@ -44,7 +44,7 @@ public sealed class StubVaultGateway : IVaultGateway
 
     public Task<AppResult<JsonElement>> ReadAsync(VaultResource resource, string? vault, string? ns, CancellationToken ct) =>
         resource == VaultResource.Secrets && Unreachable
-            ? Task.FromResult(AppResult<JsonElement>.Fail(WoW.Two.Sdk.Beta.Be.Foundation.Errors.AppErrorFactory.ExternalUnavailable("The vault is unreachable from Wheelhouse.")))
+            ? Task.FromResult(AppResult<JsonElement>.Fail(WoD.Sdk.Beta.Be.Foundation.Errors.AppErrorFactory.ExternalUnavailable("The vault is unreachable from Wheelhouse.")))
             : Task.FromResult(AppResult<JsonElement>.Ok(JsonSerializer.SerializeToElement<object>(resource switch
         {
             VaultResource.Vaults => new object[] { new { id = "pilot-vault", name = "Pilot vault", serverId = "pilot", status = "unsealed" } },

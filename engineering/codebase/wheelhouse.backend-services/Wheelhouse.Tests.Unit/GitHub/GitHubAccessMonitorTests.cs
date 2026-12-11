@@ -35,10 +35,10 @@ public sealed class GitHubAccessMonitorTests : IDisposable
     {
         var at = _rig.Clock.GetUtcNow().AddMinutes(-10).ToString("O");
         WriteRunnerNotes($$$"""
-            {"owners": {"wow-two": {"status": 403, "authenticated": false, "rateLimited": true, "at": "{{{at}}}"}
+            {"owners": {"wod-hq": {"status": 403, "authenticated": false, "rateLimited": true, "at": "{{{at}}}"}
             }}
             """);
-        _rig.Monitor.Refused("wow-two", 401, authenticated: true, rateLimited: false);
+        _rig.Monitor.Refused("wod-hq", 401, authenticated: true, rateLimited: false);
 
         _rig.Monitor.Current().Should().ContainSingle().Which.Status.Should().Be(401);
     }
@@ -46,7 +46,7 @@ public sealed class GitHubAccessMonitorTests : IDisposable
     [Fact]
     public void Current_ShouldDropARefusedCallNobodyRepeatedWithinAnHour_ButKeepTheAppsOwnProblemLonger()
     {
-        _rig.Monitor.Refused("wow-two", 403, authenticated: false, rateLimited: true);
+        _rig.Monitor.Refused("wod-hq", 403, authenticated: false, rateLimited: true);
         _rig.Monitor.InstallationRefused("sulton-max", 403);
 
         _rig.Clock.Advance(GitHubAccessMonitor.CallKeptFor + TimeSpan.FromSeconds(1));
@@ -62,7 +62,7 @@ public sealed class GitHubAccessMonitorTests : IDisposable
             {"owners": {
               "sulton-max": {"status": 404, "authenticated": true, "installed": false, "rateLimited": false,
                              "repository": "sulton-max/private-app", "at": "{{{at}}}"},
-              "wow-two": {"status": 404, "repository": "ocharo-hq/elsewhere", "at": "{{{at}}}"},
+              "wod-hq": {"status": 404, "repository": "ocharo-hq/elsewhere", "at": "{{{at}}}"},
               "ocharo-hq": {"status": 403, "authenticated": true, "installed": false, "rateLimited": false, "at": "{{{at}}}"}
             }}
             """);

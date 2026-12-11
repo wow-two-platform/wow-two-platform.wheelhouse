@@ -1,6 +1,6 @@
 using Wheelhouse.Application.Audit;
 using Wheelhouse.Domain.Audit.Entities;
-using WoW.Two.Sdk.Beta.Be.Web.Contracts.Paging;
+using WoD.Sdk.Beta.Be.Web.Contracts.Paging;
 
 namespace Wheelhouse.Application.Abstractions;
 

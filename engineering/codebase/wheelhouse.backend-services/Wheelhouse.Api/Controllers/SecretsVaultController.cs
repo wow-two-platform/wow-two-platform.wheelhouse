@@ -7,10 +7,10 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.SecretsVault.Commands;
 using Wheelhouse.Application.SecretsVault.Models;
 using Wheelhouse.Application.SecretsVault.Queries;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Web.Antiforgery;
-using WoW.Two.Sdk.Beta.Be.Web.Contracts;
-using WoW.Two.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Web.Antiforgery;
+using WoD.Sdk.Beta.Be.Web.Contracts;
+using WoD.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
 
 namespace Wheelhouse.Api.Controllers;
 

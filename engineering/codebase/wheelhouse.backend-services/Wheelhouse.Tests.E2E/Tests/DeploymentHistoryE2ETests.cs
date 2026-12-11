@@ -9,7 +9,8 @@ using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Targets.Enums;
 using Wheelhouse.Domain.Workspaces.Entities;
 using Wheelhouse.Tests.E2E.Harness;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
@@ -514,12 +515,12 @@ public sealed class DeploymentHistoryE2ETests(WheelhouseAppFixture fixture) : Wh
             var shop = await services.GetRequiredService<IProductsRepository>().CreateAsync(new ProductEntity
             {
                 Id = Guid.NewGuid(), Slug = "ocharo-shop", Name = "Ocharo shop", Description = "Shawls.",
-                Repository = "ocharo-hq/ocharo-shop", DefaultBranch = "main", WorkspaceId = workspace.Id,
+                Repository = "ocharo-hq/ocharo-shop", DefaultBranch = "main", WorkspaceId = workspace.ValueOrThrow().Id,
             });
             var server = (await services.GetRequiredService<IServersRepository>().GetAllAsync()).First(row => row.Slug == "pilot-host");
             await services.GetRequiredService<ITargetsRepository>().CreateAsync(new TargetEntity
             {
-                Id = Guid.NewGuid(), Slug = "ocharo-shop-dev", ProductId = shop.Id, ServerId = server.Id,
+                Id = Guid.NewGuid(), Slug = "ocharo-shop-dev", ProductId = shop.ValueOrThrow().Id, ServerId = server.Id,
                 Environment = DeploymentEnvironment.Dev, Network = "platform", Root = "/srv/wheelhouse",
             });
         }

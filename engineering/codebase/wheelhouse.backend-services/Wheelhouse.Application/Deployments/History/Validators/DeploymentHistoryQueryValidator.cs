@@ -1,6 +1,6 @@
 using FluentValidation;
 using Wheelhouse.Application.Deployments.History.Queries;
-using WoW.Two.Sdk.Beta.Be.Web.Contracts.Paging;
+using WoD.Sdk.Beta.Be.Web.Contracts.Paging;
 
 namespace Wheelhouse.Application.Deployments.History.Validators;
 

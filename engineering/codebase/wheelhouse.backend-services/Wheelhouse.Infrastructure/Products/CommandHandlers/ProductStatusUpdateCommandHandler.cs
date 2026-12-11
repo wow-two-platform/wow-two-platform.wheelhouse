@@ -4,9 +4,10 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Products.Commands;
 using Wheelhouse.Application.Products.Models;
 using Wheelhouse.Application.Products.Services;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Products.CommandHandlers;
 
@@ -22,7 +23,8 @@ public sealed class ProductStatusUpdateCommandHandler(IProductsRepository produc
             return AppResult<ProductDto>.Fail(AppErrorFactory.NotFound($"Product '{request.Product}' was not found."));
 
         product.Status = request.Status;
-        await products.UpdateAsync(product, cancellationToken);
+        if (await products.UpdateAsync(product, cancellationToken) is Result.Failure updateFailed)
+            return AppResult<ProductDto>.Fail(updateFailed.Error);
         return AppResult<ProductDto>.Ok(await projection.ProjectAsync(product, cancellationToken));
     }
 }

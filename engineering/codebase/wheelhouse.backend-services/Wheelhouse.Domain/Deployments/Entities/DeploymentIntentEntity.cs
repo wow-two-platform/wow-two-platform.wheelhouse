@@ -1,5 +1,5 @@
 using Wheelhouse.Domain.Deployments.Enums;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Deployments.Entities;
 
@@ -7,7 +7,7 @@ namespace Wheelhouse.Domain.Deployments.Entities;
 /// replaced in the queue by a newer release, cancelled, expired or aborted. The runner never hears of it, so the control
 /// plane keeps it, and the deployment history joins it beside the runner's records as a Not applied deploy.</summary>
 /// <remarks>Targets and products are named by slug, as the runner's records name them, so a row outlives its target.</remarks>
-public sealed class DeploymentIntentEntity : IKeyedEntity<Guid>, IHasTableName
+public sealed class DeploymentIntentEntity : IEntityWithId<Guid>, IHasTableName
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "deployment_intents";

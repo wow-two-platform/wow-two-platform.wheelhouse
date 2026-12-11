@@ -12,8 +12,8 @@ using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Domain.Products.Enums;
 using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Targets.Enums;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Application.Deployments.Automation.Services;
 

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using Wheelhouse.Infrastructure.Deployments;
-using WoW.Two.Sdk.Beta.Be.Integrations.Processes;
+using WoD.Sdk.Beta.Be.Integrations.Processes;
 
 namespace Wheelhouse.Tests.Unit.Fakes;
 

@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Application.Catalog;
 

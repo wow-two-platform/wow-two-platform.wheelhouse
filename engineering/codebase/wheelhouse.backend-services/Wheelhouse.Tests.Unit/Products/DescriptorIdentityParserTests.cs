@@ -129,6 +129,6 @@ public sealed class DescriptorIdentityParserTests
 
         result.Problem.Should().BeNull();
         (result.Manifest!.Name, result.Manifest.Homepage).Should().Be(
-            ("Wheelhouse", "https://github.com/wow-two-platform/wow-two-platform.wheelhouse"));
+            ("Wheelhouse", "https://github.com/wod-platform/wod-platform.wheelhouse"));
     }
 }

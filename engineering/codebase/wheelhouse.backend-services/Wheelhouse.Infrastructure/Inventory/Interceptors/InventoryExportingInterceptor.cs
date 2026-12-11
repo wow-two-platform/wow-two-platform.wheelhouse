@@ -2,9 +2,9 @@ using Wheelhouse.Application;
 using Wheelhouse.Application.Inventory;
 using Microsoft.Extensions.DependencyInjection;
 using Wheelhouse.Application.Abstractions;
-using WoW.Two.Sdk.Beta.Be.Data.Sessions;
-using WoW.Two.Sdk.Beta.Be.Foundation.Results;
-using WoW.Two.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Data.Sessions;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator;
 
 namespace Wheelhouse.Infrastructure.Inventory.Interceptors;
 

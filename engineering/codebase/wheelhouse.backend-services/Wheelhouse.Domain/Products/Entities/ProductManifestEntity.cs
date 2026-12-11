@@ -1,5 +1,5 @@
 using Wheelhouse.Domain.Products.Models;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Products.Entities;
 
@@ -7,7 +7,7 @@ namespace Wheelhouse.Domain.Products.Entities;
 /// <c>deploy.yml</c>, or in a retired <c>product/product.json</c> — and the commit and file it was read from. A
 /// projection, never an edit target: it is replaced only by a copy read at a newer commit and dropped when the
 /// repository stops declaring an identity. One row per product.</summary>
-public sealed class ProductManifestEntity : IHasTableName, IAuditable
+public sealed class ProductManifestEntity : IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "product_manifests";

@@ -2,10 +2,11 @@ using Wheelhouse.Application;
 using Wheelhouse.Application.Products;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Products.Commands;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Products.CommandHandlers;
 
@@ -22,7 +23,8 @@ public sealed class ProductDeleteCommandHandler(IProductsRepository products, IT
         if (await targets.AnyForProductAsync(product.Id, cancellationToken))
             return AppResult<Unit>.Fail(AppErrorFactory.Conflict("Remove the product's environments first."));
 
-        await products.DeleteAsync(product, cancellationToken);
+        if (await products.DeleteAsync(product, cancellationToken) is Result.Failure failed)
+            return AppResult<Unit>.Fail(failed.Error);
         return AppResult<Unit>.Ok(default);
     }
 }

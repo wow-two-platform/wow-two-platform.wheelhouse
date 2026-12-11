@@ -3,8 +3,8 @@ using Wheelhouse.Application.Deployments;
 using Wheelhouse.Application.Deployments.Automation.Models;
 using Wheelhouse.Application.Deployments.Automation.Queries;
 using Wheelhouse.Application.Deployments.Automation.Services;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Deployments.Automation.QueryHandlers;
 

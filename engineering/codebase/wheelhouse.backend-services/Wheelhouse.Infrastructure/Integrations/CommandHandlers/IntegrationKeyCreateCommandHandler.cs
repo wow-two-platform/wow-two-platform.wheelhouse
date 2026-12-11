@@ -4,10 +4,11 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Integrations.Commands;
 using Wheelhouse.Application.Integrations.Models;
 using Wheelhouse.Domain.Integrations.Entities;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Identity.ApiKeys;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Identity.ApiKeys;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Integrations.CommandHandlers;
 
@@ -36,7 +37,8 @@ public sealed class IntegrationKeyCreateCommandHandler(
             Scopes = string.Join(' ', request.Scopes.Distinct(StringComparer.Ordinal)),
             CreatedBy = actorContext.Actor,
         };
-        await keys.CreateAsync(key, cancellationToken);
+        if ((await keys.CreateAsync(key, cancellationToken)).IsFailure(out var error, out _))
+            return AppResult<IntegrationKeyWithSecretDto>.Fail(error);
 
         return AppResult<IntegrationKeyWithSecretDto>.Ok(
             new IntegrationKeyWithSecretDto { Key = IntegrationKeyMapper.Map(key), Secret = secret.Secret });

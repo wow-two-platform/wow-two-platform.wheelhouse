@@ -4,8 +4,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Deployments.SelfDeploy.Constants;
-using WoW.Two.Sdk.Beta.Be.Foundation.Configuration;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Configuration;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Infrastructure.Deployments;
 

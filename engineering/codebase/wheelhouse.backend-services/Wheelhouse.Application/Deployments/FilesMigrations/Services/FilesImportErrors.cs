@@ -1,4 +1,4 @@
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
 
 namespace Wheelhouse.Application.Deployments.FilesMigrations.Services;
 

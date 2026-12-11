@@ -12,10 +12,10 @@ using Wheelhouse.Application.Servers.Models;
 using Wheelhouse.Application.Servers.Queries;
 using Wheelhouse.Application.SystemStatus.Queries;
 using Wheelhouse.Application.Targets.Queries;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Api.Mcp;
 

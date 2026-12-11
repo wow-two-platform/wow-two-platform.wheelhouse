@@ -1,10 +1,10 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.SecretsVault.Entities;
 
 /// <summary>Represents one value a secret has held: encrypted under its product's data key, never changed once written.
 /// Who wrote it, when, a keyed fingerprint and an optional note make the history an audit trail without values.</summary>
-public sealed class VaultSecretVersionEntity : IKeyedEntity<Guid>, IHasTableName, ICreationAuditable
+public sealed class VaultSecretVersionEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable
 {
     /// <summary>Gets the storage table name, in the <c>vault</c> schema.</summary>
     public static string TableName => "vault_secret_versions";

@@ -14,6 +14,7 @@ using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Targets.Enums;
 using Wheelhouse.Domain.Targets.Models;
 using Wheelhouse.Tests.E2E.Harness;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
@@ -147,7 +148,7 @@ public sealed class SelfDeployE2ETests(WheelhouseAppFixture fixture) : Wheelhous
     {
         await SelfDeployingAsync();
         await using var scope = Fixture.Host.Services.CreateAsyncScope();
-        var result = await scope.ServiceProvider.GetRequiredService<WoW.Two.Sdk.Beta.Be.Mediator.ISender>().SendAsync(
+        var result = await scope.ServiceProvider.GetRequiredService<WoD.Sdk.Beta.Be.Mediator.ISender>().SendAsync(
             new Wheelhouse.Application.Deployments.DeploymentStartCommand("wheelhouse-prod", "wheelhouse-v0-5-21", "automation",
                 Confirm: "wheelhouse-prod", Reason: "auto", Cause: DeploymentCause.AutoPromote));
         result.IsSuccess.Should().BeFalse();
@@ -200,11 +201,11 @@ public sealed class SelfDeployE2ETests(WheelhouseAppFixture fixture) : Wheelhous
         (await client.PutAsJsonAsync("/api/products/wheelhouse", new
         {
             name = "Wheelhouse", description = "The portfolio's control plane.",
-            repository = "wow-two-platform/wow-two-platform.wheelhouse", defaultBranch = "main", deploy = "wheelhouse",
+            repository = "wod-platform/wod-platform.wheelhouse", defaultBranch = "main", deploy = "wheelhouse",
             release = new
             {
                 asset = "wheelhouse-release.tar.gz", workflow = "publish-docker-image.yml",
-                images = new[] { new { service = "console", image = "ghcr.io/wow-two-platform/wow-two-platform.wheelhouse/console" } },
+                images = new[] { new { service = "console", image = "ghcr.io/wod-platform/wod-platform.wheelhouse/console" } },
             },
         })).StatusCode.Should().Be(HttpStatusCode.OK);
         await using var scope = Fixture.Host.Services.CreateAsyncScope();
@@ -220,7 +221,7 @@ public sealed class SelfDeployE2ETests(WheelhouseAppFixture fixture) : Wheelhous
         foreach (var (slug, environment) in new[] { ("wheelhouse-dev", DeploymentEnvironment.Dev), ("wheelhouse-prod", DeploymentEnvironment.Prod) })
             await targets.CreateAsync(new TargetEntity
             {
-                Id = Guid.NewGuid(), Slug = slug, ProductId = product!.Id, ServerId = control.Id, Environment = environment,
+                Id = Guid.NewGuid(), Slug = slug, ProductId = product!.Id, ServerId = control.ValueOrThrow().Id, Environment = environment,
                 Network = "control", Root = "/srv/wheelhouse",
                 Settings = [new TargetSettingValueObject { Service = "console", Path = "/srv/wheelhouse/config/console-" + environment.ToString().ToLowerInvariant() + ".json" }],
             });
@@ -258,7 +259,7 @@ public sealed class SelfDeployE2ETests(WheelhouseAppFixture fixture) : Wheelhous
     /// refreshes the observation the history reads; every other read is the stub's.</summary>
     private sealed class JournalGateway(StubDeploymentGateway stub, List<string?> reads, string swap) : IDeploymentGateway
     {
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ReadAsync(string resource, string? id, CancellationToken ct)
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ReadAsync(string resource, string? id, CancellationToken ct)
         {
             if (resource == "status")
             {
@@ -268,7 +269,7 @@ public sealed class SelfDeployE2ETests(WheelhouseAppFixture fixture) : Wheelhous
                 finished["status"] = "succeeded";
                 finished["completedAt"] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
                 stub.History[index] = finished;
-                return Task.FromResult(WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>.Ok(JsonSerializer.SerializeToElement(finished)));
+                return Task.FromResult(WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>.Ok(JsonSerializer.SerializeToElement(finished)));
             }
             var runner = stub.Runner;
             stub.Runner = null;
@@ -282,12 +283,12 @@ public sealed class SelfDeployE2ETests(WheelhouseAppFixture fixture) : Wheelhous
             }
         }
 
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> CheckAsync(string target, string? release, CancellationToken ct) => stub.CheckAsync(target, release, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> StartAsync(string target, string release, string actor, string? confirm, bool skipDevPass, string? reason, CancellationToken ct) => stub.StartAsync(target, release, actor, confirm, skipDevPass, reason, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ReconcileAsync(string target, string job, string actor, CancellationToken ct) => stub.ReconcileAsync(target, job, actor, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> CommitsAsync(string product, string branch, CancellationToken ct) => stub.CommitsAsync(product, branch, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ChangelogAsync(string product, string? from, string to, CancellationToken ct) => stub.ChangelogAsync(product, from, to, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> RequestBuildAsync(string product, string commit, CancellationToken ct) => stub.RequestBuildAsync(product, commit, ct);
-        public Task<WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> LogsAsync(string target, string service, int tail, CancellationToken ct) => stub.LogsAsync(target, service, tail, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> CheckAsync(string target, string? release, CancellationToken ct) => stub.CheckAsync(target, release, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> StartAsync(string target, string release, string actor, string? confirm, bool skipDevPass, string? reason, CancellationToken ct) => stub.StartAsync(target, release, actor, confirm, skipDevPass, reason, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ReconcileAsync(string target, string job, string actor, CancellationToken ct) => stub.ReconcileAsync(target, job, actor, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> CommitsAsync(string product, string branch, CancellationToken ct) => stub.CommitsAsync(product, branch, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> ChangelogAsync(string product, string? from, string to, CancellationToken ct) => stub.ChangelogAsync(product, from, to, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> RequestBuildAsync(string product, string commit, CancellationToken ct) => stub.RequestBuildAsync(product, commit, ct);
+        public Task<WoD.Sdk.Beta.Be.Mediator.Result.AppResult<JsonElement>> LogsAsync(string target, string service, int tail, CancellationToken ct) => stub.LogsAsync(target, service, tail, ct);
     }
 }

@@ -6,8 +6,8 @@ using System.Text.Json;
 using AwesomeAssertions;
 using Wheelhouse.Application.Deployments.Settings.Models;
 using Wheelhouse.Tests.E2E.Harness;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 

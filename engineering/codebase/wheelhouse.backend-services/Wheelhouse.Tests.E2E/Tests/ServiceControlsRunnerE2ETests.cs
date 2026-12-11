@@ -8,7 +8,7 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Infrastructure.Deployments;
 using Wheelhouse.Infrastructure.Settings;
 using Wheelhouse.Tests.E2E.Harness;
-using WoW.Two.Sdk.Beta.Be.Integrations.Processes;
+using WoD.Sdk.Beta.Be.Integrations.Processes;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 

@@ -1,25 +1,35 @@
 # syntax=docker/dockerfile:1
+# The restores read GitHub Packages (NuGet.config and .npmrc, copied in below; neither holds a token) with the
+# BuildKit secret wod_packages_token, mounted for the one RUN that restores or installs and in no layer. The shared
+# publish workflow passes it; a local build, run from engineering/codebase:
+#
+#   WOD_PACKAGES_TOKEN=... docker buildx build --secret id=wod_packages_token,env=WOD_PACKAGES_TOKEN \
+#     -f engineering/deployment/Dockerfile engineering/codebase
 FROM node:24.11.0-alpine AS spa
 RUN npm install --global pnpm@10.33.2
 WORKDIR /src/wheelhouse.frontend-services
-COPY wheelhouse.frontend-services/package.json wheelhouse.frontend-services/pnpm-lock.yaml wheelhouse.frontend-services/pnpm-workspace.yaml ./
+COPY wheelhouse.frontend-services/package.json wheelhouse.frontend-services/pnpm-lock.yaml wheelhouse.frontend-services/pnpm-workspace.yaml wheelhouse.frontend-services/.npmrc ./
 COPY wheelhouse.frontend-services/apps/web/package.json ./apps/web/package.json
-RUN pnpm install --frozen-lockfile
+# .npmrc reads ${WOD_PACKAGES_TOKEN}: the secret becomes that variable for this command only.
+RUN --mount=type=secret,id=wod_packages_token,env=WOD_PACKAGES_TOKEN pnpm install --frozen-lockfile
 COPY wheelhouse.frontend-services/ ./
 # The build's version from the shared publish workflow (X.Y.Z or a pre-release); unset in a local build. Declared
 # after the dependency layers, since a changed build argument misses the cache of every RUN after it.
 ARG APP_VERSION
 RUN pnpm build
 
-# Stays in global.json's 10.0.3xx band; the floating 10.0 tag moved to 10.0.4xx, which the pin refuses.
+# Matches global.json's 11.0.1xx band: the pin refuses a floating tag that moves to another band.
 FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 ARG TARGETARCH
 WORKDIR /src
+# The copy brings NuGet.config, which reads %WOD_PACKAGES_TOKEN%.
 COPY wheelhouse.backend-services/ ./
 COPY --from=spa /src/wheelhouse.frontend-services/apps/web/dist ./Wheelhouse.Api/wwwroot
 # MSBuild reads APP_VERSION from the environment; Directory.Build.props turns it into the product version.
 ARG APP_VERSION
-RUN case "$TARGETARCH" in amd64) rid=linux-x64 ;; arm64) rid=linux-arm64 ;; *) exit 1 ;; esac \
+# The publish restores, so it takes the secret (WoD.* comes from GitHub Packages).
+RUN --mount=type=secret,id=wod_packages_token,env=WOD_PACKAGES_TOKEN \
+    case "$TARGETARCH" in amd64) rid=linux-x64 ;; arm64) rid=linux-arm64 ;; *) exit 1 ;; esac \
     && dotnet publish Wheelhouse.Api/Wheelhouse.Api.csproj -c Release -o /app -r "$rid" --self-contained false -p:BuildSpa=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final

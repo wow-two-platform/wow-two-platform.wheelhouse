@@ -5,7 +5,7 @@ using Wheelhouse.Domain.Products.Models;
 
 namespace Wheelhouse.Application.Products;
 
-/// <summary>Reads and validates the retired product manifest, <c>product/product.json</c> — the wow-two convention
+/// <summary>Reads and validates the retired product manifest, <c>product/product.json</c> — the WoD convention
 /// <c>conventions/design/identity/product-manifest.md</c>, and its schema <c>product.schema.json</c>. The identity now
 /// lives in the deploy descriptor (<see cref="DescriptorIdentityParser"/>); this file is read only while a repository's
 /// descriptor declares none.</summary>

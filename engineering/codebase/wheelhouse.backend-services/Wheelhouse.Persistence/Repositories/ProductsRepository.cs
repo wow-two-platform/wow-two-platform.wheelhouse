@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Domain.Products.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Foundation.Validation;
 
 namespace Wheelhouse.Persistence.Repositories;
 
 /// <summary>Accesses the portfolio's products.</summary>
-internal sealed class ProductsRepository(WheelhouseDbContext db) : EfRepository<ProductEntity, Guid>(db), IProductsRepository
+internal sealed class ProductsRepository(WheelhouseDbContext db, IValidator<ProductEntity> validator) : EfRepository<ProductEntity, Guid>(db, validator), IProductsRepository
 {
     /// <inheritdoc />
     public override async Task<IReadOnlyList<ProductEntity>> GetAllAsync(CancellationToken cancellationToken = default) =>

@@ -7,10 +7,11 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Servers.Validators;
 using Wheelhouse.Domain.Targets.Enums;
 using Wheelhouse.Domain.Targets.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.InfraJobs.CommandHandlers;
 
@@ -34,7 +35,8 @@ public sealed class InfraJobRecordCommandHandler(IServersRepository servers, IPr
         if (enrollment && !InTailnet(request.TailnetAddress))
             return AppResult<bool>.Fail(AppErrorFactory.Validation("The enrollment recorded no tailnet address."));
         if (request.Kind == InfraJobRecordCommand.Placement && request.Product is not null && request.Sites.Count > 0)
-            await RecordSitesAsync(request, cancellationToken);
+            if (await RecordSitesAsync(request, cancellationToken) is Result.Failure recordFailed)
+                return AppResult<bool>.Fail(recordFailed.Error);
         if (!enrollment && request.Ingress is null)
             return AppResult<bool>.Ok(true);
         var server = await servers.GetBySlugAsync(request.Server, cancellationToken);
@@ -59,18 +61,19 @@ public sealed class InfraJobRecordCommandHandler(IServersRepository servers, IPr
             server.Ingress = recorded;
         }
 
-        await servers.UpdateAsync(server, cancellationToken);
+        if (await servers.UpdateAsync(server, cancellationToken) is Result.Failure updateFailed)
+            return AppResult<bool>.Fail(updateFailed.Error);
         return AppResult<bool>.Ok(true);
     }
 
     /// <summary>Gives each placed private site its node's host on the product's environment on the job's server, where
     /// the environment stores no host for that site; a host that is no lowercase DNS name is left out. @internal</summary>
-    private async Task RecordSitesAsync(InfraJobRecordCommand request, CancellationToken ct)
+    private async Task<Result> RecordSitesAsync(InfraJobRecordCommand request, CancellationToken ct)
     {
         var product = await products.GetBySlugAsync(request.Product!, ct);
         var server = await servers.GetBySlugAsync(request.Server, ct);
         if (product is null || server is null)
-            return;
+            return Result.Ok();
         var host = new Regex(FormatPatternConstants.DomainName);
         foreach (var environment in request.Sites.GroupBy(site => site.Environment, StringComparer.Ordinal))
         {
@@ -94,8 +97,11 @@ public sealed class InfraJobRecordCommandHandler(IServersRepository servers, IPr
             if (!changed)
                 continue;
             target.Sites = sites;
-            await targets.UpdateAsync(target, ct);
+            if (await targets.UpdateAsync(target, ct) is Result.Failure failed)
+                return Result.Fail(failed.Error);
         }
+
+        return Result.Ok();
     }
 
     private static bool InTailnet(string? address)

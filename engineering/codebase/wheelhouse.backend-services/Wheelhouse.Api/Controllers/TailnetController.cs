@@ -3,9 +3,9 @@ using Wheelhouse.Api.Requests;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Tailnet.Commands;
 using Wheelhouse.Application.Tailnet.Queries;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Web.Antiforgery;
-using WoW.Two.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Web.Antiforgery;
+using WoD.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
 
 namespace Wheelhouse.Api.Controllers;
 

@@ -14,6 +14,7 @@ using Wheelhouse.Domain.Servers.Models;
 using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Targets.Enums;
 using Wheelhouse.Tests.E2E.Harness;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
@@ -408,7 +409,7 @@ public sealed class ServiceControlsE2ETests(WheelhouseAppFixture fixture) : Whee
             });
             await services.GetRequiredService<ITargetsRepository>().CreateAsync(new TargetEntity
             {
-                Id = Guid.NewGuid(), Slug = "wheelhouse-dev", ProductId = product!.Id, ServerId = control.Id,
+                Id = Guid.NewGuid(), Slug = "wheelhouse-dev", ProductId = product!.Id, ServerId = control.ValueOrThrow().Id,
                 Environment = DeploymentEnvironment.Dev, Network = "wheelhouse", Root = "/srv/wheelhouse",
             });
         }
@@ -576,8 +577,8 @@ public sealed class ServiceControlsE2ETests(WheelhouseAppFixture fixture) : Whee
             Id = Guid.NewGuid(), Slug = "harvest", Name = "Harvest", Description = "Scrapes and keeps listings.",
             Repository = "sulton-max/harvest", DefaultBranch = "main", WorkspaceId = foreverPin!.WorkspaceId,
         });
-        await targets.CreateAsync(Target("harvest-dev", harvest.Id, dev!.ServerId, DeploymentEnvironment.Dev));
-        await targets.CreateAsync(Target("harvest-prod", harvest.Id, prod!.ServerId, DeploymentEnvironment.Prod));
+        await targets.CreateAsync(Target("harvest-dev", harvest.ValueOrThrow().Id, dev!.ServerId, DeploymentEnvironment.Dev));
+        await targets.CreateAsync(Target("harvest-prod", harvest.ValueOrThrow().Id, prod!.ServerId, DeploymentEnvironment.Prod));
         return (dev.ServerId, foreverPin.Id);
     }
 

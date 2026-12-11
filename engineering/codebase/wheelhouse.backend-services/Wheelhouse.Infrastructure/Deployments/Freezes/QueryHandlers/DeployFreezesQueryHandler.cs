@@ -3,8 +3,8 @@ using Wheelhouse.Application.Deployments;
 using Wheelhouse.Application.Deployments.Freezes.Models;
 using Wheelhouse.Application.Deployments.Freezes.Queries;
 using Wheelhouse.Application.Deployments.Freezes.Services;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Deployments.Freezes.QueryHandlers;
 

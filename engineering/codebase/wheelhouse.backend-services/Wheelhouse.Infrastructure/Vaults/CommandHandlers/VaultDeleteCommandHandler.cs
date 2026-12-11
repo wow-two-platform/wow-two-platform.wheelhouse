@@ -2,10 +2,11 @@ using Wheelhouse.Application;
 using Wheelhouse.Application.Vaults;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Vaults.Commands;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Vaults.CommandHandlers;
 
@@ -20,7 +21,8 @@ public sealed class VaultDeleteCommandHandler(IVaultsRepository vaults)
         if (vault is null)
             return AppResult<Unit>.Fail(AppErrorFactory.NotFound($"Vault '{request.Slug}' was not found."));
 
-        await vaults.DeleteAsync(vault, cancellationToken);
+        if (await vaults.DeleteAsync(vault, cancellationToken) is Result.Failure failed)
+            return AppResult<Unit>.Fail(failed.Error);
         return AppResult<Unit>.Ok(default);
     }
 }

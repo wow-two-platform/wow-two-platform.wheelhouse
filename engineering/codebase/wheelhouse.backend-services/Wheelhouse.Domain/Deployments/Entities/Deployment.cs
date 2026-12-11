@@ -1,10 +1,10 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 using Wheelhouse.Domain.Deployments.Enums;
 
 namespace Wheelhouse.Domain.Deployments.Entities;
 
 /// <summary>One attempt to ship a product's images to a server, with streamed logs and outcome.</summary>
-public sealed class Deployment : IKeyedEntity<Guid>, IHasTableName, IAuditable
+public sealed class Deployment : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name — the single source of truth shared by EF mapping and hand-written SQL.</summary>
     public static string TableName => "deployments";

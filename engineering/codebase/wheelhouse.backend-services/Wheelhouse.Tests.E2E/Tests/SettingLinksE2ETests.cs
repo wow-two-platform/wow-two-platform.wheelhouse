@@ -8,6 +8,7 @@ using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Targets.Enums;
 using Wheelhouse.Tests.E2E.Harness;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
@@ -294,14 +295,14 @@ public sealed class SettingLinksE2ETests(WheelhouseAppFixture fixture) : Wheelho
         var events = await products.CreateAsync(new ProductEntity
         {
             Id = Guid.NewGuid(), Slug = "events", Name = "Events", Description = "Event delivery.",
-            Repository = "wow-two-sdk-beta/wow-two-sdk-beta.events", DefaultBranch = "main", WorkspaceId = foreverPin!.WorkspaceId,
+            Repository = "wod-sdk-beta/wod-sdk-beta.events", DefaultBranch = "main", WorkspaceId = foreverPin!.WorkspaceId,
         });
         var servers = services.GetRequiredService<IServersRepository>();
         var targets = services.GetRequiredService<ITargetsRepository>();
         foreach (var (slug, server, environment) in new[] { ("events-dev", "pilot-host", DeploymentEnvironment.Dev), ("events-prod", "prod-host", DeploymentEnvironment.Prod) })
             await targets.CreateAsync(new TargetEntity
             {
-                Id = Guid.NewGuid(), Slug = slug, ProductId = events.Id, ServerId = (await servers.GetBySlugAsync(server))!.Id,
+                Id = Guid.NewGuid(), Slug = slug, ProductId = events.ValueOrThrow().Id, ServerId = (await servers.GetBySlugAsync(server))!.Id,
                 Environment = environment, Network = "platform", Root = "/srv/wheelhouse",
             });
     }

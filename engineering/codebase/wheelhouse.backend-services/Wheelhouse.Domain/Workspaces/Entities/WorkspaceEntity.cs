@@ -1,10 +1,10 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Workspaces.Entities;
 
 /// <summary>Represents a workspace: a named group of products, such as the platform apps or one's own ventures. Every
 /// product belongs to exactly one.</summary>
-public sealed record WorkspaceEntity : IKeyedEntity<Guid>, IHasTableName, IAuditable
+public sealed record WorkspaceEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "workspaces";

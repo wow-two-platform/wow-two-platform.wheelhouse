@@ -12,9 +12,9 @@ using Wheelhouse.Domain.Servers.Models;
 using Wheelhouse.Domain.Vaults.Entities;
 using Wheelhouse.Tests.Unit.Fakes;
 using Microsoft.Extensions.Time.Testing;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
-using WoW.Two.Sdk.Beta.Be.Testing.Http;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Testing.Http;
 
 namespace Wheelhouse.Tests.Unit.Vaults;
 

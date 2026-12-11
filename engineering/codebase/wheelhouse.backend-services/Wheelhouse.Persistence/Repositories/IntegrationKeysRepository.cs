@@ -1,14 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Domain.Integrations.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
-using WoW.Two.Sdk.Beta.Be.Identity.ApiKeys;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Foundation.Validation;
+using WoD.Sdk.Beta.Be.Identity.ApiKeys;
 
 namespace Wheelhouse.Persistence.Repositories;
 
 /// <summary>Accesses integration keys, for the owner's list and for the API key scheme's lookups.</summary>
-internal sealed class IntegrationKeysRepository(WheelhouseDbContext db)
-    : EfRepository<IntegrationKeyEntity, Guid>(db), IIntegrationKeysRepository, IApiKeyRepository
+internal sealed class IntegrationKeysRepository(WheelhouseDbContext db, IValidator<IntegrationKeyEntity> validator)
+    : EfRepository<IntegrationKeyEntity, Guid>(db, validator), IIntegrationKeysRepository, IApiKeyRepository
 {
     /// <inheritdoc />
     public override async Task<IReadOnlyList<IntegrationKeyEntity>> GetAllAsync(CancellationToken cancellationToken = default) =>

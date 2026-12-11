@@ -1,12 +1,12 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
-using WoW.Two.Sdk.Beta.Be.Foundation.Audit;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Foundation.Audit;
 using Wheelhouse.Domain.Audit.Enums;
 
 namespace Wheelhouse.Domain.Audit.Entities;
 
 /// <summary>One action in the append-only audit trail. Each entry is hash-chained to the one before it, so
 /// an edited or removed entry breaks verification. Every field is display-safe text: never a secret value or token.</summary>
-public sealed class AuditEntry : IKeyedEntity<Guid>, IHasTableName, IHashChainedEntry
+public sealed class AuditEntry : IEntityWithId<Guid>, IHasTableName, IHashChainedEntry
 {
     /// <summary>Gets the storage table name — the single source of truth shared by EF mapping and hand-written SQL.</summary>
     public static string TableName => "audit_entries";

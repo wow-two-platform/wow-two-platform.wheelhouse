@@ -3,9 +3,10 @@ using Wheelhouse.Application.Vaults;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Vaults.Commands;
 using Wheelhouse.Application.Vaults.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Vaults.CommandHandlers;
 
@@ -26,7 +27,8 @@ public sealed class VaultUpdateCommandHandler(IVaultsRepository vaults, IServers
         vault.Name = request.Name.Trim();
         vault.ServerId = server.Id;
         vault.Url = request.Url.TrimEnd('/');
-        await vaults.UpdateAsync(vault, cancellationToken);
+        if (await vaults.UpdateAsync(vault, cancellationToken) is Result.Failure updateFailed)
+            return AppResult<VaultDto>.Fail(updateFailed.Error);
         return AppResult<VaultDto>.Ok(new VaultDto { Slug = vault.Slug, Name = vault.Name, Server = server.Slug, Url = vault.Url });
     }
 }

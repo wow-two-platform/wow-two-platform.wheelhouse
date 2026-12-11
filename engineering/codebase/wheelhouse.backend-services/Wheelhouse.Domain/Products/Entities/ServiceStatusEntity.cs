@@ -1,11 +1,11 @@
 using Wheelhouse.Domain.Products.Enums;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Products.Entities;
 
 /// <summary>Represents the status the owner gave one of a product's services, keyed by the product and the service's
 /// key in its <c>deploy.yml</c>. A service without a row is active. One status covers every environment.</summary>
-public sealed class ServiceStatusEntity : IHasTableName, IAuditable
+public sealed class ServiceStatusEntity : IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "service_statuses";

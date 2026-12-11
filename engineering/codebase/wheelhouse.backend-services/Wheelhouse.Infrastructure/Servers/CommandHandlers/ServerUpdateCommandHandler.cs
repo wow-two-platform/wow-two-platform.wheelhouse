@@ -3,9 +3,10 @@ using Wheelhouse.Application;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Servers.Commands;
 using Wheelhouse.Application.Servers.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Servers.CommandHandlers;
 
@@ -29,7 +30,8 @@ public sealed class ServerUpdateCommandHandler(IServersRepository servers)
         server.SshPort = request.SshPort;
         server.Ingress = request.Ingress with { PublicAddress = server.Ingress.PublicAddress };
         server.ConsoleUrl = string.IsNullOrWhiteSpace(request.ConsoleUrl) ? null : request.ConsoleUrl.Trim();
-        await servers.UpdateAsync(server, cancellationToken);
+        if (await servers.UpdateAsync(server, cancellationToken) is Result.Failure updateFailed)
+            return AppResult<ServerDto>.Fail(updateFailed.Error);
         return AppResult<ServerDto>.Ok(ServerMapper.Map(server));
     }
 }

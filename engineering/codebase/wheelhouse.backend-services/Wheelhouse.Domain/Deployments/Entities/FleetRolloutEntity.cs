@@ -1,11 +1,11 @@
 using Wheelhouse.Domain.Deployments.Enums;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Deployments.Entities;
 
 /// <summary>Represents one fleet rollout: several products promoted to prod in one run, in order, stopping at the first
 /// failure. One runs at a time; its products are <see cref="Items"/>.</summary>
-public sealed class FleetRolloutEntity : IKeyedEntity<Guid>, IHasTableName
+public sealed class FleetRolloutEntity : IEntityWithId<Guid>, IHasTableName
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "fleet_rollouts";

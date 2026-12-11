@@ -38,8 +38,8 @@ jobs:
       - uses: actions/checkout@v7
         if: vars.DEV_DEPLOY_ENABLED == 'true'
         with:
-          repository: wow-two-platform/wow-two-platform.pipelines
-          ref: v0.14.0
+          repository: wod-platform/wod-platform.pipelines
+          ref: v0.18.0
           path: .pipelines
           persist-credentials: false
       - uses: actions/setup-python@v7

@@ -5,8 +5,8 @@ using Microsoft.Extensions.Logging;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Products;
 using Wheelhouse.Infrastructure.Settings;
-using WoW.Two.Sdk.Beta.Be.Storage.FileSystem;
-using WoW.Two.Sdk.Beta.Be.Storage.FileSystem.Extensions;
+using WoD.Sdk.Beta.Be.Storage.FileSystem;
+using WoD.Sdk.Beta.Be.Storage.FileSystem.Extensions;
 
 namespace Wheelhouse.Infrastructure.GitHub;
 

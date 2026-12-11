@@ -2,12 +2,13 @@ using Microsoft.EntityFrameworkCore;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Domain.Pins.Entities;
 using Wheelhouse.Domain.Pins.Enums;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Foundation.Validation;
 
 namespace Wheelhouse.Persistence.Repositories;
 
 /// <summary>Accesses the owners' pins, one owner at a time.</summary>
-internal sealed class PinsRepository(WheelhouseDbContext db) : EfRepository<PinEntity, Guid>(db), IPinsRepository
+internal sealed class PinsRepository(WheelhouseDbContext db, IValidator<PinEntity> validator) : EfRepository<PinEntity, Guid>(db, validator), IPinsRepository
 {
     /// <inheritdoc />
     public async Task<IReadOnlyList<PinEntity>> GetForOwnerAsync(string owner, CancellationToken ct = default) =>

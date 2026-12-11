@@ -14,7 +14,7 @@ public sealed class CatalogParserTests
     private const string Minimal =
         """
         catalog: 1
-        orgs: [{ slug: wow-two, url: "https://github.com/wow-two", description: "core", label: core, intro: ["x"] }]
+        orgs: [{ slug: wod-hq, url: "https://github.com/wod-hq", description: "core", label: core, intro: ["x"] }]
         workspaces:
           - slug: wow2-platform
             name: wow2 platform
@@ -29,8 +29,8 @@ public sealed class CatalogParserTests
             deploy: wheelhouse
             status: "Active"
             purpose: "Secrets: envelope-encrypted, with a UI"
-            repositories: [wow-two-platform/wow-two-platform.secrets-vault]
-            local: workbench/wow-two-platform/wow-two-platform.secrets-vault
+            repositories: [wod-platform/wod-platform.secrets-vault]
+            local: workbench/wod-platform/wod-platform.secrets-vault
             future: { anything: [1, 2] }
           - slug: idea
             name: Idea
@@ -57,7 +57,7 @@ public sealed class CatalogParserTests
         (vault.Slug, vault.Name, vault.Workspace, vault.Kind, vault.Deploy, vault.Purpose)
             .Should().Be(("secrets-vault", "Secrets Vault", "wow2-platform", CatalogKind.Platform, CatalogDeploy.Wheelhouse,
                 "Secrets: envelope-encrypted, with a UI"));
-        vault.Repositories.Should().Equal("wow-two-platform/wow-two-platform.secrets-vault");
+        vault.Repositories.Should().Equal("wod-platform/wod-platform.secrets-vault");
         catalog.Entries[1].Repositories.Should().BeEmpty();
         catalog.Entries[1].Deploy.Should().Be(CatalogDeploy.None);
     }
@@ -84,7 +84,7 @@ public sealed class CatalogParserTests
     [InlineData("    deploy: wheelhouse", "    deploy: manual", "line 14: entries[0].deploy must be wheelhouse, ci or none.")]
     [InlineData("    workspace: wow2-platform", "    workspace: elsewhere", "line 12: entries[0].workspace names 'elsewhere', which workspaces does not declare.")]
     [InlineData("    name: Secrets Vault", "    name: \"\"", "line 11: entries[0].name must be one line of text.")]
-    [InlineData("[wow-two-platform/wow-two-platform.secrets-vault]", "[not a repository]", "line 17: entries[0].repositories[0] must be a GitHub repository as owner/name.")]
+    [InlineData("[wod-platform/wod-platform.secrets-vault]", "[not a repository]", "line 17: entries[0].repositories[0] must be a GitHub repository as owner/name.")]
     [InlineData("  - slug: idea", "  - slug: secrets-vault", "line 20: entries[1].slug repeats the entry 'secrets-vault'.")]
     [InlineData("    name: Secrets Vault\n", "    name: Secrets Vault\n    name: twice\n", "line 12: catalog.yml is not valid YAML.")]
     public void Parse_ShouldNameTheEntryField_WhenAnEntryBreaksARule(string find, string replace, string problem)
@@ -131,14 +131,14 @@ public sealed class CatalogParserTests
             platform: linux/amd64
             services:
               identity:
-                image: ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.identity/identity:0.3.0
+                image: ghcr.io/wod-sdk-beta/wod-sdk-beta.identity/identity:0.3.0
               cache:
                 image: localhost:15000/pilot-cache
             """));
 
         parsed.Problem.Should().BeNull();
         parsed.Value!.Services.Select(service => (service.Service, service.Image))
-            .Should().Equal(("identity", "ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.identity/identity"),
+            .Should().Equal(("identity", "ghcr.io/wod-sdk-beta/wod-sdk-beta.identity/identity"),
                 ("cache", "localhost:15000/pilot-cache"));
     }
 
@@ -242,12 +242,12 @@ public sealed class CatalogParserTests
     }
 
     [Theory]
-    [InlineData("wow-two/wow-two-ws", "catalog.yml", "main", true)]
-    [InlineData("wow-two/wow-two-ws", "docs/catalog.yml", "release/v1", true)]
-    [InlineData("wow-two", "catalog.yml", "main", false)]
-    [InlineData("wow-two/wow-two-ws", "../catalog.yml", "main", false)]
-    [InlineData("wow-two/wow-two-ws", "/catalog.yml", "main", false)]
-    [InlineData("wow-two/wow-two-ws", "catalog.yml", "", false)]
+    [InlineData("wod-hq/wod-ws", "catalog.yml", "main", true)]
+    [InlineData("wod-hq/wod-ws", "docs/catalog.yml", "release/v1", true)]
+    [InlineData("wod-hq", "catalog.yml", "main", false)]
+    [InlineData("wod-hq/wod-ws", "../catalog.yml", "main", false)]
+    [InlineData("wod-hq/wod-ws", "/catalog.yml", "main", false)]
+    [InlineData("wod-hq/wod-ws", "catalog.yml", "", false)]
     public void Settings_ShouldAcceptOnlyARepositoryARelativePathAndABranch(string repository, string path, string reference, bool valid)
     {
         new CatalogSourceSettings { Repository = repository, Path = path, Ref = reference }.IsValid.Should().Be(valid);
@@ -260,7 +260,7 @@ public sealed class CatalogParserTests
         var settings = new CatalogSettings();
 
         settings.Hubs.Select(hub => (hub.Repository, hub.Path, hub.Ref)).Should().Equal(
-            ("wow-two/wow-two-ws", "catalog.yml", "main"),
+            ("wod-hq/wod-ws", "catalog.yml", "main"),
             ("sulton-max/10x-ventures", "catalog.yml", "main"),
             ("ocharo-hq/ocharo-ws", "catalog.yml", "main"));
         settings.IsValid.Should().BeTrue();
@@ -270,7 +270,7 @@ public sealed class CatalogParserTests
     [Fact]
     public void Settings_ShouldRefuseARepositoryListedTwice()
     {
-        new CatalogSettings { Sources = [new() { Repository = "wow-two/wow-two-ws" }, new() { Repository = "Wow-Two/wow-two-ws", Path = "x.yml" }] }
+        new CatalogSettings { Sources = [new() { Repository = "wod-hq/wod-ws" }, new() { Repository = "Wod-Hq/wod-ws", Path = "x.yml" }] }
             .IsValid.Should().BeFalse();
         new CatalogSettings { Sources = [.. Enumerable.Range(0, 21).Select(index => new CatalogSourceSettings { Repository = $"o/hub-{index}" })] }
             .IsValid.Should().BeFalse();
@@ -295,12 +295,12 @@ public sealed class CatalogParserTests
     public void Parse_ShouldReadAnEntrysRepositoriesInOrder_AndTheProductsItReplaces()
     {
         var text = Minimal.Replace(
-            "repositories: [wow-two-platform/wow-two-platform.secrets-vault]",
-            "repositories: [wow-two-platform/wow-two-platform.secrets-vault, wow-two-platform/vault-ui]\n    replaces: [vault, vault-ui]");
+            "repositories: [wod-platform/wod-platform.secrets-vault]",
+            "repositories: [wod-platform/wod-platform.secrets-vault, wod-platform/vault-ui]\n    replaces: [vault, vault-ui]");
 
         var entry = CatalogParser.Parse(Bytes(text)).Value!.Entries[0];
 
-        entry.Repositories.Should().Equal("wow-two-platform/wow-two-platform.secrets-vault", "wow-two-platform/vault-ui");
+        entry.Repositories.Should().Equal("wod-platform/wod-platform.secrets-vault", "wod-platform/vault-ui");
         entry.Replaces.Should().Equal("vault", "vault-ui");
         CatalogParser.Parse(Bytes(Minimal)).Value!.Entries[0].Replaces.Should().BeEmpty();
     }
@@ -312,8 +312,8 @@ public sealed class CatalogParserTests
     public void Parse_ShouldRefuseAReplacesListThatNamesItselfRepeatsOrIsNoSlug(string replaces, string expected)
     {
         var text = Minimal.Replace(
-            "repositories: [wow-two-platform/wow-two-platform.secrets-vault]",
-            "repositories: [wow-two-platform/wow-two-platform.secrets-vault]\n    " + replaces);
+            "repositories: [wod-platform/wod-platform.secrets-vault]",
+            "repositories: [wod-platform/wod-platform.secrets-vault]\n    " + replaces);
 
         CatalogParser.Parse(Bytes(text)).Problem.Should().Contain("entries[0].replaces").And.Contain(expected);
     }

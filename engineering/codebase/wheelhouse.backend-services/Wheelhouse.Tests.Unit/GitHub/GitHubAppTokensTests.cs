@@ -77,16 +77,16 @@ public sealed class GitHubAppTokensTests : IDisposable
     {
         _rig.Install("sulton-max", 11);
 
-        (await _rig.Tokens.GetAsync("wow-two", CancellationToken.None)).Should().BeNull();
-        (await _rig.Tokens.GetAsync("wow-two", CancellationToken.None)).Should().BeNull();
+        (await _rig.Tokens.GetAsync("wod-hq", CancellationToken.None)).Should().BeNull();
+        (await _rig.Tokens.GetAsync("wod-hq", CancellationToken.None)).Should().BeNull();
 
         _rig.GitHub.CountOfRoute("GET app/installations").Should().Be(1, "the list is kept ten minutes");
-        _rig.Tokens.IsInstalled("wow-two").Should().BeFalse();
+        _rig.Tokens.IsInstalled("wod-hq").Should().BeFalse();
         _rig.Monitor.Current().Should().BeEmpty("an owner without the App is named only when a repository needs it");
 
-        _rig.Install("wow-two", 33);
+        _rig.Install("wod-hq", 33);
         _rig.Clock.Advance(GitHubAppTokens.InstallationsFor);
-        (await _rig.Tokens.GetAsync("wow-two", CancellationToken.None))!.Token.Should().Be("ghs_wow-two_1");
+        (await _rig.Tokens.GetAsync("wod-hq", CancellationToken.None))!.Token.Should().Be("ghs_wod-hq_1");
     }
 
     [Fact]

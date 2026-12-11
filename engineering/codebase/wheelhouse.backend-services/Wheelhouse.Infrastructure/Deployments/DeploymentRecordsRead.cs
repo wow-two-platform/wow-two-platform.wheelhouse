@@ -8,4 +8,4 @@ namespace Wheelhouse.Infrastructure.Deployments;
 /// <param name="Records">The records; empty with a failure.</param>
 /// <param name="Failure">The read's failure, when it failed; a failed read is never held.</param>
 [ImmutableObject(true)]
-public sealed record DeploymentRecordsRead(IReadOnlyList<DeploymentRecord> Records, WoW.Two.Sdk.Beta.Be.Foundation.Errors.AppError? Failure);
+public sealed record DeploymentRecordsRead(IReadOnlyList<DeploymentRecord> Records, WoD.Sdk.Beta.Be.Foundation.Errors.AppError? Failure);

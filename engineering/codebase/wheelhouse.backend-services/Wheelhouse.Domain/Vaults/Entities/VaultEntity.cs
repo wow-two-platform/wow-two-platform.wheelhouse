@@ -1,10 +1,10 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Vaults.Entities;
 
 /// <summary>Represents a secrets vault Wheelhouse administers. Its administrator password never lives here: it is a
 /// file the owner places on the control host.</summary>
-public sealed record VaultEntity : IKeyedEntity<Guid>, IHasTableName, IAuditable
+public sealed record VaultEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "vaults";

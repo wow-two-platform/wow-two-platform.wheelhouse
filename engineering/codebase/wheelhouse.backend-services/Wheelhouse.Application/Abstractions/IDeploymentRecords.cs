@@ -1,5 +1,5 @@
 using Wheelhouse.Application.Deployments.History.Models;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Application.Abstractions;
 

@@ -6,8 +6,8 @@ using Wheelhouse.Application.Deployments.History.Services;
 using Wheelhouse.Application.Deployments.SelfDeploy.Constants;
 using Wheelhouse.Application.Deployments.SelfDeploy.Models;
 using Wheelhouse.Application.Deployments.SelfDeploy.Queries;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Deployments.SelfDeploy.QueryHandlers;
 

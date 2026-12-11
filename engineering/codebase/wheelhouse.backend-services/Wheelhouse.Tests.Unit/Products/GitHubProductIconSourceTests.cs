@@ -3,8 +3,8 @@ using AwesomeAssertions;
 using Wheelhouse.Application.Products;
 using Wheelhouse.Infrastructure.Products;
 using Wheelhouse.Tests.Unit.Fakes;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
-using WoW.Two.Sdk.Beta.Be.Testing.Http;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Testing.Http;
 
 namespace Wheelhouse.Tests.Unit.Products;
 

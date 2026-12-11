@@ -3,7 +3,7 @@ using Wheelhouse.Application.Catalog.Models;
 using Wheelhouse.Application.Catalog.Parsers;
 using Wheelhouse.Application.Products.Models;
 using Wheelhouse.Domain.Products.Entities;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
 
 namespace Wheelhouse.Application.Products.Services;
 

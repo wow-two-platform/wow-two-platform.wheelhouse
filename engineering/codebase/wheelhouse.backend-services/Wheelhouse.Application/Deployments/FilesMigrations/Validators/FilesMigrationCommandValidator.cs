@@ -1,7 +1,7 @@
 using FluentValidation;
 using Wheelhouse.Application.Deployments.FilesMigrations.Commands;
 using Wheelhouse.Application.Deployments.FilesMigrations.Services;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Application.Deployments.FilesMigrations.Validators;
 

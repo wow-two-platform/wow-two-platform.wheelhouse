@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
 using Wheelhouse.Infrastructure.GitHub;
 using Wheelhouse.Infrastructure.Settings;
-using WoW.Two.Sdk.Beta.Be.Testing.Http;
+using WoD.Sdk.Beta.Be.Testing.Http;
 
 namespace Wheelhouse.Tests.Unit.Fakes;
 

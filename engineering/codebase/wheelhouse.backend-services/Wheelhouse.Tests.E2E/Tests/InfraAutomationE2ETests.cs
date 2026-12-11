@@ -9,7 +9,7 @@ using Wheelhouse.Application.Products.Models;
 using Wheelhouse.Application.Servers.Models;
 using Wheelhouse.Tests.E2E.Harness;
 using Wheelhouse.Tests.E2E.Support;
-using WoW.Two.Sdk.Beta.Be.Testing.Web;
+using WoD.Sdk.Beta.Be.Testing.Web;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 

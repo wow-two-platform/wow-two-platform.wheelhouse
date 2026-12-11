@@ -1,10 +1,10 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.SecretsVault.Entities;
 
 /// <summary>Represents the vault's canary: a random value encrypted under a data key of its own, which the root key
 /// wraps. Decrypting it proves the root key file belongs to this vault, before and after a restore. One row.</summary>
-public sealed class VaultCanaryEntity : IHasTableName, ICreationAuditable
+public sealed class VaultCanaryEntity : IHasTableName, ICreatedTimeAuditable
 {
     /// <summary>Gets the storage table name, in the <c>vault</c> schema, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "vault_canary";

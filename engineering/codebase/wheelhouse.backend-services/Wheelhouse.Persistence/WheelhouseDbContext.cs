@@ -13,15 +13,15 @@ using Wheelhouse.Domain.Settings.Entities;
 using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Vaults.Entities;
 using Wheelhouse.Domain.Workspaces.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Naming;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Sqlite;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Naming;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Sqlite;
 
 namespace Wheelhouse.Persistence;
 
 /// <summary>EF Core context for the Wheelhouse control plane — a pure mapper over the Postgres schema the bespoke SQL
 /// migrator owns. Each entity's mapping lives in <c>Configurations/</c>; snake_case naming and enums as snake_case text
-/// apply model-wide. On the SDK <see cref="AppDbContextBase"/>, so the audit interceptor stamps the <c>IAuditable</c>
+/// apply model-wide. On the SDK <see cref="AppDbContextBase"/>, so the audit interceptor stamps the <c>ICreatedTimeAuditable, IUpdatedTimeAuditable</c>
 /// create and update timestamps.</summary>
 public sealed class WheelhouseDbContext(DbContextOptions<WheelhouseDbContext> options) : AppDbContextBase(options)
 {

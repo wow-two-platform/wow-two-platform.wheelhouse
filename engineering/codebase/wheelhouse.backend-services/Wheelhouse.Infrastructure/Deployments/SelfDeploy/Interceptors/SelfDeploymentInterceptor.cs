@@ -4,9 +4,9 @@ using System.Text.Json;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Deployments.SelfDeploy.Constants;
 using Wheelhouse.Domain.Targets.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Deployments.SelfDeploy.Interceptors;
 

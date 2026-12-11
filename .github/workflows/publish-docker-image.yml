@@ -1,5 +1,5 @@
 # Verifies, builds and publishes Wheelhouse like every product, through the shared delivery workflow in
-# wow-two-platform.pipelines (current → plan → ci → publish), then deploys a published main push to dev:
+# wod-platform.pipelines (current → plan → ci → publish), then deploys a published main push to dev:
 #   main          → release vX.Y.Z (X.Y from the newest version-track folder), bundle on the GitHub release
 #   other branches → candidate sha-<commit>; work happens on main only (no test branch or environment since 2026-10-17)
 #   workflow_dispatch → a candidate for one commit that has no build yet
@@ -34,7 +34,12 @@ concurrency:
 
 jobs:
   delivery:
-    uses: wow-two-platform/wow-two-platform.pipelines/.github/workflows/delivery.yml@v0.14.0
+    uses: wod-platform/wod-platform.pipelines/.github/workflows/delivery.yml@v0.18.0
+    # The restores read WoD.* from GitHub Packages (NuGet.config) and the SPA install reads @wod-sdk-beta/* (.npmrc). The
+    # pipelines export the secret to the restore and build jobs and hand it to buildx as the build secret
+    # wod_packages_token (Dockerfile).
+    secrets:
+      WOD_PACKAGES_TOKEN: ${{ secrets.WOD_PACKAGES_TOKEN }}
     with:
       commit: ${{ inputs.commit }}
       # Backend: unit, integration, E2E and migration tiers (Testcontainers on the runner's Docker); it also builds

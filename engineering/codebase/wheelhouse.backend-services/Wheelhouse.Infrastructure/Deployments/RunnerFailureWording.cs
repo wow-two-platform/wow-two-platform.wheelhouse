@@ -1,5 +1,5 @@
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Integrations.Processes;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Integrations.Processes;
 
 namespace Wheelhouse.Infrastructure.Deployments;
 

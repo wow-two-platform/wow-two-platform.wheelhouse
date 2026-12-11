@@ -1,5 +1,5 @@
 using Wheelhouse.Domain.Targets.Enums;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Settings.Entities;
 
@@ -7,7 +7,7 @@ namespace Wheelhouse.Domain.Settings.Entities;
 /// environment, such as a client secret one product's vault generates and another product presents: each deploy renders
 /// the source's current value under the linking key, so the value reaches it unchanged and is never shown. One per
 /// product, environment and key; links go one hop.</summary>
-public sealed class SettingLinkEntity : IHasTableName, ICreationAuditable
+public sealed class SettingLinkEntity : IHasTableName, ICreatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "setting_links";

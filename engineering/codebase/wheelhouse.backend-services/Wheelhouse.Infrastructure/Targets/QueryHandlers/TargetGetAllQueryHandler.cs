@@ -4,8 +4,8 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Targets.Models;
 using Wheelhouse.Application.Targets.Queries;
 using Wheelhouse.Application.Targets.Services;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Targets.QueryHandlers;
 

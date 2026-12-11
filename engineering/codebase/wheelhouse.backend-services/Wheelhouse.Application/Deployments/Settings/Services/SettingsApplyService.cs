@@ -4,9 +4,9 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Deployments.Settings.Models;
 using Wheelhouse.Domain.Deployments.Enums;
 using Wheelhouse.Domain.Targets.Entities;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Application.Deployments.Settings.Services;
 

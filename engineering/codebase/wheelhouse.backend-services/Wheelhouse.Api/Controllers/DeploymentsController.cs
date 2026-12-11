@@ -17,10 +17,10 @@ using Wheelhouse.Application.Deployments.Settings.Queries;
 using Wheelhouse.Application.Operations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Web.Antiforgery;
-using WoW.Two.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Web.Antiforgery;
+using WoD.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Api.Controllers;
 
@@ -117,7 +117,7 @@ public sealed class DeploymentsController(ISender sender, IActorContext actor) :
             Items = [.. request.Items.Select(item => new FleetRolloutItemRequest(item.Target, item.Release, item.Confirm))],
             Actor = actor.Actor, Reason = request.Reason, OverrideFreeze = request.OverrideFreeze,
         }, ct);
-        if (created is not WoW.Two.Sdk.Beta.Be.Mediator.Result.AppResult<FleetRolloutDto>.Success { Data: var fleet })
+        if (created is not WoD.Sdk.Beta.Be.Mediator.Result.AppResult<FleetRolloutDto>.Success { Data: var fleet })
             return this.ToActionResult(created);
         var advanced = await sender.SendAsync(new FleetRolloutAdvanceCommand(fleet.Id), ct);
         return this.ToActionResult(advanced, envelope => AcceptedAtAction(nameof(Fleet), new { id = fleet.Id }, envelope));

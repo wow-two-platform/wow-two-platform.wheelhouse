@@ -1,12 +1,12 @@
 using System.Text.RegularExpressions;
 using Wheelhouse.Application.Products.Models;
 using Wheelhouse.Domain.Products.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Application.Products;
 
 /// <summary>Computes where a product's or service's icon lives in its repository and which file to use when a
-/// variant is missing — the wow-two product icons convention, <c>conventions/design/identity/product-icons.md</c>.</summary>
+/// variant is missing — the WoD product icons convention, <c>conventions/design/identity/product-icons.md</c>.</summary>
 /// <remarks>
 /// Paths are computed, never discovered: <c>product/brand/icons/{form}-{color}-{theme}.{svg|png}</c> for the product and
 /// <c>product/brand/icons/services/{service}/…</c> for a service. A requested variant falls back through the same

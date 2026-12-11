@@ -8,10 +8,12 @@ using Wheelhouse.Application.Products.Services;
 using Wheelhouse.Application.Workspaces.Services;
 using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Domain.Products.Enums;
+using Wheelhouse.Domain.Workspaces.Entities;
 using Wheelhouse.Domain.Products.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Products.CommandHandlers;
 
@@ -41,13 +43,17 @@ public sealed class ProductCreateCommandHandler(
             return AppResult<ProductDto>.Fail(AppErrorFactory.Validation(refusal));
         if (ProductRepositories.Problem(request.Slug, resolved.Repositories) is { } problem)
             return AppResult<ProductDto>.Fail(AppErrorFactory.Validation(problem));
-        var workspace = request.WorkspaceId is { } workspaceId
-            ? await workspaces.GetByIdAsync(workspaceId, cancellationToken)
-            : await defaultWorkspace.GetAsync(cancellationToken);
+        WorkspaceEntity? workspace;
+        if (request.WorkspaceId is { } workspaceId)
+            workspace = await workspaces.GetByIdAsync(workspaceId, cancellationToken);
+        else if ((await defaultWorkspace.GetAsync(cancellationToken)).IsFailure(out var defaultError, out var defaulted))
+            return AppResult<ProductDto>.Fail(defaultError);
+        else
+            workspace = defaulted;
         if (workspace is null)
             return AppResult<ProductDto>.Fail(AppErrorFactory.Validation($"Workspace '{request.WorkspaceId}' was not found."));
 
-        var product = await products.CreateAsync(new ProductEntity
+        if ((await products.CreateAsync(new ProductEntity
         {
             Id = Guid.CreateVersion7(),
             Slug = request.Slug,
@@ -62,7 +68,8 @@ public sealed class ProductCreateCommandHandler(
                 Repository = item.Repository, Release = item.Release,
             })],
             Deploy = request.Deploy ?? ProductDeployMode.Wheelhouse,
-        }, cancellationToken);
+        }, cancellationToken)).IsFailure(out var error, out var product))
+            return AppResult<ProductDto>.Fail(error);
         return AppResult<ProductDto>.Ok(await projection.ProjectAsync(product, cancellationToken));
     }
 }

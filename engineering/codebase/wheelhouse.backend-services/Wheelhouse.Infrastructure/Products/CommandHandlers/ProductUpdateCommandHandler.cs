@@ -7,9 +7,10 @@ using Wheelhouse.Application.Products.Models;
 using Wheelhouse.Application.Products.Services;
 using Wheelhouse.Domain.Products.Enums;
 using Wheelhouse.Domain.Products.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Products.CommandHandlers;
 
@@ -67,7 +68,8 @@ public sealed class ProductUpdateCommandHandler(
         product.Release = resolved.Repositories[0].Release;
         product.Components = components;
         product.Deploy = request.Deploy ?? product.Deploy;
-        await products.UpdateAsync(product, cancellationToken);
+        if (await products.UpdateAsync(product, cancellationToken) is Result.Failure updateFailed)
+            return AppResult<ProductDto>.Fail(updateFailed.Error);
         return AppResult<ProductDto>.Ok(await projection.ProjectAsync(product, cancellationToken));
     }
 }

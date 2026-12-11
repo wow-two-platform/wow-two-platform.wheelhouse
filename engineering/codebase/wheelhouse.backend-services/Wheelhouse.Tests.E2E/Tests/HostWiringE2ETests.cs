@@ -13,9 +13,9 @@ using Wheelhouse.Infrastructure.Settings;
 using Wheelhouse.Infrastructure.Vaults;
 using Wheelhouse.Persistence;
 using Wheelhouse.Tests.E2E.Harness;
-using WoW.Two.Sdk.Beta.Be.Data.Migrations.Bespoke;
-using WoW.Two.Sdk.Beta.Be.Http.Safety;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Data.Migrations.Bespoke;
+using WoD.Sdk.Beta.Be.Http.Safety;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 

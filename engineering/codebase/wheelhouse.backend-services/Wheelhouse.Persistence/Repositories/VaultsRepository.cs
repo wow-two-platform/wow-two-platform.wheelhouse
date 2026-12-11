@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Domain.Vaults.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Foundation.Validation;
 
 namespace Wheelhouse.Persistence.Repositories;
 
 /// <summary>Accesses the secrets vaults Wheelhouse administers.</summary>
-internal sealed class VaultsRepository(WheelhouseDbContext db) : EfRepository<VaultEntity, Guid>(db), IVaultsRepository
+internal sealed class VaultsRepository(WheelhouseDbContext db, IValidator<VaultEntity> validator) : EfRepository<VaultEntity, Guid>(db, validator), IVaultsRepository
 {
     /// <inheritdoc />
     public override async Task<IReadOnlyList<VaultEntity>> GetAllAsync(CancellationToken cancellationToken = default) =>

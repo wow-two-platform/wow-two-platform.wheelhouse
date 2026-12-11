@@ -20,7 +20,7 @@ public sealed class GitHubRunnerTokensTests : IDisposable
             Product("foreverpin", "sulton-max/10x-venture-forever-pin"),
             Product("pbn", "Sulton-Max/pbn-studio"),
             Product("ocharo", "ocharo-hq/ocharo-site"),
-            Product("arcade", "wow-two-apps/arcade"),
+            Product("arcade", "wod-apps/arcade"),
         ]);
     }
 
@@ -42,7 +42,7 @@ public sealed class GitHubRunnerTokensTests : IDisposable
         owners.GetProperty("ocharo-hq").GetProperty("expiresAt").GetDateTimeOffset()
             .Should().Be(_rig.Clock.GetUtcNow().AddHours(1));
         document.RootElement.GetProperty("any").GetProperty("token").GetString()
-            .Should().BeOneOf("ghs_ocharo-hq_1", "ghs_sulton-max_1", "wow-two-apps reads public repositories with a lent token");
+            .Should().BeOneOf("ghs_ocharo-hq_1", "ghs_sulton-max_1", "wod-apps reads public repositories with a lent token");
         if (!OperatingSystem.IsWindows())
             File.GetUnixFileMode(path!).Should().Be(UnixFileMode.UserRead | UnixFileMode.UserWrite);
     }

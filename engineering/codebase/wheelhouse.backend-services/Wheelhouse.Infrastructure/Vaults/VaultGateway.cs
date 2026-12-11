@@ -6,8 +6,8 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Vaults;
 using Wheelhouse.Application.Vaults.Changes;
 using Wheelhouse.Infrastructure.Settings;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Vaults;
 

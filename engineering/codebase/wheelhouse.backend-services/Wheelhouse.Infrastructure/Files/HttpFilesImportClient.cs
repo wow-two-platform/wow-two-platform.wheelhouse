@@ -3,8 +3,8 @@ using System.Text.Json;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Deployments.FilesMigrations.Models;
 using Wheelhouse.Application.Deployments.FilesMigrations.Services;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Files;
 

@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Wheelhouse.Infrastructure.GitHub;
-using WoW.Two.Sdk.Beta.Be.Caching.Core;
-using WoW.Two.Sdk.Beta.Be.Caching.Hybrid;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
-using WoW.Two.Sdk.Beta.Be.Testing.Integrations;
+using WoD.Sdk.Beta.Be.Caching.Core;
+using WoD.Sdk.Beta.Be.Caching.Hybrid;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Testing.Integrations;
 
 namespace Wheelhouse.Tests.Unit.Fakes;
 

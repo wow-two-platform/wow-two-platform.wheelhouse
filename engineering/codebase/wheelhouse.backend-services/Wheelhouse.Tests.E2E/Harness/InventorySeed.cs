@@ -12,6 +12,7 @@ using Wheelhouse.Domain.Targets.Models;
 using Wheelhouse.Domain.Vaults.Entities;
 using Wheelhouse.Domain.Workspaces.Constants;
 using Wheelhouse.Domain.Workspaces.Entities;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
 namespace Wheelhouse.Tests.E2E.Harness;
 
@@ -36,7 +37,7 @@ public static class InventorySeed
         var foreverPin = await products.CreateAsync(new ProductEntity
         {
             Id = Guid.NewGuid(), Slug = "foreverpin", Name = "ForeverPin", Description = "Styled QR codes and short links.",
-            Repository = "sulton-max/10x-venture-forever-pin", DefaultBranch = "main", WorkspaceId = workspace.Id,
+            Repository = "sulton-max/10x-venture-forever-pin", DefaultBranch = "main", WorkspaceId = workspace.ValueOrThrow().Id,
             Release = new ProductReleaseValueObject
             {
                 Asset = "foreverpin-release.tar.gz", Workflow = "publish-docker-image.yml",
@@ -46,7 +47,7 @@ public static class InventorySeed
         await products.CreateAsync(new ProductEntity
         {
             Id = Guid.NewGuid(), Slug = "wheelhouse", Name = "Wheelhouse", Description = "The portfolio's control plane.",
-            Repository = "wow-two-platform/wow-two-platform.wheelhouse", DefaultBranch = "main", WorkspaceId = workspace.Id,
+            Repository = "wod-platform/wod-platform.wheelhouse", DefaultBranch = "main", WorkspaceId = workspace.ValueOrThrow().Id,
             Deploy = ProductDeployMode.Ci,
         });
 
@@ -54,11 +55,11 @@ public static class InventorySeed
         var prod = await servers.CreateAsync(Server("prod-host", "Prod", "prod.example.net", "fsn1"));
 
         var targets = services.GetRequiredService<ITargetsRepository>();
-        await targets.CreateAsync(Target("foreverpin-dev", foreverPin, pilot, DeploymentEnvironment.Dev));
-        await targets.CreateAsync(Target("foreverpin-prod", foreverPin, prod, DeploymentEnvironment.Prod));
+        await targets.CreateAsync(Target("foreverpin-dev", foreverPin.ValueOrThrow(), pilot.ValueOrThrow(), DeploymentEnvironment.Dev));
+        await targets.CreateAsync(Target("foreverpin-prod", foreverPin.ValueOrThrow(), prod.ValueOrThrow(), DeploymentEnvironment.Prod));
         await services.GetRequiredService<IVaultsRepository>().CreateAsync(new VaultEntity
         {
-            Id = Guid.NewGuid(), Slug = "pilot-vault", Name = "Pilot vault", ServerId = pilot.Id, Url = "http://vault:8080",
+            Id = Guid.NewGuid(), Slug = "pilot-vault", Name = "Pilot vault", ServerId = pilot.ValueOrThrow().Id, Url = "http://vault:8080",
         });
     }
 

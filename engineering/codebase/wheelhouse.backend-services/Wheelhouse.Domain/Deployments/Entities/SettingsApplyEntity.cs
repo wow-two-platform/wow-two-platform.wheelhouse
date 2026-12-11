@@ -1,11 +1,11 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Deployments.Entities;
 
 /// <summary>Represents a scheduled apply of a target's edited settings and secrets: at <see cref="At"/>, the target's
 /// running release deploys again with the values of that moment, restarting only the services whose settings changed.
 /// One per target; a newer schedule replaces it.</summary>
-public sealed class SettingsApplyEntity : IHasTableName, ICreationAuditable
+public sealed class SettingsApplyEntity : IHasTableName, ICreatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "settings_applies";

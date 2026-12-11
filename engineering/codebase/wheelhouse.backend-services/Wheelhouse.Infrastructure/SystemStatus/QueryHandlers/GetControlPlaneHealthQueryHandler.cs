@@ -3,8 +3,8 @@ using Wheelhouse.Application.SystemStatus.Constants;
 using Wheelhouse.Application.SystemStatus.Models;
 using Wheelhouse.Application.SystemStatus.Queries;
 using Wheelhouse.Infrastructure.Settings;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.SystemStatus.QueryHandlers;
 

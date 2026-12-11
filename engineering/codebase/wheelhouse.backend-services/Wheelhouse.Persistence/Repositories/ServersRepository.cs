@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Domain.Servers.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Foundation.Validation;
 
 namespace Wheelhouse.Persistence.Repositories;
 
 /// <summary>Accesses the hosts Wheelhouse deploys to.</summary>
-internal sealed class ServersRepository(WheelhouseDbContext db) : EfRepository<ServerEntity, Guid>(db), IServersRepository
+internal sealed class ServersRepository(WheelhouseDbContext db, IValidator<ServerEntity> validator) : EfRepository<ServerEntity, Guid>(db, validator), IServersRepository
 {
     /// <inheritdoc />
     public override async Task<IReadOnlyList<ServerEntity>> GetAllAsync(CancellationToken cancellationToken = default) =>

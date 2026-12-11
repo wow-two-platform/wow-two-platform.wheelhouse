@@ -1,7 +1,7 @@
 using FluentValidation;
 using Wheelhouse.Application.InfraJobs;
 using Wheelhouse.Application.Products.Commands;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Application.Products.Validators;
 

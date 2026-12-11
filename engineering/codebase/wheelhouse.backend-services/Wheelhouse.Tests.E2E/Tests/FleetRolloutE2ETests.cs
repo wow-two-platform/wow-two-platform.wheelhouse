@@ -11,6 +11,7 @@ using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Targets.Enums;
 using Wheelhouse.Domain.Targets.Models;
 using Wheelhouse.Tests.E2E.Harness;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
@@ -206,8 +207,8 @@ public sealed class FleetRolloutE2ETests(WheelhouseAppFixture fixture) : Wheelho
                     Id = Guid.NewGuid(), Slug = slug, Name = slug, Description = "", Repository = "owner/" + slug,
                     DefaultBranch = "main", WorkspaceId = workspace,
                 });
-                await targets.CreateAsync(Target(slug + "-dev", product, servers["pilot-host"].Id, DeploymentEnvironment.Dev));
-                await targets.CreateAsync(Target(slug + "-prod", product, servers["prod-host"].Id, DeploymentEnvironment.Prod));
+                await targets.CreateAsync(Target(slug + "-dev", product.ValueOrThrow(), servers["pilot-host"].Id, DeploymentEnvironment.Dev));
+                await targets.CreateAsync(Target(slug + "-prod", product.ValueOrThrow(), servers["prod-host"].Id, DeploymentEnvironment.Prod));
             }
         }
 

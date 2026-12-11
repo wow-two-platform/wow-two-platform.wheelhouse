@@ -2,10 +2,11 @@ using Wheelhouse.Application;
 using Wheelhouse.Application.Workspaces;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Workspaces.Commands;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Workspaces.CommandHandlers;
 
@@ -23,7 +24,8 @@ public sealed class WorkspaceDeleteCommandHandler(IWorkspacesRepository workspac
             return AppResult<Unit>.Fail(AppErrorFactory.Conflict(
                 $"Workspace '{workspace.Slug}' still holds products; move them to another workspace first."));
 
-        await workspaces.DeleteAsync(workspace, cancellationToken);
+        if (await workspaces.DeleteAsync(workspace, cancellationToken) is Result.Failure failed)
+            return AppResult<Unit>.Fail(failed.Error);
         return AppResult<Unit>.Ok(default);
     }
 }

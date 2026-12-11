@@ -7,9 +7,9 @@ using Wheelhouse.Application.Products.Models;
 using Wheelhouse.Application.Servers.Models;
 using Wheelhouse.Infrastructure.Deployments;
 using Wheelhouse.Infrastructure.Settings;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Integrations.Processes;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Integrations.Processes;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Infra;
 

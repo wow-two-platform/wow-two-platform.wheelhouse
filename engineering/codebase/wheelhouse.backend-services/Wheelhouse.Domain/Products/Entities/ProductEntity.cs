@@ -1,11 +1,11 @@
 using Wheelhouse.Domain.Products.Enums;
 using Wheelhouse.Domain.Products.Models;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Products.Entities;
 
 /// <summary>Represents a portfolio product: its identity, where it stands and where its releases come from.</summary>
-public sealed record ProductEntity : IKeyedEntity<Guid>, IHasTableName, IAuditable
+public sealed record ProductEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "products";

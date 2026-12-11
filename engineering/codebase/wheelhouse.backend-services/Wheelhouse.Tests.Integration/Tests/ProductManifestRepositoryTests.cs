@@ -52,7 +52,7 @@ public sealed class ProductManifestRepositoryTests(WheelhouseTestDb db) : IAsync
     {
         var product = InventoryRows.Product(slug);
         await using var ctx = db.NewContext();
-        await new ProductsRepository(ctx).CreateAsync(product);
+        await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(product);
         return product;
     }
 
@@ -180,7 +180,7 @@ public sealed class ProductManifestRepositoryTests(WheelhouseTestDb db) : IAsync
 
         await using (var ctx = db.NewContext())
         {
-            var products = new ProductsRepository(ctx);
+            var products = new ProductsRepository(ctx, EntityValidators.Products);
             await products.DeleteAsync((await products.GetBySlugAsync("pilot"))!);
         }
 

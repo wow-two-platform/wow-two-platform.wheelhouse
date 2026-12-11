@@ -1,5 +1,5 @@
 using Wheelhouse.Application.Abstractions;
-using WoW.Two.Sdk.Beta.Be.Identity.ApiKeys;
+using WoD.Sdk.Beta.Be.Identity.ApiKeys;
 
 namespace Wheelhouse.Api.Auth;
 
@@ -19,7 +19,7 @@ public sealed class HttpActorContext(IHttpContextAccessor accessor, BackgroundAc
             // A program acting through an integration key is named by the key, never passed off as a signed-in user.
             if (user.GetApiKeyName() is { } key)
                 return "key:" + key;
-            return user.Identity?.Name ?? user.FindFirst("wt:username")?.Value ?? "authenticated-admin";
+            return user.Identity?.Name ?? user.FindFirst("wod:username")?.Value ?? "authenticated-admin";
         }
     }
 }

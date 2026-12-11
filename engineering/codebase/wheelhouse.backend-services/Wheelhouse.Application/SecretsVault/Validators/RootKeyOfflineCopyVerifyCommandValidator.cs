@@ -2,7 +2,7 @@ using FluentValidation;
 using Wheelhouse.Application.Deployments.Freezes.Validators;
 using Wheelhouse.Application.SecretsVault.Commands;
 using Wheelhouse.Application.SecretsVault.Services;
-using WoW.Two.Sdk.Beta.Be.Foundation.Security;
+using WoD.Sdk.Beta.Be.Foundation.Security;
 
 namespace Wheelhouse.Application.SecretsVault.Validators;
 

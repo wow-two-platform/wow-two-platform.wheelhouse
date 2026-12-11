@@ -1,5 +1,5 @@
 using Wheelhouse.Domain.Audit.Entities;
-using WoW.Two.Sdk.Beta.Be.Foundation.Audit;
+using WoD.Sdk.Beta.Be.Foundation.Audit;
 
 namespace Wheelhouse.Persistence.Audit;
 

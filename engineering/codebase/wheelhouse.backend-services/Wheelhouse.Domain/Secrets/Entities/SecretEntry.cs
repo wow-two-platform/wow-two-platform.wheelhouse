@@ -1,13 +1,13 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 using Wheelhouse.Domain.Secrets.Enums;
 
 namespace Wheelhouse.Domain.Secrets.Entities;
 
 /// <summary>
 /// An encrypted credential Wheelhouse needs — SSH key, registrar API key, GHCR PAT, or a product env var.
-/// v1 stores ciphertext locally (AES-GCM); the migration target is the wow-two secrets-vault platform service.
+/// v1 stores ciphertext locally (AES-GCM); the migration target is the WoD secrets-vault platform service.
 /// </summary>
-public sealed class SecretEntry : IKeyedEntity<Guid>
+public sealed class SecretEntry : IEntityWithId<Guid>
 {
     /// <summary>Gets the secret's unique identifier.</summary>
     public Guid Id { get; init; }

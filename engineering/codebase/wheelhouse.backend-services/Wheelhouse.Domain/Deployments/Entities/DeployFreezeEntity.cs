@@ -1,12 +1,12 @@
 using Wheelhouse.Domain.Targets.Enums;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Deployments.Entities;
 
 /// <summary>Represents a hold on deploys: everywhere (no product), one product (no environment) or one product's
 /// environment. While a freeze covers a target, automatic deploys skip it and an owner's deploy needs an override with a
 /// reason.</summary>
-public sealed record DeployFreezeEntity : IKeyedEntity<Guid>, IHasTableName, ICreationAuditable
+public sealed record DeployFreezeEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "deploy_freezes";

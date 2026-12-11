@@ -1,4 +1,4 @@
-using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations;
+using WoD.Sdk.Beta.Be.Testing.Data.Migrations;
 
 namespace Wheelhouse.Tests.Migrations.Harness;
 

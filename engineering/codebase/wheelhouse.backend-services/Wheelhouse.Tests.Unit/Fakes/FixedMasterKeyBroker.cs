@@ -1,4 +1,4 @@
-using WoW.Two.Sdk.Beta.Be.Foundation.Security;
+using WoD.Sdk.Beta.Be.Foundation.Security;
 
 namespace Wheelhouse.Tests.Unit.Fakes;
 

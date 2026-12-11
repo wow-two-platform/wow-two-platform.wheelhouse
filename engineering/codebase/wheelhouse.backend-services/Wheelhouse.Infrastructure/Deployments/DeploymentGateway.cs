@@ -5,9 +5,9 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Deployments.Settings.Models;
 using Wheelhouse.Infrastructure.GitHub;
 using Wheelhouse.Infrastructure.Settings;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Integrations.Processes;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Integrations.Processes;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Deployments;
 

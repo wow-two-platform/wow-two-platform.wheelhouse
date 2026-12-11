@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Api.Requests;
 

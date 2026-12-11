@@ -19,7 +19,7 @@ public sealed class ProductRepositoriesTests
     [Theory]
     [InlineData("ocharo", "ocharo-hq/ocharo-studio", "studio")]
     [InlineData("ocharo", "ocharo-hq/Ocharo.Assets", "assets")]
-    [InlineData("wheelhouse", "wow-two-platform/wow-two-platform.wheelhouse", "wheelhouse")]
+    [InlineData("wheelhouse", "wod-platform/wod-platform.wheelhouse", "wheelhouse")]
     [InlineData("pilot", "owner/pilot", "pilot")]
     [InlineData("pilot", "owner/2d2", "r2d2")]
     [InlineData("pilot", "owner/pilot_x.y", "x-y")]

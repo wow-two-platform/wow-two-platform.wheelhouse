@@ -4,9 +4,9 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Infrastructure.Inventory.Mappers;
 using Wheelhouse.Infrastructure.Inventory.Models;
 using Wheelhouse.Infrastructure.Settings;
-using WoW.Two.Sdk.Beta.Be.Foundation.Serialization;
-using WoW.Two.Sdk.Beta.Be.Storage.FileSystem;
-using WoW.Two.Sdk.Beta.Be.Storage.FileSystem.Extensions;
+using WoD.Sdk.Beta.Be.Foundation.Serialization;
+using WoD.Sdk.Beta.Be.Storage.FileSystem;
+using WoD.Sdk.Beta.Be.Storage.FileSystem.Extensions;
 
 namespace Wheelhouse.Infrastructure.Inventory;
 

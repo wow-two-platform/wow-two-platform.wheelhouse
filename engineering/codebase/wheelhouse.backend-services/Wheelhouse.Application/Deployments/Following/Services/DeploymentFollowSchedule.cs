@@ -1,4 +1,4 @@
-using WoW.Two.Sdk.Beta.Be.Jobs.Core;
+using WoD.Sdk.Beta.Be.Jobs.Core;
 
 namespace Wheelhouse.Application.Deployments.Following.Services;
 

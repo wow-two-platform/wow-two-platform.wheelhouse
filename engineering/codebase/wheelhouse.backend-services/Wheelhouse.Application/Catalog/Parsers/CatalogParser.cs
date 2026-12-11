@@ -1,8 +1,8 @@
 using Wheelhouse.Application.Catalog.Models;
 using Wheelhouse.Domain.Catalog.Enums;
 using YamlDotNet.RepresentationModel;
-using WoW.Two.Sdk.Beta.Be.Foundation.Serialization.Yaml;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Serialization.Yaml;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Application.Catalog.Parsers;
 

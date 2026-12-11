@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Wheelhouse.Domain.Servers.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Json;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Json;
 
 namespace Wheelhouse.Persistence.Configurations;
 

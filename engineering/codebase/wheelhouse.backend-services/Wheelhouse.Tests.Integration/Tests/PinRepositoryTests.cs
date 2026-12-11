@@ -5,7 +5,7 @@ using Wheelhouse.Domain.Pins.Enums;
 using Wheelhouse.Persistence.Repositories;
 using Wheelhouse.Tests.Integration.Harness;
 using Wheelhouse.Tests.Integration.Support;
-using WoW.Two.Sdk.Beta.Be.Data.Migrations.Bespoke;
+using WoD.Sdk.Beta.Be.Data.Migrations.Bespoke;
 
 namespace Wheelhouse.Tests.Integration.Tests;
 
@@ -38,8 +38,8 @@ public sealed class PinRepositoryTests(WheelhouseTestDb db) : IAsyncLifetime
         var pilot = InventoryRows.Product("pilot");
         await using (var ctx = db.NewContext())
         {
-            await new ProductsRepository(ctx).CreateAsync(pilot);
-            var pins = new PinsRepository(ctx);
+            await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(pilot);
+            var pins = new PinsRepository(ctx, EntityValidators.Pins);
             await pins.CreateAsync(Pin("max", PinKind.Product, 2, product: pilot.Id));
             await pins.CreateAsync(Pin("max", PinKind.Workspace, 0, workspace: InventoryRows.WorkspaceId));
             await pins.CreateAsync(Pin("max", PinKind.Service, 1, product: pilot.Id, service: "api"));
@@ -47,7 +47,7 @@ public sealed class PinRepositoryTests(WheelhouseTestDb db) : IAsyncLifetime
         }
 
         await using var read = db.NewContext();
-        var repository = new PinsRepository(read);
+        var repository = new PinsRepository(read, EntityValidators.Pins);
         (await repository.GetForOwnerAsync("max")).Select(pin => pin.Kind)
             .Should().Equal(PinKind.Workspace, PinKind.Service, PinKind.Product);
         (await repository.NextOrderAsync("max"), await repository.NextOrderAsync("other"), await repository.NextOrderAsync("nobody"))
@@ -67,14 +67,14 @@ public sealed class PinRepositoryTests(WheelhouseTestDb db) : IAsyncLifetime
         var theirs = Pin("other", PinKind.Product, 0, product: pilot.Id);
         await using (var ctx = db.NewContext())
         {
-            await new ProductsRepository(ctx).CreateAsync(pilot);
-            var pins = new PinsRepository(ctx);
+            await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(pilot);
+            var pins = new PinsRepository(ctx, EntityValidators.Pins);
             foreach (var pin in new[] { first, second, theirs })
                 await pins.CreateAsync(pin);
         }
 
         await using (var ctx = db.NewContext())
-            await new PinsRepository(ctx).ReorderAsync("max", [second.Id, theirs.Id, first.Id]);
+            await new PinsRepository(ctx, EntityValidators.Pins).ReorderAsync("max", [second.Id, theirs.Id, first.Id]);
 
         await using var read = db.NewContext();
         (await read.Pins.AsNoTracking().OrderBy(pin => pin.Owner).ThenBy(pin => pin.Order).Select(pin => pin.Id).ToListAsync())
@@ -88,7 +88,7 @@ public sealed class PinRepositoryTests(WheelhouseTestDb db) : IAsyncLifetime
     {
         var pilot = InventoryRows.Product("pilot");
         await using (var ctx = db.NewContext())
-            await new ProductsRepository(ctx).CreateAsync(pilot);
+            await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(pilot);
 
         foreach (var pin in new[]
         {
@@ -129,9 +129,9 @@ public sealed class PinRepositoryTests(WheelhouseTestDb db) : IAsyncLifetime
         var spare = InventoryRows.Workspace("spare", 1);
         await using (var ctx = db.NewContext())
         {
-            await new WorkspacesRepository(ctx).CreateAsync(spare);
-            await new ProductsRepository(ctx).CreateAsync(pilot);
-            var pins = new PinsRepository(ctx);
+            await new WorkspacesRepository(ctx, EntityValidators.Workspaces).CreateAsync(spare);
+            await new ProductsRepository(ctx, EntityValidators.Products).CreateAsync(pilot);
+            var pins = new PinsRepository(ctx, EntityValidators.Pins);
             await pins.CreateAsync(Pin("max", PinKind.Workspace, 0, workspace: spare.Id));
             await pins.CreateAsync(Pin("max", PinKind.Product, 1, product: pilot.Id));
             await pins.CreateAsync(Pin("max", PinKind.Service, 2, product: pilot.Id, service: "api"));

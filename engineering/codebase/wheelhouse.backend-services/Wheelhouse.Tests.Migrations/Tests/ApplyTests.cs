@@ -1,8 +1,8 @@
 using AwesomeAssertions;
 using Wheelhouse.Tests.Migrations.Harness;
 using Wheelhouse.Persistence;
-using WoW.Two.Sdk.Beta.Be.Foundation.Results;
-using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Testing.Data.Migrations;
 
 namespace Wheelhouse.Tests.Migrations.Tests;
 
@@ -37,6 +37,7 @@ public sealed class ApplyTests(MigratorPostgresFixture fixture)
         "034-server-console-url",
         "035-setting-links",
         "036-setting-key-every-service",
+        "037-wod-rename",
     ];
 
     /// <summary>The migrations after <paramref name="ordinal"/>, as the migrator labels them.</summary>
@@ -58,7 +59,7 @@ public sealed class ApplyTests(MigratorPostgresFixture fixture)
         "(SELECT id FROM workspaces WHERE slug = 'own-ventures'), now(), now())";
 
     /// <summary>Builds a migrator over the shared container DB reading the real embedded wheelhouse migrations.</summary>
-    private MigratorHarness CreateMigrator(Action<WoW.Two.Sdk.Beta.Be.Data.Migrations.Bespoke.MigrationOptions>? configure = null) =>
+    private MigratorHarness CreateMigrator(Action<WoD.Sdk.Beta.Be.Data.Migrations.Bespoke.MigrationOptions>? configure = null) =>
         MigratorHarness.CreatePostgres(fixture.ConnectionString, typeof(WheelhouseDbContext).Assembly, configure);
 
     [Fact]
@@ -172,7 +173,41 @@ public sealed class ApplyTests(MigratorPostgresFixture fixture)
             ("foreverpin", "active", "sulton-max/10x-venture-forever-pin", true),
             ("shelved", "inactive", "owner/shelved", false),
             ("sketch", "active", "owner/sketch", false),
-            ("wheelhouse", "active", "wow-two-platform/wow-two-platform.wheelhouse", false));
+            ("wheelhouse", "active", "wod-platform/wod-platform.wheelhouse", false));
+    }
+
+    [Fact]
+    public async Task WodRename_ShouldRenameRepositoriesAndImagePathsInTheInventory_AndChangeNothingOnASecondApply()
+    {
+        await fixture.ResetAsync();
+        await using var migrator = CreateMigrator(o => o.AllowRollback = true);
+        Unwrap(await migrator.Runner.ApplyPendingAsync("test", CancellationToken.None));
+        Unwrap(await migrator.Runner.RollbackAsync(targetOrdinal: 36, CancellationToken.None)); // 037 alone.
+
+        await using var connection = await migrator.OpenConnectionAsync();
+        await Execute(connection,
+            "INSERT INTO products (id, slug, name, description, repository, default_branch, status, workspace_id, release, components, " +
+            "created_at_utc, updated_at_utc) VALUES ('00000000-0000-0000-0000-0000000000a1', 'wod-rename-fixture', 'Fixture', '', " +
+            "'wow-two-platform/wow-two-platform.fixture-rename', 'main', 'active', (SELECT id FROM workspaces WHERE slug = 'own-ventures'), " +
+            "'{\"asset\":\"a.tar.gz\",\"workflow\":\"publish-docker-image.yml\",\"images\":[" +
+            "{\"service\":\"api\",\"image\":\"ghcr.io/wow-two-platform/wow-two-platform.fixture-rename/api\"}," +
+            "{\"service\":\"web\",\"image\":\"ghcr.io/wow-two/wow-two.catalog/web\"}]}'::jsonb, " +
+            "'[{\"repository\":\"wow-two-sdk-beta/wow-two-sdk-beta.files\",\"release\":null}]'::jsonb, now(), now()); " +
+            "INSERT INTO product_manifests (product_id, repository, branch, commit_sha, name, description, services, created_at_utc, updated_at_utc) " +
+            "VALUES ('00000000-0000-0000-0000-0000000000a1', 'wow-two-platform/wow-two-platform.fixture-rename', 'main', 'abc', 'Fixture', '', '[]'::jsonb, now(), now())");
+
+        Unwrap(await migrator.Runner.ApplyPendingAsync("test", CancellationToken.None));
+
+        const string Read = "SELECT repository || ' | ' || release::text || ' | ' || components::text || ' | ' || " +
+            "(SELECT repository FROM product_manifests WHERE product_id = products.id) FROM products WHERE slug = 'wod-rename-fixture'";
+        var renamed = (string)(await Scalar(connection, Read))!;
+        renamed.Should().Contain("wod-platform/wod-platform.fixture-rename | ");
+        renamed.Should().Contain("ghcr.io/wod-platform/wod-platform.fixture-rename/api").And.Contain("ghcr.io/wod-hq/wod-hq.catalog/web");
+        renamed.Should().Contain("wod-sdk-beta/wod-sdk-beta.files");
+        renamed.Should().NotContain("wow-two");
+
+        await Execute(connection, MigrationSql("037-wod-rename", "Apply.sql"));
+        ((string)(await Scalar(connection, Read))!).Should().Be(renamed);
     }
 
     [Fact]

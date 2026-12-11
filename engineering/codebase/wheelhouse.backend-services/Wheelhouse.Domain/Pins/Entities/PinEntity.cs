@@ -1,11 +1,11 @@
 using Wheelhouse.Domain.Pins.Enums;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Pins.Entities;
 
 /// <summary>Represents a pin: a workspace, product or service the owner keeps one click away, in the owner's own
 /// order. A preference, not inventory: it goes with what it points at and never reaches the audit trail.</summary>
-public sealed record PinEntity : IKeyedEntity<Guid>, IHasTableName, ICreationAuditable
+public sealed record PinEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "pins";

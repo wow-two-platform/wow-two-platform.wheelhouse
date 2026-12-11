@@ -1,7 +1,7 @@
 using Wheelhouse.Persistence;
 using Microsoft.EntityFrameworkCore;
-using WoW.Two.Sdk.Beta.Be.Data.Migrations.Bespoke;
-using WoW.Two.Sdk.Beta.Be.Testing.Data.EntityFrameworkCore;
+using WoD.Sdk.Beta.Be.Data.Migrations.Bespoke;
+using WoD.Sdk.Beta.Be.Testing.Data.EntityFrameworkCore;
 
 namespace Wheelhouse.Tests.Integration.Harness;
 

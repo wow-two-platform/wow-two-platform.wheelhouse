@@ -3,7 +3,7 @@ using AwesomeAssertions;
 using Wheelhouse.Application.Deployments.Settings.Models;
 using Wheelhouse.Application.Deployments.Settings.Services;
 using Wheelhouse.Domain.Settings.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Identifiers.Generators;
+using WoD.Sdk.Beta.Be.Foundation.Identifiers.Generators;
 
 namespace Wheelhouse.Tests.Unit.Settings;
 

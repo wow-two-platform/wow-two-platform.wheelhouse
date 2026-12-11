@@ -1,9 +1,9 @@
 using AwesomeAssertions;
 using Wheelhouse.Persistence;
 using Wheelhouse.Tests.Migrations.Harness;
-using WoW.Two.Sdk.Beta.Be.Data.Migrations.Bespoke;
-using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations;
-using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations.Lint;
+using WoD.Sdk.Beta.Be.Data.Migrations.Bespoke;
+using WoD.Sdk.Beta.Be.Testing.Data.Migrations;
+using WoD.Sdk.Beta.Be.Testing.Data.Migrations.Lint;
 
 namespace Wheelhouse.Tests.Migrations.Tests;
 

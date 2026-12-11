@@ -4,7 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.EnvironmentVariables;
 using Wheelhouse.Api.Auth;
 using Wheelhouse.Api.Configurations;
-using WoW.Two.Sdk.Beta.Be.Foundation.Configuration;
+using WoD.Sdk.Beta.Be.Foundation.Configuration;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 

@@ -11,9 +11,10 @@ using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Vaults.Entities;
 using Wheelhouse.Infrastructure.Inventory.Mappers;
 using Wheelhouse.Infrastructure.Inventory.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Security;
-using WoW.Two.Sdk.Beta.Be.Foundation.Serialization;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Foundation.Security;
+using WoD.Sdk.Beta.Be.Foundation.Serialization;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Inventory;
 
@@ -48,8 +49,15 @@ public sealed partial class LocalRigSeedService(
         var fixtures = document.Deserialize<InventorySnapshotModel>(StoredJsonConstants.Default)!;
         foreach (var fixture in fixtures.Products)
         {
-            if (await products.GetBySlugAsync(fixture.Slug, ct) is null)
-                await products.CreateAsync(new ProductEntity
+            if (await products.GetBySlugAsync(fixture.Slug, ct) is not null)
+                continue;
+            if ((await defaultWorkspace.GetAsync(ct)).IsFailure(out var workspaceError, out var workspace))
+            {
+                LogRejected(logger, fixture.Slug, workspaceError.Message);
+                continue;
+            }
+
+            Note(fixture.Slug, await products.CreateAsync(new ProductEntity
                 {
                     Id = Guid.CreateVersion7(),
                     Slug = fixture.Slug,
@@ -57,10 +65,10 @@ public sealed partial class LocalRigSeedService(
                     Description = fixture.Description,
                     Repository = fixture.Repository,
                     DefaultBranch = fixture.DefaultBranch,
-                    WorkspaceId = (await defaultWorkspace.GetAsync(ct)).Id,
+                    WorkspaceId = workspace.Id,
                     Release = InventorySnapshotMapper.Map(fixture.Release),
                     Components = InventorySnapshotMapper.Map(fixture.Components),
-                }, ct);
+                }, ct));
         }
 
         foreach (var fixture in fixtures.Servers)
@@ -141,7 +149,7 @@ public sealed partial class LocalRigSeedService(
         var server = await servers.GetBySlugAsync(fixture.Id, ct);
         if (server is null)
         {
-            await servers.CreateAsync(new ServerEntity
+            Note(fixture.Id, await servers.CreateAsync(new ServerEntity
             {
                 Id = Guid.CreateVersion7(),
                 Slug = fixture.Id,
@@ -152,7 +160,7 @@ public sealed partial class LocalRigSeedService(
                 SshUser = fixture.SshUser,
                 SshPort = fixture.SshPort,
                 Ingress = InventorySnapshotMapper.Map(fixture.Ingress),
-            }, ct);
+            }, ct));
             return;
         }
 
@@ -163,7 +171,7 @@ public sealed partial class LocalRigSeedService(
         server.SshUser = fixture.SshUser;
         server.SshPort = fixture.SshPort;
         server.Ingress = InventorySnapshotMapper.Map(fixture.Ingress);
-        await servers.UpdateAsync(server, ct);
+        Note(fixture.Id, await servers.UpdateAsync(server, ct));
     }
 
     private async Task SeedTargetAsync(SnapshotTargetModel fixture, CancellationToken ct)
@@ -176,7 +184,7 @@ public sealed partial class LocalRigSeedService(
         var target = await targets.GetBySlugAsync(fixture.Id, ct);
         if (target is null)
         {
-            await targets.CreateAsync(new TargetEntity
+            Note(fixture.Id, await targets.CreateAsync(new TargetEntity
             {
                 Id = Guid.CreateVersion7(),
                 Slug = fixture.Id,
@@ -188,7 +196,7 @@ public sealed partial class LocalRigSeedService(
                 Settings = InventorySnapshotMapper.Map(fixture.Settings),
                 SmokeChecks = InventorySnapshotMapper.Map(fixture.Smoke),
                 Sites = InventorySnapshotMapper.Map(fixture.Sites),
-            }, ct);
+            }, ct));
             return;
         }
 
@@ -200,7 +208,7 @@ public sealed partial class LocalRigSeedService(
         target.Settings = InventorySnapshotMapper.Map(fixture.Settings);
         target.SmokeChecks = InventorySnapshotMapper.Map(fixture.Smoke);
         target.Sites = InventorySnapshotMapper.Map(fixture.Sites);
-        await targets.UpdateAsync(target, ct);
+        Note(fixture.Id, await targets.UpdateAsync(target, ct));
     }
 
     private async Task SeedVaultAsync(SnapshotVaultModel fixture, CancellationToken ct)
@@ -212,22 +220,39 @@ public sealed partial class LocalRigSeedService(
         var vault = await vaults.GetBySlugAsync(fixture.Id, ct);
         if (vault is null)
         {
-            await vaults.CreateAsync(new VaultEntity
+            Note(fixture.Id, await vaults.CreateAsync(new VaultEntity
             {
                 Id = Guid.CreateVersion7(),
                 Slug = fixture.Id,
                 Name = fixture.Name,
                 ServerId = server.Id,
                 Url = fixture.Url,
-            }, ct);
+            }, ct));
             return;
         }
 
         vault.Name = fixture.Name;
         vault.ServerId = server.Id;
         vault.Url = fixture.Url;
-        await vaults.UpdateAsync(vault, ct);
+        Note(fixture.Id, await vaults.UpdateAsync(vault, ct));
     }
+
+    /// <summary>Reports a fixture the repository's validation refused; seeding goes on with the rest.</summary>
+    private void Note(string slug, Result written)
+    {
+        if (written is Result.Failure failure)
+            LogRejected(logger, slug, failure.Error.Message);
+    }
+
+    private void Note<T>(string slug, Result<T> written)
+        where T : notnull
+    {
+        if (written.IsFailure(out var error, out _))
+            LogRejected(logger, slug, error.Message);
+    }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "The local rig fixture '{Slug}' was refused ({Reason}).")]
+    private static partial void LogRejected(ILogger logger, string slug, string reason);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "The local server's fixtures could not be read from the runner ({Reason}).")]
     private static partial void LogUnread(ILogger logger, string reason);

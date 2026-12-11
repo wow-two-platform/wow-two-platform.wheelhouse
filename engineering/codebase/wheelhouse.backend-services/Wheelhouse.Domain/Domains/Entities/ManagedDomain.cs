@@ -1,10 +1,10 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 using Wheelhouse.Domain.Domains.Enums;
 
 namespace Wheelhouse.Domain.Domains.Entities;
 
 /// <summary>A domain name bought/managed through Wheelhouse and assigned to a product environment.</summary>
-public sealed class ManagedDomain : IKeyedEntity<Guid>
+public sealed class ManagedDomain : IEntityWithId<Guid>
 {
     /// <summary>Gets the domain's unique identifier.</summary>
     public Guid Id { get; init; }

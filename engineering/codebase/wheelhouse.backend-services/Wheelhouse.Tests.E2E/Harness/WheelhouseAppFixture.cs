@@ -3,12 +3,12 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Testcontainers.PostgreSql;
-using WoW.Two.Sdk.Beta.Be.Caching.Memo;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
-using WoW.Two.Sdk.Beta.Be.Testing;
-using WoW.Two.Sdk.Beta.Be.Testing.Containers.Postgres;
-using WoW.Two.Sdk.Beta.Be.Testing.Integrations;
+using WoD.Sdk.Beta.Be.Caching.Memo;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Testing;
+using WoD.Sdk.Beta.Be.Testing.Containers.Postgres;
+using WoD.Sdk.Beta.Be.Testing.Integrations;
 
 namespace Wheelhouse.Tests.E2E.Harness;
 

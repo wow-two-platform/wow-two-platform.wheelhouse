@@ -1,7 +1,7 @@
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Deployments.History.Models;
 using Wheelhouse.Domain.Deployments.Entities;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Application.Deployments.History.Services;
 

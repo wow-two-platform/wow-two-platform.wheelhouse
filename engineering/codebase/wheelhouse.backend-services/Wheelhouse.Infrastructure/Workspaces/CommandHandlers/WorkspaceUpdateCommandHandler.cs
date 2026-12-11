@@ -5,9 +5,10 @@ using Wheelhouse.Application.Workspaces;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Workspaces.Commands;
 using Wheelhouse.Application.Workspaces.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Workspaces.CommandHandlers;
 
@@ -24,7 +25,8 @@ public sealed class WorkspaceUpdateCommandHandler(IWorkspacesRepository workspac
 
         workspace.Name = request.Name.Trim();
         workspace.Description = WorkspaceText.Description(request.Description);
-        await workspaces.UpdateAsync(workspace, cancellationToken);
+        if (await workspaces.UpdateAsync(workspace, cancellationToken) is Result.Failure updateFailed)
+            return AppResult<WorkspaceDto>.Fail(updateFailed.Error);
         return AppResult<WorkspaceDto>.Ok(WorkspaceMapper.Map(workspace));
     }
 }

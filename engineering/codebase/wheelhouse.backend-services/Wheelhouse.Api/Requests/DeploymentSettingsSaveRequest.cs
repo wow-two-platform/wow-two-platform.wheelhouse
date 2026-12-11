@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Wheelhouse.Application.Deployments.Settings.Models;
 using Wheelhouse.Application.SecretsVault.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Api.Requests;
 

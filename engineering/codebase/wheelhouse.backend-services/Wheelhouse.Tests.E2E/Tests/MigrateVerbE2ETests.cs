@@ -9,10 +9,10 @@ using Npgsql;
 using Wheelhouse.Api.Configurations;
 using Wheelhouse.Persistence;
 using Wheelhouse.Tests.E2E.Harness;
-using WoW.Two.Sdk.Beta.Be.Data;
-using WoW.Two.Sdk.Beta.Be.Data.Migrations.Bespoke;
-using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations.Verbs;
-using WoW.Two.Sdk.Beta.Be.Foundation.Configuration;
+using WoD.Sdk.Beta.Be.Data;
+using WoD.Sdk.Beta.Be.Data.Migrations.Bespoke;
+using WoD.Sdk.Beta.Be.Testing.Data.Migrations.Verbs;
+using WoD.Sdk.Beta.Be.Foundation.Configuration;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 

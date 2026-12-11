@@ -1,5 +1,5 @@
 using FluentValidation;
-using WoW.Two.Sdk.Beta.Be.Web.Contracts.Paging;
+using WoD.Sdk.Beta.Be.Web.Contracts.Paging;
 
 namespace Wheelhouse.Application.Audit;
 

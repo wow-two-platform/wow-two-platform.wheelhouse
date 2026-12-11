@@ -14,6 +14,7 @@ using Wheelhouse.Domain.Targets.Entities;
 using Wheelhouse.Domain.Targets.Enums;
 using Wheelhouse.Domain.Targets.Models;
 using Wheelhouse.Tests.E2E.Harness;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
@@ -29,7 +30,7 @@ public sealed class FilesMigrationsE2ETests(WheelhouseAppFixture fixture) : Whee
     private const string Manifest = "engineering/deployment/files-migration.yml";
     private const string FilesUrl = "https://files.ocharo.test/";
     private const string OperatorKey = "0123456789abcdef0123456789abcdef";
-    private const string Image = "ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.files/files@sha256:aaaa";
+    private const string Image = "ghcr.io/wod-sdk-beta/wod-sdk-beta.files/files@sha256:aaaa";
 
     private const string ManifestYaml = """
         tenant: ocharo
@@ -82,7 +83,7 @@ public sealed class FilesMigrationsE2ETests(WheelhouseAppFixture fixture) : Whee
     {
         await PrepareAsync();
         // The FSS rename (2026-11-10) names Files' service fss; the release it runs carries no files service any more.
-        const string Fss = "ghcr.io/wow-two-sdk-beta/wow-two-sdk-beta.files/fss@sha256:bbbb";
+        const string Fss = "ghcr.io/wod-sdk-beta/wod-sdk-beta.files/fss@sha256:bbbb";
         Fixture.Deployments.History.Insert(0, new
         {
             id = Guid.NewGuid().ToString(), targetId = "files-dev", environment = "dev", bundleId = "files-dev-fss-bundle",
@@ -203,7 +204,7 @@ public sealed class FilesMigrationsE2ETests(WheelhouseAppFixture fixture) : Whee
             });
             await services.GetRequiredService<ITargetsRepository>().CreateAsync(new TargetEntity
             {
-                Id = Guid.NewGuid(), Slug = "wheelhouse-dev", ProductId = product!.Id, ServerId = control.Id,
+                Id = Guid.NewGuid(), Slug = "wheelhouse-dev", ProductId = product!.Id, ServerId = control.ValueOrThrow().Id,
                 Environment = DeploymentEnvironment.Dev, Network = "wheelhouse", Root = "/srv/wheelhouse",
             });
         }
@@ -408,7 +409,7 @@ public sealed class FilesMigrationsE2ETests(WheelhouseAppFixture fixture) : Whee
             });
             await services.GetRequiredService<ITargetsRepository>().CreateAsync(new TargetEntity
             {
-                Id = Guid.NewGuid(), Slug = "wheelhouse-dev", ProductId = product!.Id, ServerId = control.Id,
+                Id = Guid.NewGuid(), Slug = "wheelhouse-dev", ProductId = product!.Id, ServerId = control.ValueOrThrow().Id,
                 Environment = DeploymentEnvironment.Dev, Network = "wheelhouse", Root = "/srv/wheelhouse",
             });
         }
@@ -571,12 +572,12 @@ public sealed class FilesMigrationsE2ETests(WheelhouseAppFixture fixture) : Whee
             var files = await products.CreateAsync(new ProductEntity
             {
                 Id = Guid.NewGuid(), Slug = "files", Name = "Files", Description = "Shared file storage.",
-                Repository = "wow-two-sdk-beta/wow-two-sdk-beta.files", DefaultBranch = "main", WorkspaceId = foreverPin!.WorkspaceId,
+                Repository = "wod-sdk-beta/wod-sdk-beta.files", DefaultBranch = "main", WorkspaceId = foreverPin!.WorkspaceId,
             });
             var pilot = (await services.GetRequiredService<IServersRepository>().GetBySlugAsync("pilot-host"))!;
             await services.GetRequiredService<ITargetsRepository>().CreateAsync(new TargetEntity
             {
-                Id = Guid.NewGuid(), Slug = "files-dev", ProductId = files.Id, ServerId = pilot.Id, Environment = DeploymentEnvironment.Dev,
+                Id = Guid.NewGuid(), Slug = "files-dev", ProductId = files.ValueOrThrow().Id, ServerId = pilot.Id, Environment = DeploymentEnvironment.Dev,
                 Network = "platform", Root = "/srv/wheelhouse",
                 Sites = [new SiteHostValueObject { Site = "app", Host = "files.dev.ocharo.test", Aliases = ["files.ocharo.test"] }],
             });

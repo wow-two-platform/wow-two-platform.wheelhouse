@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Domain.Targets.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Foundation.Validation;
 
 namespace Wheelhouse.Persistence.Repositories;
 
 /// <summary>Accesses each product's environments on their servers.</summary>
-internal sealed class TargetsRepository(WheelhouseDbContext db) : EfRepository<TargetEntity, Guid>(db), ITargetsRepository
+internal sealed class TargetsRepository(WheelhouseDbContext db, IValidator<TargetEntity> validator) : EfRepository<TargetEntity, Guid>(db, validator), ITargetsRepository
 {
     /// <inheritdoc />
     /// <remarks>

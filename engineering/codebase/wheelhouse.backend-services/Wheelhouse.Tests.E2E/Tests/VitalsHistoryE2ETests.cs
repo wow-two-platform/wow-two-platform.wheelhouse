@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Operations;
 using Wheelhouse.Tests.E2E.Harness;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 

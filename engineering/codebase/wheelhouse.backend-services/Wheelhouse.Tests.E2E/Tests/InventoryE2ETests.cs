@@ -5,7 +5,7 @@ using System.Text.Json;
 using AwesomeAssertions;
 using Wheelhouse.Tests.E2E.Harness;
 using Wheelhouse.Tests.E2E.Support;
-using WoW.Two.Sdk.Beta.Be.Testing.Web;
+using WoD.Sdk.Beta.Be.Testing.Web;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
@@ -115,7 +115,7 @@ public sealed class InventoryE2ETests(WheelhouseAppFixture fixture) : Wheelhouse
     public async Task UpdateProduct_ShouldReturn200AndKeepTheSlug_WhenTheOwnerChangesIt()
     {
         var response = await ActionClient("product").PutJsonAsync("api/products/wheelhouse",
-            new { name = "Wheelhouse console", description = "Control plane.", repository = "wow-two-platform/wow-two-platform.wheelhouse" });
+            new { name = "Wheelhouse console", description = "Control plane.", repository = "wod-platform/wod-platform.wheelhouse" });
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var updated = await response.ReadEnvelopeAsync<ProductResponse>();

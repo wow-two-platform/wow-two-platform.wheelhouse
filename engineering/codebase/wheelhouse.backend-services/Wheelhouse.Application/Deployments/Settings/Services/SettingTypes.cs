@@ -5,7 +5,7 @@ using Wheelhouse.Domain.Settings.Enums;
 namespace Wheelhouse.Application.Deployments.Settings.Services;
 
 /// <summary>What each setting type accepts, and which key names read as secrets. The release generator
-/// (<c>wow-two-platform.pipelines</c>, <c>generator/release.py</c>) checks declared defaults by the same rules.</summary>
+/// (<c>wod-platform.pipelines</c>, <c>generator/release.py</c>) checks declared defaults by the same rules.</summary>
 public static partial class SettingTypes
 {
     /// <summary>The longest list a choice key may declare.</summary>

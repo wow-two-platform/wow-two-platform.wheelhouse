@@ -12,7 +12,7 @@ namespace Wheelhouse.Tests.E2E.Tests;
 public sealed class ProductIconE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2EBase(fixture)
 {
     private const string ForeverPin = "sulton-max/10x-venture-forever-pin";
-    private const string Wheelhouse = "wow-two-platform/wow-two-platform.wheelhouse";
+    private const string Wheelhouse = "wod-platform/wod-platform.wheelhouse";
     private const string Icons = "product/brand/icons/";
 
     private async Task<string?> ServedAsync(string url)

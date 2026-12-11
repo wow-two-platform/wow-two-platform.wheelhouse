@@ -2,13 +2,13 @@ using Wheelhouse.Domain.Integrations.Constants;
 using Wheelhouse.Infrastructure.Settings;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
-using WoW.Two.Sdk.Beta.Be.Foundation.Configuration;
-using WoW.Two.Sdk.Beta.Be.Identity.ApiKeys;
-using WoW.Two.Sdk.Beta.Be.Identity.Authorization;
-using WoW.Two.Sdk.Beta.Be.Identity.Claims;
-using WoW.Two.Sdk.Beta.Be.Identity.Cookies;
-using WoW.Two.Sdk.Beta.Be.Identity.OAuth.Endpoints;
-using WoW.Two.Sdk.Beta.Be.Identity.OAuth.GitHub;
+using WoD.Sdk.Beta.Be.Foundation.Configuration;
+using WoD.Sdk.Beta.Be.Identity.ApiKeys;
+using WoD.Sdk.Beta.Be.Identity.Authorization;
+using WoD.Sdk.Beta.Be.Identity.Claims;
+using WoD.Sdk.Beta.Be.Identity.Cookies;
+using WoD.Sdk.Beta.Be.Identity.OAuth.Endpoints;
+using WoD.Sdk.Beta.Be.Identity.OAuth.GitHub;
 
 namespace Wheelhouse.Api.Auth;
 
@@ -84,7 +84,7 @@ public static class AuthConfigurationExtensions
                 "user:email", "repo", "read:packages");
         }
 
-        // Normalize provider claims to wt:* so the allowlist and dashboard read one shape regardless of provider.
+        // Normalize provider claims to wod:* so the allowlist and dashboard read one shape regardless of provider.
         builder.Services.AddClaimNormalization();
 
         // Allowlist keyed on the normalized username; empty (default) = open (self-hosted — the runner is the user).

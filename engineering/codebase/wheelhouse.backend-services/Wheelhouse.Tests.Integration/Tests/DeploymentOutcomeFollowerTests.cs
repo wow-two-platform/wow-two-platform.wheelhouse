@@ -10,8 +10,8 @@ using Wheelhouse.Application.Deployments.Following.Services;
 using Wheelhouse.Infrastructure.Deployments;
 using Wheelhouse.Infrastructure.Jobs;
 using Wheelhouse.Infrastructure.Settings;
-using WoW.Two.Sdk.Beta.Be.Integrations.Processes;
-using WoW.Two.Sdk.Beta.Be.Jobs.Core.BackgroundServices;
+using WoD.Sdk.Beta.Be.Integrations.Processes;
+using WoD.Sdk.Beta.Be.Jobs.Core.BackgroundServices;
 
 namespace Wheelhouse.Tests.Integration.Tests;
 

@@ -1,7 +1,7 @@
 using System.Globalization;
 using Wheelhouse.Application.Catalog.Parsers;
 using Wheelhouse.Application.Deployments.FilesMigrations.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Serialization.Yaml;
+using WoD.Sdk.Beta.Be.Foundation.Serialization.Yaml;
 using YamlDotNet.RepresentationModel;
 
 namespace Wheelhouse.Application.Deployments.FilesMigrations.Services;

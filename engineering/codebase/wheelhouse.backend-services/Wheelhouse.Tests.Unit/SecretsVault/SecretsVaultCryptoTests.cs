@@ -3,7 +3,7 @@ using System.Text;
 using AwesomeAssertions;
 using Wheelhouse.Application.SecretsVault.Services;
 using Wheelhouse.Domain.Targets.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Security;
+using WoD.Sdk.Beta.Be.Foundation.Security;
 
 namespace Wheelhouse.Tests.Unit.SecretsVault;
 

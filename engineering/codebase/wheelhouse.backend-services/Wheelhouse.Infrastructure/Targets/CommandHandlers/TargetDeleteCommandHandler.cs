@@ -1,10 +1,11 @@
 using Wheelhouse.Application;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Targets.Commands;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Targets.CommandHandlers;
 
@@ -19,7 +20,8 @@ public sealed class TargetDeleteCommandHandler(ITargetsRepository targets)
         if (target is null)
             return AppResult<Unit>.Fail(AppErrorFactory.NotFound($"Target '{request.Slug}' was not found."));
 
-        await targets.DeleteAsync(target, cancellationToken);
+        if (await targets.DeleteAsync(target, cancellationToken) is Result.Failure failed)
+            return AppResult<Unit>.Fail(failed.Error);
         return AppResult<Unit>.Ok(default);
     }
 }

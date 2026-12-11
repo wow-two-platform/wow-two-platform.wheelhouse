@@ -4,9 +4,10 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Servers.Commands;
 using Wheelhouse.Application.Servers.Models;
 using Wheelhouse.Domain.Servers.Entities;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Servers.CommandHandlers;
 
@@ -21,7 +22,7 @@ public sealed class ServerCreateCommandHandler(IServersRepository servers)
         if (await servers.GetBySlugAsync(request.Slug, cancellationToken) is not null)
             return AppResult<ServerDto>.Fail(AppErrorFactory.Conflict($"A server is already named '{request.Slug}'."));
 
-        var server = await servers.CreateAsync(new ServerEntity
+        if ((await servers.CreateAsync(new ServerEntity
         {
             Id = Guid.CreateVersion7(),
             Slug = request.Slug,
@@ -33,7 +34,8 @@ public sealed class ServerCreateCommandHandler(IServersRepository servers)
             SshPort = request.SshPort,
             Ingress = request.Ingress with { PublicAddress = null },
             ConsoleUrl = string.IsNullOrWhiteSpace(request.ConsoleUrl) ? null : request.ConsoleUrl.Trim(),
-        }, cancellationToken);
+        }, cancellationToken)).IsFailure(out var error, out var server))
+            return AppResult<ServerDto>.Fail(error);
         return AppResult<ServerDto>.Ok(ServerMapper.Map(server));
     }
 }

@@ -10,10 +10,11 @@ using Wheelhouse.Domain.Catalog.Enums;
 using Wheelhouse.Domain.Products.Entities;
 using Wheelhouse.Domain.Products.Models;
 using Wheelhouse.Domain.Workspaces.Entities;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Infrastructure.Catalog.CommandHandlers;
 
@@ -50,12 +51,15 @@ public sealed class CatalogImportCommandHandler(
             var existing = await products.GetBySlugAsync(entry.Slug, cancellationToken);
             if (existing is not null)
             {
-                var workspace = await import.WorkspaceAsync(entry.Workspace, cancellationToken);
+                if ((await import.WorkspaceAsync(entry.Workspace, cancellationToken)).IsFailure(out var existingError, out var workspace))
+                    return AppResult<CatalogImportResultDto>.Fail(existingError);
                 var deploy = CatalogDrift.ModeOf(entry.Deploy);
-                var regrouped = await RegroupAsync(existing, entry, import, cancellationToken);
+                if ((await RegroupAsync(existing, entry, import, cancellationToken)).IsFailure(out existingError, out var regrouped))
+                    return AppResult<CatalogImportResultDto>.Fail(existingError);
                 if (existing.WorkspaceId == workspace.Id && existing.Deploy == deploy && !regrouped)
                 {
-                    await RetireAsync(entry, import, cancellationToken);
+                    if (await RetireAsync(entry, import, cancellationToken) is Result.Failure retireFailed)
+                        return AppResult<CatalogImportResultDto>.Fail(retireFailed.Error);
                     continue;
                 }
                 if (existing.WorkspaceId != workspace.Id)
@@ -64,8 +68,10 @@ public sealed class CatalogImportCommandHandler(
                     import.Updated.Add(entry.Slug);
                 existing.WorkspaceId = workspace.Id;
                 existing.Deploy = deploy;
-                await products.UpdateAsync(existing, cancellationToken);
-                await RetireAsync(entry, import, cancellationToken);
+                if (await products.UpdateAsync(existing, cancellationToken) is Result.Failure updateFailed)
+                    return AppResult<CatalogImportResultDto>.Fail(updateFailed.Error);
+                if (await RetireAsync(entry, import, cancellationToken) is Result.Failure updatedRetireFailed)
+                    return AppResult<CatalogImportResultDto>.Fail(updatedRetireFailed.Error);
                 continue;
             }
 
@@ -83,7 +89,9 @@ public sealed class CatalogImportCommandHandler(
                 continue;
             }
 
-            await products.CreateAsync(new ProductEntity
+            if ((await import.WorkspaceAsync(entry.Workspace, cancellationToken)).IsFailure(out var error, out var placed))
+                return AppResult<CatalogImportResultDto>.Fail(error);
+            if ((await products.CreateAsync(new ProductEntity
             {
                 Id = Guid.CreateVersion7(),
                 Slug = entry.Slug,
@@ -91,14 +99,15 @@ public sealed class CatalogImportCommandHandler(
                 Description = Clip(entry.Purpose, CatalogConstants.DescriptionLength),
                 Repository = derived[0].Repository,
                 DefaultBranch = CatalogConstants.ReleaseBranch,
-                WorkspaceId = (await import.WorkspaceAsync(entry.Workspace, cancellationToken)).Id,
+                WorkspaceId = placed.Id,
                 Release = derived[0].Derived.Release,
                 Components = [.. derived.Skip(1).Select(item => new ProductComponentValueObject
                 {
                     Repository = item.Repository, Release = item.Derived.Release,
                 })],
                 Deploy = CatalogDrift.ModeOf(entry.Deploy),
-            }, cancellationToken);
+            }, cancellationToken)).IsFailure(out error, out _))
+                return AppResult<CatalogImportResultDto>.Fail(error);
             import.Created.Add(entry.Slug);
             foreach (var (_, item) in derived)
             {
@@ -106,7 +115,8 @@ public sealed class CatalogImportCommandHandler(
                     import.Warn(entry.Slug, note);
             }
 
-            await RetireAsync(entry, import, cancellationToken);
+            if (await RetireAsync(entry, import, cancellationToken) is Result.Failure createdRetireFailed)
+                return AppResult<CatalogImportResultDto>.Fail(createdRetireFailed.Error);
         }
 
         return AppResult<CatalogImportResultDto>.Ok(new CatalogImportResultDto
@@ -124,11 +134,11 @@ public sealed class CatalogImportCommandHandler(
     /// another order, with release sources derived again; their services must stand together. With the same
     /// repositories, only one without a release source takes a derived one, as a product the catalog said CI deploys
     /// has none until its entry says Wheelhouse does; the others keep theirs. Says whether it changed.</summary>
-    private async Task<bool> RegroupAsync(ProductEntity existing, CatalogEntryModel entry, Import import, CancellationToken ct)
+    private async Task<Result<bool>> RegroupAsync(ProductEntity existing, CatalogEntryModel entry, Import import, CancellationToken ct)
     {
         var regroup = CatalogDrift.RepositoriesDiffer(existing, entry);
         if (!regroup && !CatalogDrift.LacksRelease(existing, entry))
-            return false;
+            return Result<bool>.Ok(false);
 
         var current = ProductRepositories.Of(existing);
         var derived = await releases.DeriveAllAsync(entry.Slug, entry.Repositories, ct);
@@ -141,7 +151,7 @@ public sealed class CatalogImportCommandHandler(
         if (ProductRepositories.Problem(entry.Slug, repositories) is { } problem)
         {
             import.Warn(entry.Slug, problem + (regroup ? " Its repositories stay as they were." : " Its release sources stay as they were."));
-            return false;
+            return Result<bool>.Ok(false);
         }
 
         existing.Repository = regroup ? repositories[0].Repository : existing.Repository;
@@ -156,17 +166,16 @@ public sealed class CatalogImportCommandHandler(
                 import.Warn(entry.Slug, note);
         }
 
-        await products.UpdateAsync(existing, ct);
-        return true;
+        return (await products.UpdateAsync(existing, ct)).Map(() => true);
     }
 
     /// <summary>Retires each product the entry replaces that nothing ever deployed to: its environments go, then the
     /// product, with its settings, secrets and pins. One with a recorded deploy stays, with a warning; so does every one
     /// while the deploy history cannot be read.</summary>
-    private async Task RetireAsync(CatalogEntryModel entry, Import import, CancellationToken ct)
+    private async Task<Result> RetireAsync(CatalogEntryModel entry, Import import, CancellationToken ct)
     {
         if (entry.Replaces.Count == 0)
-            return;
+            return Result.Ok();
 
         IReadOnlyList<Wheelhouse.Application.Deployments.History.Models.DeploymentRecord>? history = null;
         foreach (var slug in entry.Replaces)
@@ -195,10 +204,17 @@ public sealed class CatalogImportCommandHandler(
             }
 
             foreach (var environment in environments)
-                await targets.DeleteAsync(environment, ct);
-            await products.DeleteAsync(replaced, ct);
+            {
+                if (await targets.DeleteAsync(environment, ct) is Result.Failure targetFailed)
+                    return targetFailed;
+            }
+
+            if (await products.DeleteAsync(replaced, ct) is Result.Failure productFailed)
+                return productFailed;
             import.Retired.Add(slug);
         }
+
+        return Result.Ok();
     }
 
     /// <summary>Names the slugs no readable hub lists, and each hub that could not be read, since it may list them.</summary>
@@ -240,10 +256,10 @@ public sealed class CatalogImportCommandHandler(
 
         public void Warn(string slug, string message) => Warnings.Add(new CatalogImportWarningDto { Slug = slug, Message = message });
 
-        public async Task<WorkspaceEntity> WorkspaceAsync(string slug, CancellationToken ct)
+        public async Task<Result<WorkspaceEntity>> WorkspaceAsync(string slug, CancellationToken ct)
         {
             if (await workspaces.GetBySlugAsync(slug, ct) is { } existing)
-                return existing;
+                return Result<WorkspaceEntity>.Ok(existing);
 
             var declared = catalog.Workspaces.Single(workspace => workspace.Slug == slug);
             var created = await workspaces.CreateAsync(new WorkspaceEntity
@@ -254,7 +270,8 @@ public sealed class CatalogImportCommandHandler(
                 Description = declared.Description is { } description ? Clip(description, 200) : null,
                 Order = await workspaces.NextOrderAsync(ct),
             }, ct);
-            CreatedWorkspaces.Add(slug);
+            if (created is Result<WorkspaceEntity>.Success)
+                CreatedWorkspaces.Add(slug);
             return created;
         }
     }

@@ -7,11 +7,11 @@ using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Deployments.FilesMigrations.Commands;
 using Wheelhouse.Application.Deployments.FilesMigrations.Queries;
 using Wheelhouse.Application.Deployments.FilesMigrations.Services;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
-using WoW.Two.Sdk.Beta.Be.Web.Antiforgery;
-using WoW.Two.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Web.Antiforgery;
+using WoD.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
 
 namespace Wheelhouse.Api.Controllers;
 

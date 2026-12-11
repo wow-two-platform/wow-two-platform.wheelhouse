@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using Wheelhouse.Domain.Targets.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Security;
+using WoD.Sdk.Beta.Be.Foundation.Security;
 
 namespace Wheelhouse.Application.SecretsVault.Services;
 

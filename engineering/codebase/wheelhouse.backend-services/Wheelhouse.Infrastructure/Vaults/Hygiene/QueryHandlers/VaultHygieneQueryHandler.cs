@@ -3,9 +3,9 @@ using Wheelhouse.Application.Vaults;
 using Wheelhouse.Application.Vaults.Hygiene;
 using System.Text.Json;
 using Wheelhouse.Application.Abstractions;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Vaults.Hygiene.QueryHandlers;
 

@@ -5,14 +5,14 @@ using System.Text.Json;
 using AwesomeAssertions;
 using Wheelhouse.Tests.E2E.Harness;
 using Wheelhouse.Tests.E2E.Support;
-using WoW.Two.Sdk.Beta.Be.Integrations.GitHub;
-using WoW.Two.Sdk.Beta.Be.Testing.Web;
+using WoD.Sdk.Beta.Be.Integrations.GitHub;
+using WoD.Sdk.Beta.Be.Testing.Web;
 
 namespace Wheelhouse.Tests.E2E.Tests;
 
 /// <summary>
 /// E2E for the catalog hubs — Wheelhouse reads <c>catalog.yml</c> from each hub <c>Catalog:Sources</c> lists
-/// (<c>wow-two/wow-two-ws</c>, <c>sulton-max/10x-ventures</c>, <c>ocharo-hq/ocharo-ws</c>, each at <c>main</c>; the stub
+/// (<c>wod-hq/wod-ws</c>, <c>sulton-max/10x-ventures</c>, <c>ocharo-hq/ocharo-ws</c>, each at <c>main</c>; the stub
 /// answers for GitHub), merges them in that order with each entry tagged by its hub, and imports entries from any of
 /// them: workspaces as needed, a product per entry Wheelhouse deploys with images derived from its <c>deploy.yml</c>,
 /// and moves for existing products. A hub that cannot be read, is malformed or repeats an earlier hub's slug carries its
@@ -21,7 +21,7 @@ namespace Wheelhouse.Tests.E2E.Tests;
 [Collection(WheelhouseCollection.Name)]
 public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2EBase(fixture)
 {
-    private const string Wow2 = "wow-two/wow-two-ws";
+    private const string Wow2 = "wod-hq/wod-ws";
     private const string Ventures = "sulton-max/10x-ventures";
     private const string Ocharo = "ocharo-hq/ocharo-ws";
 
@@ -34,14 +34,14 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
         hub:
           slug: wow2
           name: wow2
-          repository: wow-two/wow-two-ws
+          repository: wod-hq/wod-ws
         hubs:
           - repository: sulton-max/10x-ventures
             local: workbench/ventures/10x-ventures
 
         orgs:
-          - slug: wow-two-platform
-            url: https://github.com/wow-two-platform
+          - slug: wod-platform
+            url: https://github.com/wod-platform
             label: internal infra
             description: "pipelines, DI, comms"
             intro:
@@ -65,7 +65,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
             deploy: ci
             status: "Active, v0.5"
             purpose: "Product ops and deploy control plane"
-            repositories: [wow-two-platform/wow-two-platform.wheelhouse]
+            repositories: [wod-platform/wod-platform.wheelhouse]
           - slug: secrets-vault
             name: Secrets Vault
             workspace: wow2-platform
@@ -73,7 +73,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
             deploy: wheelhouse
             status: "Active"
             purpose: "Secrets vault — envelope-encrypted store + management UI"
-            repositories: [wow-two-platform/wow-two-platform.secrets-vault]
+            repositories: [wod-platform/wod-platform.secrets-vault]
           - slug: wheelhousecanary
             name: Wheelhouse Canary
             workspace: wow2-platform
@@ -81,7 +81,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
             deploy: wheelhouse
             status: "v0.1 built"
             purpose: "Sample app Wheelhouse deploys to prove every flow"
-            repositories: [wow-two-platform/wow-two-platform.wheelhouse-canary]
+            repositories: [wod-platform/wod-platform.wheelhouse-canary]
           - slug: notes-app
             name: Notes
             workspace: personal
@@ -92,13 +92,13 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
             repositories: []
             local: workbench/personal/notes-app
           - slug: pipelines
-            name: wow-two-platform.pipelines
+            name: wod-platform.pipelines
             workspace: wow2-platform
             kind: backbone
             deploy: none
             status: "Active"
             purpose: "Shared publish workflow"
-            repositories: [wow-two-platform/wow-two-platform.pipelines]
+            repositories: [wod-platform/wod-platform.pipelines]
         """;
 
     /// <summary>The ventures hub's catalog: no orgs, two workspaces.</summary>
@@ -173,7 +173,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
             paths: [codebase/**]
             health: /health
           web:
-            image: ghcr.io/wow-two-platform/canary-web
+            image: ghcr.io/wod-platform/canary-web
             build: { dockerfile: deployment/web.Dockerfile }
             paths: [codebase/web/**]
             health: /
@@ -265,7 +265,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
         (vault.GetProperty("name").GetString(), vault.GetProperty("workspace").GetString(), vault.GetProperty("kind").GetString(),
                 vault.GetProperty("deploy").GetString(), vault.GetProperty("purpose").GetString())
             .Should().Be(("Secrets Vault", "wow2-platform", "platform", "wheelhouse", "Secrets vault — envelope-encrypted store + management UI"));
-        Strings(entries[2].GetProperty("repositories")).Should().Equal("wow-two-platform/wow-two-platform.wheelhouse-canary");
+        Strings(entries[2].GetProperty("repositories")).Should().Equal("wod-platform/wod-platform.wheelhouse-canary");
         Strings(entries[3].GetProperty("repositories")).Should().BeEmpty();
         vault.TryGetProperty("status", out _).Should().BeFalse();
         vault.TryGetProperty("local", out _).Should().BeFalse();
@@ -314,7 +314,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
 
         catalog.GetProperty("sources").EnumerateArray().Select(source => source.GetProperty("commit").ValueKind)
             .Should().AllBeEquivalentTo(JsonValueKind.Null);
-        Error(catalog, 0).Should().Contain("wow-two/wow-two-ws@main could not be read from GitHub");
+        Error(catalog, 0).Should().Contain("wod-hq/wod-ws@main could not be read from GitHub");
         Error(catalog, 1).Should().Contain("sulton-max/10x-ventures@main could not be read from GitHub");
         Error(catalog, 2).Should().Contain("ocharo-hq/ocharo-ws@main could not be read from GitHub");
         catalog.GetProperty("workspaces").GetArrayLength().Should().Be(0);
@@ -358,7 +358,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
 
         Error(catalog, 1).Should().Be(
             "catalog.yml in sulton-max/10x-ventures@main lists the entry 'secrets-vault', which catalog.yml in "
-            + "wow-two/wow-two-ws@main lists too; each entry belongs to one hub.");
+            + "wod-hq/wod-ws@main lists too; each entry belongs to one hub.");
         (Error(catalog, 0), Error(catalog, 2)).Should().Be((null, null));
         Slugs(catalog, "entries").Should().NotContain("foreverpin").And.ContainSingle(slug => slug == "secrets-vault")
             .And.Contain("ocharo-platform");
@@ -390,7 +390,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
 
         var catalog = await CatalogAsync();
 
-        Error(catalog, 0).Should().StartWith("catalog.yml in wow-two/wow-two-ws@main, ").And.Contain(expected);
+        Error(catalog, 0).Should().StartWith("catalog.yml in wod-hq/wod-ws@main, ").And.Contain(expected);
         catalog.GetProperty("sources")[0].GetProperty("name").ValueKind.Should().Be(JsonValueKind.Null);
     }
 
@@ -431,8 +431,8 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
     public async Task Import_ShouldCreateWorkspacesAndProductsAndMoveExistingOnes()
     {
         PushHubs();
-        Fixture.GitHub.Push("wow-two-platform/wow-two-platform.wheelhouse-canary", "engineering/deployment/deploy.yml", CanaryDescriptor);
-        Fixture.GitHub.PushEmpty("wow-two-platform/wow-two-platform.secrets-vault");
+        Fixture.GitHub.Push("wod-platform/wod-platform.wheelhouse-canary", "engineering/deployment/deploy.yml", CanaryDescriptor);
+        Fixture.GitHub.PushEmpty("wod-platform/wod-platform.secrets-vault");
 
         var response = await ImportClient().PostJsonAsync("api/catalog/import",
             new { slugs = new[] { "foreverpin", "wheelhousecanary", "secrets-vault", "wheelhouse", "notes-app", "pipelines" } });
@@ -446,7 +446,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
             .Select(warning => (warning.GetProperty("slug").GetString(), warning.GetProperty("message").GetString()!)).ToList();
         warnings.Select(warning => warning.Item1).Should().Equal("secrets-vault", "notes-app", "pipelines");
         warnings[0].Item2.Should().Be(
-            "wow-two-platform/wow-two-platform.secrets-vault@main has no engineering/deployment/deploy.yml, so the product has no images yet.");
+            "wod-platform/wod-platform.secrets-vault@main has no engineering/deployment/deploy.yml, so the product has no images yet.");
         warnings[1].Item2.Should().Contain("no GitHub repository");
         warnings[2].Item2.Should().Contain("deploy: none");
 
@@ -461,15 +461,15 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
             .Should().Be(("Wheelhouse Canary", "Sample app Wheelhouse deploys to prove every flow", platform.Id.ToString(), "active"));
         var repository = canary.GetProperty("repository");
         (repository.GetProperty("name").GetString(), repository.GetProperty("defaultBranch").GetString())
-            .Should().Be(("wow-two-platform/wow-two-platform.wheelhouse-canary", "main"));
+            .Should().Be(("wod-platform/wod-platform.wheelhouse-canary", "main"));
         var release = canary.GetProperty("release");
         (release.GetProperty("asset").GetString(), release.GetProperty("workflow").GetString())
             .Should().Be(("wheelhousecanary-release.tar.gz", "publish-docker-image.yml"));
         release.GetProperty("images").EnumerateArray()
             .Select(image => (image.GetProperty("service").GetString(), image.GetProperty("image").GetString()))
             .Should().Equal(
-                ("api", "ghcr.io/wow-two-platform/wow-two-platform.wheelhouse-canary/api"),
-                ("web", "ghcr.io/wow-two-platform/canary-web"));
+                ("api", "ghcr.io/wod-platform/wod-platform.wheelhouse-canary/api"),
+                ("web", "ghcr.io/wod-platform/canary-web"));
 
         var vault = await ProductAsync("secrets-vault");
         vault.GetProperty("release").GetProperty("asset").GetString().Should().Be("secrets-vault-release.tar.gz");
@@ -520,9 +520,9 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
     public async Task Import_ShouldSetEachExistingProductsDeployMode_FromItsEntry()
     {
         PushHubs();
-        Fixture.GitHub.Push("wow-two-platform/wow-two-platform.wheelhouse-canary", "engineering/deployment/deploy.yml", CanaryDescriptor);
+        Fixture.GitHub.Push("wod-platform/wod-platform.wheelhouse-canary", "engineering/deployment/deploy.yml", CanaryDescriptor);
         await ProductDeployModes.SetAsync(AdminClient, "wheelhouse", "wheelhouse");
-        await CreateProductAsync("pipelines", "wow-two-platform/wow-two-platform.pipelines");
+        await CreateProductAsync("pipelines", "wod-platform/wod-platform.pipelines");
 
         var result = await DataAsync(await ImportClient().PostJsonAsync("api/catalog/import",
             new { slugs = new[] { "wheelhouse", "pipelines", "wheelhousecanary" } }));
@@ -547,7 +547,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
     {
         PushHubs();
         PushCatalog(Catalog.Replace("deploy: ci", "deploy: wheelhouse"));
-        Fixture.GitHub.Push("wow-two-platform/wow-two-platform.wheelhouse", "engineering/deployment/deploy.yml",
+        Fixture.GitHub.Push("wod-platform/wod-platform.wheelhouse", "engineering/deployment/deploy.yml",
             "descriptor: 1\nproduct: wheelhouse\nservices:\n  console:\n    build: { dockerfile: deployment/Dockerfile }\n    health: /api/system/ready\n");
 
         var result = await DataAsync(await ImportClient().PostJsonAsync("api/catalog/import", new { slugs = new[] { "wheelhouse" } }));
@@ -567,7 +567,7 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
             .Should().Be(("wheelhouse-release.tar.gz", "publish-docker-image.yml"));
         release.GetProperty("images").EnumerateArray()
             .Select(image => (image.GetProperty("service").GetString(), image.GetProperty("image").GetString()))
-            .Should().Equal(("console", "ghcr.io/wow-two-platform/wow-two-platform.wheelhouse/console"));
+            .Should().Equal(("console", "ghcr.io/wod-platform/wod-platform.wheelhouse/console"));
         var entry = (await CatalogAsync()).GetProperty("entries").EnumerateArray()
             .Single(item => item.GetProperty("slug").GetString() == "wheelhouse");
         Strings(entry.GetProperty("changes")).Should().BeEmpty();
@@ -617,9 +617,9 @@ public sealed class CatalogE2ETests(WheelhouseAppFixture fixture) : WheelhouseE2
     public async Task Import_ShouldNoteADescriptorThatNamesAnotherProduct_OrCannotBeParsed()
     {
         PushHubs();
-        Fixture.GitHub.Push("wow-two-platform/wow-two-platform.wheelhouse-canary", "engineering/deployment/deploy.yml",
+        Fixture.GitHub.Push("wod-platform/wod-platform.wheelhouse-canary", "engineering/deployment/deploy.yml",
             CanaryDescriptor.Replace("product: wheelhousecanary", "product: canary"));
-        Fixture.GitHub.Push("wow-two-platform/wow-two-platform.secrets-vault", "engineering/deployment/deploy.yml",
+        Fixture.GitHub.Push("wod-platform/wod-platform.secrets-vault", "engineering/deployment/deploy.yml",
             "descriptor: 1\nproduct: secrets-vault\nservices: [api]\n");
 
         var result = await DataAsync(await ImportClient().PostJsonAsync("api/catalog/import", new { slugs = new[] { "wheelhousecanary", "secrets-vault" } }));

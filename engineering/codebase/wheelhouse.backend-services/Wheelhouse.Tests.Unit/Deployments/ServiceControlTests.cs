@@ -8,7 +8,7 @@ using Wheelhouse.Infrastructure.Deployments;
 using Wheelhouse.Domain.Deployments.Enums;
 using Wheelhouse.Infrastructure.Settings;
 using Wheelhouse.Tests.Unit.Fakes;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Tests.Unit.Deployments;
 

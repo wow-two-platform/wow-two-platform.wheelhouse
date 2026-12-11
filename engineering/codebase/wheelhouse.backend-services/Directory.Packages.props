@@ -1,48 +1,48 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <BackendSdkVersion>11.0.1-beta</BackendSdkVersion>
-    <IdentitySdkVersion>11.0.0-beta</IdentitySdkVersion>
+    <BackendSdkVersion>11.0.13-beta</BackendSdkVersion>
+    <IdentitySdkVersion>11.0.5-beta</IdentitySdkVersion>
   </PropertyGroup>
 
   <!-- be sdk: one family, bumped together. -->
   <ItemGroup>
-    <PackageVersion Include="WoW2.Sdk.Beta.Be" Version="$(BackendSdkVersion)" />
-    <PackageVersion Include="WoW2.Sdk.Beta.Be.Testing" Version="$(BackendSdkVersion)" />
-    <PackageVersion Include="WoW2.Sdk.Beta.Be.Testing.Data" Version="$(BackendSdkVersion)" />
-    <PackageVersion Include="WoW2.Sdk.Beta.Be.Testing.Integrations" Version="$(BackendSdkVersion)" />
+    <PackageVersion Include="WoD.Sdk.Beta.Be" Version="$(BackendSdkVersion)" />
+    <PackageVersion Include="WoD.Sdk.Beta.Be.Testing" Version="$(BackendSdkVersion)" />
+    <PackageVersion Include="WoD.Sdk.Beta.Be.Testing.Data" Version="$(BackendSdkVersion)" />
+    <PackageVersion Include="WoD.Sdk.Beta.Be.Testing.Integrations" Version="$(BackendSdkVersion)" />
   </ItemGroup>
 
-  <!-- Identity left the be sdk's core at 10.0.82 (wow-two-sdk-beta.identity); the namespaces stayed. Auth: cookies,
+  <!-- Identity left the be sdk's core at 10.0.82 (wod-sdk-beta.identity); the namespaces stayed. Auth: cookies,
        API keys, the allowlist; Providers: GitHub OAuth and the claim normalizer. -->
   <ItemGroup>
-    <PackageVersion Include="WoW2.Sdk.Beta.Be.Identity.Auth" Version="$(IdentitySdkVersion)" />
-    <PackageVersion Include="WoW2.Sdk.Beta.Be.Identity.Providers" Version="$(IdentitySdkVersion)" />
+    <PackageVersion Include="WoD.Sdk.Beta.Be.Identity.Auth" Version="$(IdentitySdkVersion)" />
+    <PackageVersion Include="WoD.Sdk.Beta.Be.Identity.Providers" Version="$(IdentitySdkVersion)" />
   </ItemGroup>
 
   <!-- Data access. -->
   <ItemGroup>
-    <PackageVersion Include="Dapper" Version="2.1.66" />
+    <PackageVersion Include="Dapper" Version="2.1.100" />
     <PackageVersion Include="EFCore.NamingConventions" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
     <PackageVersion Include="Npgsql" Version="11.0.0" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
   </ItemGroup>
 
   <!-- Hosting abstractions. -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.1" />
   </ItemGroup>
 
   <!-- Tests. -->
   <ItemGroup>
-    <PackageVersion Include="AwesomeAssertions" Version="9.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="9.1.0" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
-    <PackageVersion Include="xunit" Version="2.9.2" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 </Project>

@@ -2,8 +2,8 @@ using Wheelhouse.Application;
 using Wheelhouse.Application.Operations;
 using System.Text.Json;
 using Wheelhouse.Application.Abstractions;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Operations.QueryHandlers;
 

@@ -2,9 +2,9 @@
 
   <ItemGroup>
     <!-- Mediator (IQuery/ICommand + handlers + AddMediator) + AppResult — replaces the raw MediatR ref. -->
-    <PackageReference Include="WoW2.Sdk.Beta.Be" />
+    <PackageReference Include="WoD.Sdk.Beta.Be" />
     <!-- ApiKeySecretFactory: minting an integration key. -->
-    <PackageReference Include="WoW2.Sdk.Beta.Be.Identity.Auth" />
+    <PackageReference Include="WoD.Sdk.Beta.Be.Identity.Auth" />
   </ItemGroup>
 
   <ItemGroup>

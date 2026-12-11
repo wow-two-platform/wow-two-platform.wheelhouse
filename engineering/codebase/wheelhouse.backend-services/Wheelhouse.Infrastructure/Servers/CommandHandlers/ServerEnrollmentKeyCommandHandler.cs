@@ -2,9 +2,9 @@ using Wheelhouse.Application;
 using System.Text.Json;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Servers.Commands;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Servers.CommandHandlers;
 

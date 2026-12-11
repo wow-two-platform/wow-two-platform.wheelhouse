@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Domain.Workspaces.Entities;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore.Repositories;
+using WoD.Sdk.Beta.Be.Foundation.Validation;
 
 namespace Wheelhouse.Persistence.Repositories;
 
 /// <summary>Accesses the workspaces products are grouped into, in the owner's order.</summary>
-internal sealed class WorkspacesRepository(WheelhouseDbContext db) : EfRepository<WorkspaceEntity, Guid>(db), IWorkspacesRepository
+internal sealed class WorkspacesRepository(WheelhouseDbContext db, IValidator<WorkspaceEntity> validator) : EfRepository<WorkspaceEntity, Guid>(db, validator), IWorkspacesRepository
 {
     /// <inheritdoc />
     public override async Task<IReadOnlyList<WorkspaceEntity>> GetAllAsync(CancellationToken cancellationToken = default) =>

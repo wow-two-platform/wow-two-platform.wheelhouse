@@ -13,7 +13,7 @@
 
   <!-- Product version: CI passes X.Y.Z (X.Y from the newest version-track folder, Z from the release tags) as
        APP_VERSION; a local build reports 0.0.0-dev.
-       See wow-two-ws/conventions/development/repo/versioning/versioning.md. -->
+       See wod-ws/conventions/development/repo/versioning/versioning.md. -->
   <PropertyGroup>
     <Version Condition="'$(APP_VERSION)' != ''">$(APP_VERSION)</Version>
     <Version Condition="'$(APP_VERSION)' == ''">0.0.0-dev</Version>

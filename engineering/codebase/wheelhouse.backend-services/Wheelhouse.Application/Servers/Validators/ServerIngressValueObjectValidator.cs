@@ -1,7 +1,7 @@
 using FluentValidation;
 using Wheelhouse.Application.Inventory.Constants;
 using Wheelhouse.Domain.Servers.Models;
-using WoW.Two.Sdk.Beta.Be.Foundation.Validation.Formats;
+using WoD.Sdk.Beta.Be.Foundation.Validation.Formats;
 
 namespace Wheelhouse.Application.Servers.Validators;
 

@@ -96,7 +96,7 @@ public sealed class DeploymentsE2ETests(WheelhouseAppFixture fixture) : Wheelhou
     [Fact]
     public async Task Migrations_RefusedWhileARolloutRuns_AnswerConflictWithTheRunnersReason()
     {
-        Fixture.Deployments.ReadFailure = WoW.Two.Sdk.Beta.Be.Foundation.Errors.AppErrorFactory.Conflict(
+        Fixture.Deployments.ReadFailure = WoD.Sdk.Beta.Be.Foundation.Errors.AppErrorFactory.Conflict(
             "Deployment rejected: A rollout is running on this target");
         var response = await AdminClient.GetAsync("/api/deployments/targets/pilot/migrations");
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);

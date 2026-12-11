@@ -1,10 +1,10 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Integrations.Entities;
 
 /// <summary>Represents a key another program presents to read Wheelhouse — an app, a script or an agent. Only the
 /// secret's hash and a display prefix are kept; the secret is shown once, when the key is created.</summary>
-public sealed record IntegrationKeyEntity : IKeyedEntity<Guid>, IHasTableName, IAuditable
+public sealed record IntegrationKeyEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "integration_keys";

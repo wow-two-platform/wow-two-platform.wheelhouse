@@ -1,10 +1,11 @@
 using Wheelhouse.Application;
 using Wheelhouse.Application.Abstractions;
 using Wheelhouse.Application.Servers.Commands;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Servers.CommandHandlers;
 
@@ -23,7 +24,8 @@ public sealed class ServerDeleteCommandHandler(IServersRepository servers, ITarg
         if (await vaults.AnyForServerAsync(server.Id, cancellationToken))
             return AppResult<Unit>.Fail(AppErrorFactory.Conflict("Remove the server's vaults first."));
 
-        await servers.DeleteAsync(server, cancellationToken);
+        if (await servers.DeleteAsync(server, cancellationToken) is Result.Failure failed)
+            return AppResult<Unit>.Fail(failed.Error);
         return AppResult<Unit>.Ok(default);
     }
 }

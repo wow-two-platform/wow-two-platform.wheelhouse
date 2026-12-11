@@ -12,7 +12,7 @@ public sealed record CatalogSettings
     /// Ocharo hub, each <c>catalog.yml</c> at <c>main</c>.</summary>
     public static IReadOnlyList<CatalogSourceSettings> DefaultSources { get; } =
     [
-        new() { Repository = "wow-two/wow-two-ws" },
+        new() { Repository = "wod-hq/wod-ws" },
         new() { Repository = "sulton-max/10x-ventures" },
         new() { Repository = "ocharo-hq/ocharo-ws" },
     ];

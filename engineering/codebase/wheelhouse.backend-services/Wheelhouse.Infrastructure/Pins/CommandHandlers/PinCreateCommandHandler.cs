@@ -5,9 +5,10 @@ using Wheelhouse.Application.Pins.Commands;
 using Wheelhouse.Application.Pins.Models;
 using Wheelhouse.Domain.Pins.Entities;
 using Wheelhouse.Domain.Pins.Enums;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Mediator.Cqrs;
-using WoW.Two.Sdk.Beta.Be.Mediator.Result;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Mediator.Cqrs;
+using WoD.Sdk.Beta.Be.Mediator.Result;
 
 namespace Wheelhouse.Infrastructure.Pins.CommandHandlers;
 
@@ -28,14 +29,15 @@ public sealed class PinCreateCommandHandler(IPinsRepository pins, IProductsRepos
         if (existing is not null)
             return AppResult<PinCreated>.Ok(new PinCreated(PinMapper.Map(existing), Created: false));
 
-        var pin = await pins.CreateAsync(new PinEntity
+        if ((await pins.CreateAsync(new PinEntity
         {
             Id = Guid.CreateVersion7(),
             Owner = owner,
             Kind = PinKind.Product,
             ProductId = product.Id,
             Order = await pins.NextOrderAsync(owner, cancellationToken),
-        }, cancellationToken);
+        }, cancellationToken)).IsFailure(out var error, out var pin))
+            return AppResult<PinCreated>.Fail(error);
         return AppResult<PinCreated>.Ok(new PinCreated(PinMapper.Map(pin), Created: true));
     }
 }

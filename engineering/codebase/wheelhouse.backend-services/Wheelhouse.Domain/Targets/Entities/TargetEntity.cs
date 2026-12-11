@@ -1,12 +1,12 @@
 using Wheelhouse.Domain.Targets.Enums;
 using Wheelhouse.Domain.Targets.Models;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
 
 namespace Wheelhouse.Domain.Targets.Entities;
 
 /// <summary>Represents one environment of a product on one server: where it runs, which settings files its services
 /// read, which requests prove a rollout and which hosts its sites answer on.</summary>
-public sealed record TargetEntity : IKeyedEntity<Guid>, IHasTableName, IAuditable
+public sealed record TargetEntity : IEntityWithId<Guid>, IHasTableName, ICreatedTimeAuditable, IUpdatedTimeAuditable
 {
     /// <summary>Gets the storage table name, shared by the EF mapping and the SQL migrations.</summary>
     public static string TableName => "targets";

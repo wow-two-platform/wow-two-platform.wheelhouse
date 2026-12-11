@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
-using WoW.Two.Sdk.Beta.Be.Foundation.Identifiers;
-using WoW.Two.Sdk.Beta.Be.Foundation.Identifiers.Generators;
+using WoD.Sdk.Beta.Be.Foundation.Identifiers;
+using WoD.Sdk.Beta.Be.Foundation.Identifiers.Generators;
 
 namespace Wheelhouse.Application.Deployments.Settings.Services;
 
