@@ -383,6 +383,8 @@ export WHEELHOUSE_ADMIN='<your GitHub login>'
 docker compose -p wheelhouse-local -f engineering/deployment/docker-compose.yml up --build --wait
 ```
 
+The image build reads the private package feeds with `WOD_PACKAGES_TOKEN` exported (keychain item `WOD_PACKAGES_TOKEN`, exported from `~/.zshrc`).
+
 This Compose file is a local acceptance stack. Its PostgreSQL 18 database and cookie keys use project-scoped volumes;
 the `migrate` one-shot runs the image's bare `migrate` before the console starts, as a rollout's migrate step does.
 The API binds to loopback. Configure GitHub credentials through a protected `/app/appsettings.Target.json` mount for real sign-in.

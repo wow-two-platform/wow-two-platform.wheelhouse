@@ -25,6 +25,7 @@ services:
       dockerfile: ../deployment/Dockerfile
       additional_contexts:
         kit: vps
+      secrets: [wod_packages_token]
     entrypoint: [dotnet, Wheelhouse.Api.dll, migrate]
     environment:
       DB_CONNECTION: "Host=database;Database=wheelhouse;Username=wheelhouse;Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}"
@@ -53,6 +54,9 @@ services:
       options:
         max-size: 10m
         max-file: "3"
+secrets:
+  wod_packages_token:
+    environment: WOD_PACKAGES_TOKEN
 volumes:
   database-pg18:
   keys:

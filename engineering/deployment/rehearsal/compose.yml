@@ -108,6 +108,7 @@ services:
       # The products-host kit the image carries for enrollments, as deploy.yml names it.
       additional_contexts:
         kit: ../vps
+      secrets: [wod_packages_token]
     profiles: [console]
     entrypoint: [dotnet, Wheelhouse.Api.dll, migrate]
     volumes:
@@ -249,6 +250,9 @@ networks:
     internal: true
     ipam:
       config: [{ subnet: 100.88.1.0/24 }]
+secrets:
+  wod_packages_token:
+    environment: WOD_PACKAGES_TOKEN
 volumes:
   deployments:
   database-pg18:

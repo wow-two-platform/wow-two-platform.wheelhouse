@@ -1217,7 +1217,10 @@ def enroll_rig():
         {"clientId": "kRigClientCNTRL", "clientSecret": "tskey-client-kRigClientCNTRL-" + secrets.token_hex(16)}))
     enroll_inventory(FRESH_PUBLIC)
     # The console image as it ships, its kit from the `kit` build context deploy.yml names.
+    if not os.environ.get("WOD_PACKAGES_TOKEN"):
+        sys.exit("WOD_PACKAGES_TOKEN is not set; the image build needs it for the private package feeds (keychain item WOD_PACKAGES_TOKEN, exported from ~/.zshrc)")
     run("docker", "build", "-q", "-t", "wheelhouse:local", "-f", str(HERE.parent / "Dockerfile"),
+        "--secret", "id=wod_packages_token,env=WOD_PACKAGES_TOKEN",
         "--build-context", "kit=" + str(HERE.parent / "vps"), str(HERE.parents[1] / "codebase"))
 
     key = enroller("enrollment-key", "--server", FRESH)
